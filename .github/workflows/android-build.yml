@@ -101,7 +101,7 @@ jobs:
 
       # Keep the AAB downloadable even when Play publish fails (e.g. version code already used).
       - name: Upload Bundle Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reds-racing-aab-v${{ steps.app_version.outputs.version_name }}-b${{ steps.app_version.outputs.version_code }}
           path: android/app/build/outputs/bundle/release/*.aab
