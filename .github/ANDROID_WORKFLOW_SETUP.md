@@ -72,7 +72,7 @@ A Google Play service account JSON key for uploading to Google Play Console.
   - **Invite new users** (or open the existing row if you already invited this email).
   - Enter the `**client_email`** from your JSON (looks like `name@YOUR_PROJECT_ID.iam.gserviceaccount.com`).
   - **Critical — app access:** the account must be allowed to change **this** app (`com.redsracing.app`). When you pick a role (e.g. **Release manager**), use **App permissions** / **Apps** and include your Reds Racing listing, not “no apps” or only another package.
-  - Permissions must include creating/editing releases on **testing tracks** (including **Open testing**; the API track Gradle uses is `beta`). **Release manager** or **Admin** on the app is typical. Exact labels vary by console version.
+  - Permissions must include creating/editing releases on **testing tracks** (Closed testing; the API track Gradle uses is `alpha`). **Release manager** or **Admin** on the app is typical. Exact labels vary by console version.
   - Send the invite. Service accounts do not “accept” email; access applies once the user appears as **Active** in **Users and permissions**.
    Optional: some accounts still have **Settings → Developer account → API access** to link a Cloud project; if you see it, link the **same** GCP project where you created the service account and where **Google Play Android Developer API** is enabled.
 6. **Add to GitHub Secrets**
@@ -87,7 +87,7 @@ The workflow automatically:
 
 1. ✅ Builds the Android App Bundle (.aab)
 2. ✅ Signs it with your keystore
-3. ✅ Uploads the bundle to Google Play **open testing** (Play Developer API track `beta` — see `android/app/build.gradle.kts` `play { track }`)
+3. ✅ Uploads the bundle to Google Play **closed testing** (Play Developer API track `alpha` — see `android/app/build.gradle.kts` `play { track }`)
 4. ✅ Saves the .aab file as an artifact (downloadable for 30 days)
 
 ## Triggering the Workflow
@@ -145,7 +145,7 @@ What CI already does:
 
 1. **Concurrency** — `android-build.yml` uses `concurrency.group: android-play-publish` with `cancel-in-progress: false` so publishes queue instead of overlapping.
 2. **Fast publish** — after `bundleRelease`, upload uses `publishBundle --artifact-dir app/build/outputs/bundle/release` so Gradle does not rebuild during the edit window.
-3. **Retries** — transient edit expired/deleted / `FAILED_PRECONDITION` failures retry up to 3 times with backoff.
+3. **Retries** — an expired or deleted edit retries up to 3 times with backoff. A track precondition (Play’s “Precondition check failed” when assigning the release) does not retry; that rejection is the same on every attempt.
 
 If it still fails after retries:
 
@@ -185,8 +185,8 @@ Monitor at: [https://github.com/auhren1992/Redsracing/actions](https://github.co
 
 - First app upload to Play Console MUST be done manually
 - Subsequent builds can be uploaded automatically
-- The workflow uploads to **open testing** (API track `beta` in `android/app/build.gradle.kts`; Play Console label **Open testing**).
-- Closed testing is API track `alpha`. Production is `production`. Change `play { track.set("…") }` if the destination should differ.
+- The workflow uploads to **closed testing** (API track `alpha` in `android/app/build.gradle.kts`; Play Console label **Closed testing**). That is the track with full rollouts available to testers, such as 191 (11.2.5).
+- Open testing is API track `beta`. Production is `production`. Change `play { track.set("…") }` if the destination should differ.
 - You can promote builds between testing tracks and production in Play Console.
 - Artifacts are kept for **90 days** (see `android-build.yml`) and can be downloaded from the Actions tab
 
