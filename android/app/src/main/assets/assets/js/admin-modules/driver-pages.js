@@ -89,22 +89,35 @@
 
   let loadTries = 0;
 
+  function seasonFrom(data) {
+    const pages = data.driverPages || {};
+    const content = data.content || {};
+    return pages.season || content.season || '';
+  }
+
+  function applyLoaded(data) {
+    const pages = data.driverPages || {};
+    setInput('dp-season', seasonFrom(data));
+    fillDriver('jon', pages.jon);
+    fillDriver('jonny', pages.jonny);
+    status('Loaded. Blank fields keep the text already on the page.', true);
+  }
+
+  function retryLoad() {
+    loadTries += 1;
+    if (loadTries < 20) setTimeout(loadPages, 400);
+  }
+
   async function loadPages() {
     const store = db();
     if (!store) {
-      loadTries += 1;
-      if (loadTries < 20) setTimeout(loadPages, 400);
+      retryLoad();
       return;
     }
     try {
       const snap = await store.doc('config/site').get();
-      const data = snap.exists ? (snap.data() || {}) : {};
-      const pages = data.driverPages || {};
-      const season = pages.season || (data.content && data.content.season) || '';
-      setInput('dp-season', season);
-      fillDriver('jon', pages.jon);
-      fillDriver('jonny', pages.jonny);
-      status('Loaded. Blank fields keep the text already on the page.', true);
+      const data = snap.exists ? snap.data() || {} : {};
+      applyLoaded(data);
     } catch (err) {
       console.error('[driver-pages] load failed', err);
       status('Could not load driver pages.', false);

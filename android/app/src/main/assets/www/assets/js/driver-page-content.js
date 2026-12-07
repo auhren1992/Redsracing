@@ -30,13 +30,22 @@ export function seasonLabel(saved, year) {
   return 'Active Racing Season ' + shown;
 }
 
+function fillIfBlank(out, key, value) {
+  if (textOf(out[key]) || !textOf(value)) return;
+  out[key] = value;
+}
+
+function jonRosterStats(out, base) {
+  if (!textOf(out.stat2) && Number(base.years) > 0) out.stat2 = String(base.years);
+  if (!textOf(out.stat3) && Number(base.podiums) > 0) out.stat3 = String(base.podiums);
+}
+
 function rosterFallback(page, roster, kind) {
   const out = Object.assign({}, page || {});
   const base = roster || {};
-  if (!textOf(out.number) && textOf(base.number)) out.number = base.number;
-  if (!textOf(out.tagline) && textOf(base.bio)) out.tagline = base.bio;
-  if (kind === 'jon' && !textOf(out.stat2) && Number(base.years) > 0) out.stat2 = String(base.years);
-  if (kind === 'jon' && !textOf(out.stat3) && Number(base.podiums) > 0) out.stat3 = String(base.podiums);
+  fillIfBlank(out, 'number', base.number);
+  fillIfBlank(out, 'tagline', base.bio);
+  if (kind === 'jon') jonRosterStats(out, base);
   return out;
 }
 
@@ -64,8 +73,9 @@ function applyStory(root, story) {
   const parts = textOf(story).split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
   if (!parts.length) return;
   const nodes = root.querySelectorAll('[data-rr-field="story"]');
-  parts.forEach((part, index) => {
-    if (nodes[index]) nodes[index].textContent = part;
+  Array.from(nodes).forEach((node, index) => {
+    if (!parts[index]) node.remove();
+    else node.textContent = parts[index];
   });
 }
 
