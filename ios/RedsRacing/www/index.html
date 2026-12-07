@@ -1108,7 +1108,7 @@
       <!-- Season Badge -->
       <div class="season-badge">
         <div class="pulse-dot"></div>
-        <span style="font-weight: 600; font-size: 0.875rem; color: #fbbf24;">2026 SEASON LAUNCHING</span>
+        <span id="season-badge-label" style="font-weight: 600; font-size: 0.875rem; color: #fbbf24;">2026 SEASON</span>
       </div>
 
       <!-- Main Title -->
@@ -1187,6 +1187,7 @@
           </div>
         </div>
       </div>
+      <script src="assets/js/feature-flags.js"></script>
       <script>
       (function(){
         function tryLoadPOTW(){
@@ -1643,6 +1644,15 @@
           track.innerHTML = html + '<span aria-hidden="true" style="opacity:.35">•</span>' + html;
         }
 
+        function seasonYear() {
+          return new Date().getFullYear();
+        }
+
+        function setSeasonBadge(text) {
+          const el = document.getElementById('season-badge-label');
+          if (el) el.textContent = text;
+        }
+
         function seedTicker() {
           const defaults = [
             { icon: 'fas fa-flag-checkered', text: raceInfo, href: 'next-race.html' },
@@ -1694,6 +1704,7 @@
             : '';
           raceInfo = `NEXT RACE: ${raceName.toUpperCase()}${trackName ? ' - ' + trackName.toUpperCase() : ''}${timeLabel}`;
           seasonComplete = false;
+          setSeasonBadge(seasonYear() + ' SEASON');
           const raceInfoEl = document.querySelector('.race-info');
           if (raceInfoEl) {
             raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
@@ -1707,8 +1718,10 @@
             const res = await fetch('data/schedule.json', { cache: 'no-store' });
             if (!res.ok) return null;
             const data = await res.json();
-            const year = data.currentSeason || 2026;
-            const season = (data.seasons || []).find((s) => s.year === year);
+            const seasons = data.seasons || [];
+            const year = seasonYear();
+            const season = seasons.find((s) => s.year === year)
+              || seasons.find((s) => s.year === (data.currentSeason || year));
             const races = (season && season.races) || [];
             const upcoming = races
               .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
@@ -1724,7 +1737,9 @@
         async function markSeasonComplete() {
           seasonComplete = true;
           firstRaceDate = null;
-          raceInfo = '2026 SEASON COMPLETE — SEE YOU NEXT YEAR';
+          const year = seasonYear();
+          raceInfo = year + ' SEASON COMPLETE — SEE YOU NEXT YEAR';
+          setSeasonBadge(year + ' SEASON COMPLETE');
           const raceInfoEl = document.querySelector('.race-info');
           if (raceInfoEl) {
             raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
@@ -1748,7 +1763,7 @@
               : new Date().toISOString().split('T')[0];
 
             const raceSnapshot = await db.collection('races')
-              .where('season', '==', 2026)
+              .where('season', '==', seasonYear())
               .where('type', '==', 'superCup')
               .where('date', '>=', todayStr)
               .orderBy('date', 'asc')
