@@ -20,9 +20,9 @@
 
   let _unsub = null;
 
-  function init() {
+  function mountPanel() {
     const mount = document.getElementById('admin-extensions');
-    if (!mount) return;
+    if (!mount || document.getElementById('panel-audit-log')) return;
 
     const card = document.createElement('div');
     card.className = 'admin-card';
@@ -40,6 +40,16 @@
 
     buildFilterChips();
     subscribe('all');
+  }
+
+  function init() {
+    const flags = window.RR && window.RR.flags;
+    const ready = flags ? flags.get('enable_audit_log_panel', true) : Promise.resolve(true);
+    ready.then(function (enabled) {
+      if (enabled) mountPanel();
+    }).catch(function () {
+      mountPanel();
+    });
   }
 
   function buildFilterChips() {

@@ -273,7 +273,7 @@
     }
 
     if (season.isActive) {
-      updateCountdown(sortedRaces);
+      updateCountdown(sortedRaces, year);
     } else {
       updateCountdownForPastSeason();
     }
@@ -283,7 +283,7 @@
   let activeCountdownInterval = null;
 
   // Update countdown timer for next race (synced with homepage via Firestore)
-  async function updateCountdown(races) {
+  async function updateCountdown(races, seasonYear) {
     // Clear any previous countdown interval
     if (activeCountdownInterval) {
       clearInterval(activeCountdownInterval);
@@ -303,7 +303,7 @@
           ? window.RRRaceDateTime.localTodayYmd()
           : today.toISOString().split('T')[0];
         const raceSnapshot = await window.__countdownDb.collection('races')
-          .where('season', '==', 2026)
+          .where('season', '==', seasonYear || new Date().getFullYear())
           .where('type', '==', 'superCup')
           .where('date', '>=', todayStr)
           .orderBy('date', 'asc')

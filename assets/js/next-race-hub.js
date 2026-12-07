@@ -40,13 +40,36 @@
     }
   }
 
+  function seasonFromSchedule(data) {
+    const seasons = (data && data.seasons) || [];
+    const year = new Date().getFullYear();
+    return seasons.find((s) => s.year === year)
+      || seasons.find((s) => s.year === ((data && data.currentSeason) || year))
+      || null;
+  }
+
+  async function nextFromScheduleJson(todayStr) {
+    try {
+      const res = await fetch('data/schedule.json', { cache: 'no-store' });
+      const data = await res.json();
+      const season = seasonFromSchedule(data);
+      const races = (season && season.races) || [];
+      const upcoming = races
+        .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      return upcoming.find((r) => r.type === 'superCup') || upcoming[0] || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function loadNextRace(db) {
     const todayStr = window.RRRaceDateTime
       ? window.RRRaceDateTime.localTodayYmd()
       : new Date().toISOString().split('T')[0];
     try {
       const snap = await db.collection('races')
-        .where('season', '==', 2026)
+        .where('season', '==', new Date().getFullYear())
         .where('date', '>=', todayStr)
         .orderBy('date', 'asc')
         .limit(8)
@@ -68,19 +91,7 @@
     } catch (e) {
       console.warn('[next-race-hub] firestore races failed, trying JSON', e);
     }
-    // Empty Firestore OR query failure → static schedule.json
-    try {
-      const res = await fetch('data/schedule.json', { cache: 'no-store' });
-      const data = await res.json();
-      const season = (data.seasons || []).find((s) => s.year === (data.currentSeason || 2026));
-      const races = (season && season.races) || [];
-      const upcoming = races
-        .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
-        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      return upcoming.find((r) => r.type === 'superCup') || upcoming[0] || null;
-    } catch (_) {
-      return null;
-    }
+    return nextFromScheduleJson(todayStr);
   }
 
   async function loadLastResult(db) {
