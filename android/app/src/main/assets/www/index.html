@@ -1763,8 +1763,10 @@
                 if (!nextRace) nextRace = row;
               });
               if (!nextRace) {
-                console.log('No upcoming non-rainout races found for 2026');
-                await markSeasonComplete();
+                console.log('No upcoming non-rainout races found for 2026 — trying schedule.json');
+                const fromJson = await loadNextFromScheduleJson(todayStr);
+                if (!fromJson) await markSeasonComplete();
+                else nextMeta = fromJson;
                 return;
               }
               nextMeta = await applyNextRace(nextRace);

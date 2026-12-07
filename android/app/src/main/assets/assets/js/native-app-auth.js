@@ -47,51 +47,64 @@ export function isStandaloneAppLogin() {
   }
 }
 
-/** Tell native shell to open the main app WebView after auth (standalone login activity). */
+/**
+ * Tell native shell to open the main app after auth.
+ * Returns true only when native navigation replaces the page:
+ * Android LoginActivity (standalone) or iOS loginComplete (loads home).
+ * Android MainActivity's AndroidAuth.onLoginSuccess only stores prefs — do not
+ * treat that as a handoff or login.html stays put.
+ */
 export function finishStandaloneAppLogin() {
-  if (!isStandaloneAppLogin() && !isNativeAppWebView()) return false;
+  const standalone = isStandaloneAppLogin();
+  if (!standalone && !isNativeAppWebView()) return false;
+  let handedOff = false;
   try {
     if (typeof window.AndroidAuth !== "undefined" && window.AndroidAuth?.onLoginSuccess) {
       window.AndroidAuth.onLoginSuccess();
-      return true;
+      if (standalone) handedOff = true;
     }
   } catch (_) {}
   try {
     const h = window.webkit?.messageHandlers?.redsRacingAuth;
     if (h && typeof h.postMessage === "function") {
       h.postMessage({ action: "loginComplete" });
-      return true;
+      handedOff = true;
     }
   } catch (_) {}
-  return false;
+  return handedOff;
 }
 
-/** Guest continue → native Main shell (Android) / persist guestOk (iOS). */
+/**
+ * Guest continue. Returns true only when native code leaves this page
+ * (Android LoginActivity opens Main; iOS loads home). Otherwise the caller
+ * must navigate itself.
+ */
 export function finishStandaloneAppGuest() {
-  if (!isStandaloneAppLogin() && !isNativeAppWebView()) return false;
+  const standalone = isStandaloneAppLogin();
+  if (!standalone && !isNativeAppWebView()) return false;
   try {
     localStorage.setItem("rr_guest_ok", "1");
   } catch (_) {}
+  let handedOff = false;
   try {
     if (typeof window.AndroidAuth !== "undefined" && window.AndroidAuth?.onGuestContinue) {
       window.AndroidAuth.onGuestContinue();
-      return true;
+      if (standalone) handedOff = true;
     }
   } catch (_) {}
   try {
     if (typeof window.FirebaseAuthBridge?.guestContinue === "function") {
       window.FirebaseAuthBridge.guestContinue();
-      return true;
     }
   } catch (_) {}
   try {
     const h = window.webkit?.messageHandlers?.redsRacingAuth;
     if (h && typeof h.postMessage === "function") {
       h.postMessage({ action: "guestContinue" });
-      return true;
+      handedOff = true;
     }
   } catch (_) {}
-  return false;
+  return handedOff;
 }
 
 export function nativeAppLockAvailable() {
