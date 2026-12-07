@@ -241,8 +241,45 @@
         
         onAuthStateChanged(auth, (user) => {
         // Wait for DOM to be ready before manipulating elements
+        function skipWebAuthChrome() {
+          const path = (window.location.pathname || '').toLowerCase();
+          if (/admin|dashboard|login|signup/.test(path)) return true;
+          try {
+            if (document.documentElement.classList.contains('rr-native-app')) return true;
+            if (window.__RR_NATIVE_APP__) return true;
+          } catch (_) {}
+          return false;
+        }
+
+        function fallbackAuthMarkup() {
+          return ''
+            + '<header class="rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700">'
+            + '<nav class="container mx-auto px-4 py-3 flex items-center gap-3">'
+            + '<a href="index.html" class="font-racing text-2xl uppercase tracking-wide"><span class="title-blue">Reds</span><span class="neon-yellow">Racing</span></a>'
+            + '<div id="auth-section" class="ml-auto flex items-center">'
+            + '<a href="login.html" id="login-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold">Login</a>'
+            + '<div id="user-profile" class="relative dropdown hidden">'
+            + '<button type="button" class="dropdown-toggle flex items-center gap-2 bg-slate-800/70 px-3 py-2 rounded-lg border border-slate-600 text-white">'
+            + '<i class="fas fa-user text-xs"></i><span id="user-name">Driver</span></button>'
+            + '<div class="dropdown-menu modern-dropdown right-0 w-44">'
+            + '<a href="admin-console.html" class="dropdown-item">Dashboard</a>'
+            + '<a href="settings.html" class="dropdown-item">Settings</a>'
+            + '<a href="profile.html" class="dropdown-item">My Profile</a>'
+            + '<button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign Out</button>'
+            + '</div></div></div></nav></header>';
+        }
+
+        function ensureFallbackAuth() {
+          if (document.getElementById('user-profile')) return;
+          if (skipWebAuthChrome()) return;
+          const host = document.getElementById('navigation-placeholder');
+          if (!host || host.querySelector('#user-profile')) return;
+          host.innerHTML = fallbackAuthMarkup();
+        }
+
         const handleAuth = () => {
         try {
+          ensureFallbackAuth();
           const loginBtn = document.getElementById('login-btn');
           const userProfile = document.getElementById('user-profile');
           const mobileLoginBtn = document.getElementById('mobile-login-btn');
@@ -408,7 +445,7 @@
                                  window.location.pathname.includes('dashboard') ||
                                  window.location.pathname.includes('login') ||
                                  window.location.pathname.includes('signup');
-              if (!isAdminPage) {
+              if (!isAdminPage && !skipWebAuthChrome()) {
                 console.warn('[RedsRacing Auth] #user-profile element not found on:', window.location.pathname);
                 console.warn('[RedsRacing Auth] This page may be missing the profile dropdown HTML');
               }
