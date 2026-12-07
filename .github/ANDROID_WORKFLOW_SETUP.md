@@ -72,7 +72,7 @@ A Google Play service account JSON key for uploading to Google Play Console.
   - **Invite new users** (or open the existing row if you already invited this email).
   - Enter the `**client_email`** from your JSON (looks like `name@YOUR_PROJECT_ID.iam.gserviceaccount.com`).
   - **Critical — app access:** the account must be allowed to change **this** app (`com.redsracing.app`). When you pick a role (e.g. **Release manager**), use **App permissions** / **Apps** and include your Reds Racing listing, not “no apps” or only another package.
-  - Permissions must include creating/editing releases on **testing tracks** (including **Closed testing**; the API track Gradle uses is `alpha`). **Release manager** or **Admin** on the app is typical. Exact labels vary by console version.
+  - Permissions must include creating/editing releases on **testing tracks** (including **Open testing**; the API track Gradle uses is `beta`). **Release manager** or **Admin** on the app is typical. Exact labels vary by console version.
   - Send the invite. Service accounts do not “accept” email; access applies once the user appears as **Active** in **Users and permissions**.
    Optional: some accounts still have **Settings → Developer account → API access** to link a Cloud project; if you see it, link the **same** GCP project where you created the service account and where **Google Play Android Developer API** is enabled.
 6. **Add to GitHub Secrets**
@@ -87,7 +87,7 @@ The workflow automatically:
 
 1. ✅ Builds the Android App Bundle (.aab)
 2. ✅ Signs it with your keystore
-3. ✅ Uploads the bundle to Google Play **closed testing** (Play Developer API track `alpha` — see `android/app/build.gradle.kts` `play { track }`)
+3. ✅ Uploads the bundle to Google Play **open testing** (Play Developer API track `beta` — see `android/app/build.gradle.kts` `play { track }`)
 4. ✅ Saves the .aab file as an artifact (downloadable for 30 days)
 
 ## Triggering the Workflow
@@ -185,8 +185,8 @@ Monitor at: [https://github.com/auhren1992/Redsracing/actions](https://github.co
 
 - First app upload to Play Console MUST be done manually
 - Subsequent builds can be uploaded automatically
-- The workflow uploads to **closed testing** by default (API track `**alpha`** in `android/app/build.gradle.kts`; in Play Console this is the default **Closed testing** track).
-- If you use multiple closed tracks or renamed tracks, confirm in Play Console that `**alpha`** is the track you want; change `play { track.set("…") }` if your default closed track differs.
+- The workflow uploads to **open testing** (API track `beta` in `android/app/build.gradle.kts`; Play Console label **Open testing**).
+- Closed testing is API track `alpha`. Production is `production`. Change `play { track.set("…") }` if the destination should differ.
 - You can promote builds between testing tracks and production in Play Console.
 - Artifacts are kept for **90 days** (see `android-build.yml`) and can be downloaded from the Actions tab
 
