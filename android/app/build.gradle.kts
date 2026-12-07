@@ -21,8 +21,8 @@ android {
         applicationId = "com.redsracing.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 228
-        versionName = "11.2.42"
+        versionCode = 229
+        versionName = "11.2.43"
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
@@ -80,8 +80,8 @@ kotlin {
 }
 
 play {
-    // Play Developer API track id (Play Console "Closed testing" default track is `alpha`).
-    track.set("alpha")
+    // Play Developer API track id. Open testing is `beta` (closed testing is `alpha`).
+    track.set("beta")
     defaultToAppBundles.set(true)
     // CI/local: JSON file path (Gradle -Pplay.serviceAccountCredentials=/abs/path.json)
     val credPath = (project.findProperty("play.serviceAccountCredentials") as? String)?.trim()

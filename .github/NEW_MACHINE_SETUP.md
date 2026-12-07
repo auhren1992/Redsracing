@@ -11,7 +11,7 @@ git checkout main
 git pull origin main
 ```
 
-Latest mobile release on `main` (when this doc was added): **11.2.42 (228)** — Play rejected 227 because that version code was already uploaded; same native shell as 11.2.41. Kotlin 2.4.21; GMA 25.5.0 + Firebase BOM 35.1.0; iOS Firebase ~> 12 + GMA ~> 13.
+Latest mobile release on `main` (when this doc was added): **11.2.43 (229)** — Play already has 228, so the duplicate upload failed; same native shell as 11.2.42. Kotlin 2.4.21; GMA 25.5.0 + Firebase BOM 35.1.0; iOS Firebase ~> 12 + GMA ~> 13.
 
 ## Already in Git (you get everything below with `git pull`)
 
