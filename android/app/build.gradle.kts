@@ -80,8 +80,9 @@ kotlin {
 }
 
 play {
-    // Play Developer API track id. Open testing is `beta` (closed testing is `alpha`).
-    track.set("beta")
+    // Play Developer API track id. Closed testing (available to testers on Google Play) is `alpha`.
+    // Open testing is `beta`; that track rejects a completed rollout until it is set up in Play Console.
+    track.set("alpha")
     defaultToAppBundles.set(true)
     // CI/local: JSON file path (Gradle -Pplay.serviceAccountCredentials=/abs/path.json)
     val credPath = (project.findProperty("play.serviceAccountCredentials") as? String)?.trim()
