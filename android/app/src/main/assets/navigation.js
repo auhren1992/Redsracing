@@ -251,30 +251,60 @@
           return false;
         }
 
-        function fallbackAuthMarkup() {
-          return ''
-            + '<header class="rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700">'
-            + '<nav class="container mx-auto px-4 py-3 flex items-center gap-3">'
-            + '<a href="index.html" class="font-racing text-2xl uppercase tracking-wide"><span class="title-blue">Reds</span><span class="neon-yellow">Racing</span></a>'
-            + '<div id="auth-section" class="ml-auto flex items-center">'
-            + '<a href="login.html" id="login-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold">Login</a>'
-            + '<div id="user-profile" class="relative dropdown hidden">'
-            + '<button type="button" class="dropdown-toggle flex items-center gap-2 bg-slate-800/70 px-3 py-2 rounded-lg border border-slate-600 text-white">'
-            + '<i class="fas fa-user text-xs"></i><span id="user-name">Driver</span></button>'
-            + '<div class="dropdown-menu modern-dropdown right-0 w-44">'
-            + '<a href="admin-console.html" class="dropdown-item">Dashboard</a>'
-            + '<a href="settings.html" class="dropdown-item">Settings</a>'
-            + '<a href="profile.html" class="dropdown-item">My Profile</a>'
-            + '<button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign Out</button>'
-            + '</div></div></div></nav></header>';
+        function authNode(tag, attrs, text) {
+          const node = document.createElement(tag);
+          const fields = attrs || {};
+          Object.keys(fields).forEach((key) => {
+            if (key === 'className') node.className = fields[key];
+            else node.setAttribute(key, fields[key]);
+          });
+          if (text) node.textContent = text;
+          return node;
+        }
+
+        function buildFallbackAuth() {
+          const header = authNode('header', { className: 'rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700' });
+          const nav = authNode('nav', { className: 'container mx-auto px-4 py-3 flex items-center gap-3' });
+          const brand = authNode('a', { href: 'index.html', className: 'font-racing text-2xl uppercase tracking-wide' });
+          brand.appendChild(authNode('span', { className: 'title-blue' }, 'Reds'));
+          brand.appendChild(authNode('span', { className: 'neon-yellow' }, 'Racing'));
+          const section = authNode('div', { id: 'auth-section', className: 'ml-auto flex items-center' });
+          section.appendChild(authNode('a', {
+            href: 'login.html',
+            id: 'login-btn',
+            className: 'bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold'
+          }, 'Login'));
+          const profile = authNode('div', { id: 'user-profile', className: 'relative dropdown hidden' });
+          const toggle = authNode('button', {
+            type: 'button',
+            className: 'dropdown-toggle flex items-center gap-2 bg-slate-800/70 px-3 py-2 rounded-lg border border-slate-600 text-white'
+          });
+          toggle.appendChild(authNode('i', { className: 'fas fa-user text-xs', 'aria-hidden': 'true' }));
+          toggle.appendChild(authNode('span', { id: 'user-name' }, 'Driver'));
+          const menu = authNode('div', { className: 'dropdown-menu modern-dropdown right-0 w-44' });
+          menu.appendChild(authNode('a', { href: 'admin-console.html', className: 'dropdown-item' }, 'Dashboard'));
+          menu.appendChild(authNode('a', { href: 'settings.html', className: 'dropdown-item' }, 'Settings'));
+          menu.appendChild(authNode('a', { href: 'profile.html', className: 'dropdown-item' }, 'My Profile'));
+          menu.appendChild(authNode('button', {
+            type: 'button',
+            id: 'user-logout',
+            className: 'dropdown-item w-full text-left'
+          }, 'Sign Out'));
+          profile.appendChild(toggle);
+          profile.appendChild(menu);
+          section.appendChild(profile);
+          nav.appendChild(brand);
+          nav.appendChild(section);
+          header.appendChild(nav);
+          return header;
         }
 
         function ensureFallbackAuth() {
           if (document.getElementById('user-profile')) return;
           if (skipWebAuthChrome()) return;
           const host = document.getElementById('navigation-placeholder');
-          if (!host || host.querySelector('#user-profile')) return;
-          host.innerHTML = fallbackAuthMarkup();
+          if (!host) return;
+          host.replaceChildren(buildFallbackAuth());
         }
 
         const handleAuth = () => {
