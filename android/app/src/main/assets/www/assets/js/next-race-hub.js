@@ -51,33 +51,35 @@
         .orderBy('date', 'asc')
         .limit(8)
         .get();
-      if (snap.empty) return null;
-      // Prefer superCup when available; skip rainouts
-      let chosen = null;
-      snap.forEach((d) => {
-        const r = Object.assign({ id: d.id }, d.data());
-        if (String(r.status || '').toLowerCase() === 'rainout') return;
-        if (!chosen) chosen = r;
-        if (!chosen._prefer && r.type === 'superCup') {
-          chosen = r;
-          chosen._prefer = true;
-        }
-      });
-      return chosen;
+      if (!snap.empty) {
+        // Prefer superCup when available; skip rainouts
+        let chosen = null;
+        snap.forEach((d) => {
+          const r = Object.assign({ id: d.id }, d.data());
+          if (String(r.status || '').toLowerCase() === 'rainout') return;
+          if (!chosen) chosen = r;
+          if (!chosen._prefer && r.type === 'superCup') {
+            chosen = r;
+            chosen._prefer = true;
+          }
+        });
+        if (chosen) return chosen;
+      }
     } catch (e) {
       console.warn('[next-race-hub] firestore races failed, trying JSON', e);
-      try {
-        const res = await fetch('data/schedule.json', { cache: 'no-store' });
-        const data = await res.json();
-        const season = (data.seasons || []).find((s) => s.year === (data.currentSeason || 2026));
-        const races = (season && season.races) || [];
-        const upcoming = races
-          .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
-          .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-        return upcoming.find((r) => r.type === 'superCup') || upcoming[0] || null;
-      } catch (_) {
-        return null;
-      }
+    }
+    // Empty Firestore OR query failure → static schedule.json
+    try {
+      const res = await fetch('data/schedule.json', { cache: 'no-store' });
+      const data = await res.json();
+      const season = (data.seasons || []).find((s) => s.year === (data.currentSeason || 2026));
+      const races = (season && season.races) || [];
+      const upcoming = races
+        .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      return upcoming.find((r) => r.type === 'superCup') || upcoming[0] || null;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -164,7 +166,7 @@
       return;
     }
 
-    if (!wx) {
+    if (!wx || wx.error) {
       box.innerHTML = note
         ? `<div class="nr-weather-card wx-risk-unknown"><div class="nr-weather-icon"><i class="fas fa-cloud-sun" aria-hidden="true"></i></div><div><div class="nr-weather-title">Team note</div><div class="nr-weather-sub">${esc(note)}</div></div></div>`
         : '<div class="nr-muted">Weather forecast unavailable for this track yet.</div>';

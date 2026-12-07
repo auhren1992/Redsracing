@@ -1611,11 +1611,11 @@
 
       // Countdown Timer with Dynamic NEXT Race
       (function() {
-        // Fallback 7pm local (not midnight) so countdown matches race night
-        let firstRaceDate = (window.RRRaceDateTime
-          ? window.RRRaceDateTime.raceDateTimeMs('2026-04-18', '19:00')
-          : new Date('2026-04-18T19:00:00').getTime());
-        let raceInfo = 'NEXT RACE: GRUNDY COUNTY SPEEDWAY'; // Default fallback
+        // No hard-coded past opener — until Firestore/JSON finds an upcoming race,
+        // show season-complete rather than a stale Grundy County countdown.
+        let firstRaceDate = null;
+        let raceInfo = 'SEASON SCHEDULE';
+        let seasonComplete = false;
 
         function escapeHtml(value) {
           return String(value)
@@ -1675,6 +1675,69 @@
           } catch (_) {}
         });
 
+        async function applyNextRace(nextRace) {
+          if (!nextRace) return false;
+          const raceDate = nextRace.date;
+          const startTime = nextRace.startTime;
+          if (window.RRRaceDateTime) {
+            const ms = window.RRRaceDateTime.raceDateTimeMs(raceDate, startTime);
+            if (ms != null) firstRaceDate = ms;
+          } else if (raceDate && raceDate.toDate) {
+            firstRaceDate = raceDate.toDate().getTime();
+          } else if (typeof raceDate === 'string') {
+            firstRaceDate = new Date(raceDate + 'T19:00:00').getTime();
+          }
+          const raceName = nextRace.eventName || nextRace.name || 'Next Race';
+          const trackName = nextRace.track || '';
+          const timeLabel = (startTime && String(startTime).toUpperCase() !== 'TBD')
+            ? ` · ${startTime}`
+            : '';
+          raceInfo = `NEXT RACE: ${raceName.toUpperCase()}${trackName ? ' - ' + trackName.toUpperCase() : ''}${timeLabel}`;
+          seasonComplete = false;
+          const raceInfoEl = document.querySelector('.race-info');
+          if (raceInfoEl) {
+            raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
+          }
+          seedTicker();
+          return { raceName, trackName, date: raceDate, startTime };
+        }
+
+        async function loadNextFromScheduleJson(todayStr) {
+          try {
+            const res = await fetch('data/schedule.json', { cache: 'no-store' });
+            if (!res.ok) return null;
+            const data = await res.json();
+            const year = data.currentSeason || 2026;
+            const season = (data.seasons || []).find((s) => s.year === year);
+            const races = (season && season.races) || [];
+            const upcoming = races
+              .filter((r) => String(r.date) >= todayStr && String(r.status || '').toLowerCase() !== 'rainout')
+              .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+            const next = upcoming.find((r) => r.type === 'superCup') || upcoming[0] || null;
+            if (!next) return null;
+            return await applyNextRace(next);
+          } catch (_) {
+            return null;
+          }
+        }
+
+        async function markSeasonComplete() {
+          seasonComplete = true;
+          firstRaceDate = null;
+          raceInfo = '2026 SEASON COMPLETE — SEE YOU NEXT YEAR';
+          const raceInfoEl = document.querySelector('.race-info');
+          if (raceInfoEl) {
+            raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
+          }
+          try {
+            document.getElementById('days').textContent = '0';
+            document.getElementById('hours').textContent = '0';
+            document.getElementById('minutes').textContent = '0';
+            document.getElementById('seconds').textContent = '0';
+          } catch (_) {}
+          seedTicker();
+        }
+
         // Fetch the next upcoming race from Firestore
         async function loadFirstRace() {
           let nextMeta = null;
@@ -1700,47 +1763,28 @@
                 if (!nextRace) nextRace = row;
               });
               if (!nextRace) {
-                console.log('No upcoming non-rainout races found for 2026, using fallback');
+                console.log('No upcoming non-rainout races found for 2026');
+                await markSeasonComplete();
                 return;
               }
-              const raceDate = nextRace.date;
-              const startTime = nextRace.startTime;
-
-              // Countdown targets admin startTime (e.g. 5:30 PM), not midnight
-              if (window.RRRaceDateTime) {
-                const ms = window.RRRaceDateTime.raceDateTimeMs(raceDate, startTime);
-                if (ms != null) firstRaceDate = ms;
-              } else if (raceDate && raceDate.toDate) {
-                firstRaceDate = raceDate.toDate().getTime();
-              } else if (typeof raceDate === 'string') {
-                firstRaceDate = new Date(raceDate + 'T19:00:00').getTime();
-              }
-
-              // Update race info text
-              const raceName = nextRace.eventName || nextRace.name || 'Next Race';
-              const trackName = nextRace.track || '';
-              const timeLabel = (startTime && String(startTime).toUpperCase() !== 'TBD')
-                ? ` · ${startTime}`
-                : '';
-              raceInfo = `NEXT RACE: ${raceName.toUpperCase()}${trackName ? ' - ' + trackName.toUpperCase() : ''}${timeLabel}`;
-              nextMeta = { raceName, trackName, date: raceDate, startTime };
-              
-              // Update the UI
-              const raceInfoEl = document.querySelector('.race-info');
-              if (raceInfoEl) {
-                raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
-              }
-
-              // Also refresh the LIVE ticker
-              seedTicker();
-
+              nextMeta = await applyNextRace(nextRace);
               console.log('Loaded next upcoming race from Firestore:', nextRace);
             } else {
-              console.log('No upcoming races found for 2026, using fallback');
+              console.log('No upcoming races found for 2026 — trying schedule.json');
+              const fromJson = await loadNextFromScheduleJson(todayStr);
+              if (!fromJson) await markSeasonComplete();
             }
           } catch (error) {
             console.error('Error loading next race:', error);
-            // Use fallback values if Firebase fails
+            try {
+              const todayStr = window.RRRaceDateTime
+                ? window.RRRaceDateTime.localTodayYmd()
+                : new Date().toISOString().split('T')[0];
+              const fromJson = await loadNextFromScheduleJson(todayStr);
+              if (!fromJson) await markSeasonComplete();
+            } catch (_) {
+              await markSeasonComplete();
+            }
           } finally {
             try {
               __rrLastNextMeta = nextMeta;
@@ -1753,6 +1797,15 @@
         }
 
         function updateCountdown() {
+          if (firstRaceDate == null || seasonComplete) {
+            try {
+              document.getElementById('days').textContent = '0';
+              document.getElementById('hours').textContent = '0';
+              document.getElementById('minutes').textContent = '0';
+              document.getElementById('seconds').textContent = '0';
+            } catch (_) {}
+            return;
+          }
           const now = new Date().getTime();
           const distance = firstRaceDate - now;
 

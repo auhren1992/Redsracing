@@ -394,11 +394,23 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Otherwise route based on saved auth / guest mode
-        if (guest) {
+        if (guest || isPersistedGuestMode()) {
+            isGuest = true
             binding.webview.loadUrl(siteUrl("index.html"))
             return
         }
         checkAuthAndRoute()
+    }
+
+    /** Guest continue stores mode=guest in app_prefs so cold start keeps MainActivity. */
+    private fun isPersistedGuestMode(): Boolean {
+        return try {
+            val prefs = getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+            prefs.getBoolean("remember_choice", false) &&
+                prefs.getString("mode", null) == "guest"
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun setupToolbarGradient() {
@@ -1560,6 +1572,7 @@ class AuthBridge(
     private val context: Context,
     private val firebaseAuthBridge: FirebaseAuthBridge = FirebaseAuthBridge(context),
     private val onLoginSuccessExtra: (() -> Unit)? = null,
+    private val onGuestContinueExtra: (() -> Unit)? = null,
 ) {
     private val prefs by lazy { context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE) }
 
@@ -1567,6 +1580,13 @@ class AuthBridge(
     fun onLoginSuccess() {
         prefs.edit().putBoolean("remember_choice", true).putString("mode", "signin").apply()
         onLoginSuccessExtra?.invoke()
+    }
+
+    /** Web "Continue as Guest" on standalone LoginActivity → open Main with guest flag. */
+    @android.webkit.JavascriptInterface
+    fun onGuestContinue() {
+        prefs.edit().putBoolean("remember_choice", true).putString("mode", "guest").apply()
+        onGuestContinueExtra?.invoke()
     }
 
     @android.webkit.JavascriptInterface

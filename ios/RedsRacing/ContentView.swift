@@ -123,7 +123,7 @@ struct ContentView: View {
                 // Bottom Navigation
                 bottomNav
             }
-            .edgesIgnoringSafeArea(.vertical)
+            .edgesIgnoringSafeArea(.top)
 
             // Loading indicator (only when not showing splash)
             if isLoading && !showSplash {

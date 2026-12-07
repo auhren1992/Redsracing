@@ -66,6 +66,34 @@ export function finishStandaloneAppLogin() {
   return false;
 }
 
+/** Guest continue → native Main shell (Android) / persist guestOk (iOS). */
+export function finishStandaloneAppGuest() {
+  if (!isStandaloneAppLogin() && !isNativeAppWebView()) return false;
+  try {
+    localStorage.setItem("rr_guest_ok", "1");
+  } catch (_) {}
+  try {
+    if (typeof window.AndroidAuth !== "undefined" && window.AndroidAuth?.onGuestContinue) {
+      window.AndroidAuth.onGuestContinue();
+      return true;
+    }
+  } catch (_) {}
+  try {
+    if (typeof window.FirebaseAuthBridge?.guestContinue === "function") {
+      window.FirebaseAuthBridge.guestContinue();
+      return true;
+    }
+  } catch (_) {}
+  try {
+    const h = window.webkit?.messageHandlers?.redsRacingAuth;
+    if (h && typeof h.postMessage === "function") {
+      h.postMessage({ action: "guestContinue" });
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
 export function nativeAppLockAvailable() {
   try {
     return !!(

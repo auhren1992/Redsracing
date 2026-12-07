@@ -77,7 +77,9 @@ function flagLabel(flag) {
 async function fetchNextRace() {
   const db = getFirebaseDb();
   const racesRef = collection(db, "races");
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = window.RRRaceDateTime
+    ? window.RRRaceDateTime.localTodayYmd()
+    : new Date().toISOString().split("T")[0];
   const q = query(
     racesRef,
     where("season", "==", 2026),
