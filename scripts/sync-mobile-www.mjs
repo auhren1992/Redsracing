@@ -7,6 +7,8 @@
  *   - ios/RedsRacing/www
  *
  * Usage: node scripts/sync-mobile-www.mjs
+ *
+ * This path is listed in the Android and iOS workflow filters so a push starts those builds.
  */
 
 import {
