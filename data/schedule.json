@@ -3,7 +3,7 @@
   "seasons": [
     {
       "year": 2026,
-      "isActive": true,
+      "isActive": false,
       "races": [
         {
           "raceNumber": 1,
@@ -113,7 +113,7 @@
           "eventName": "Tomah Speedway",
           "startTime": "TBD",
           "type": "superCup",
-          "status": "scheduled"
+          "status": "completed"
         },
         {
           "raceNumber": 11,
@@ -124,7 +124,7 @@
           "eventName": "Dells Raceway Park",
           "startTime": "TBD",
           "type": "superCup",
-          "status": "scheduled"
+          "status": "completed"
         },
         {
           "raceNumber": 12,
@@ -135,10 +135,10 @@
           "eventName": "Dells Raceway Park",
           "startTime": "TBD",
           "type": "superCup",
-          "status": "scheduled"
+          "status": "completed"
         }
       ],
-      "notes": "2026 American Super Cups Series — Regular Season Racing. Championship Banquet TBA."
+      "notes": "2026 American Super Cups Series \u2014 Regular Season Racing. Championship Banquet TBA."
     },
     {
       "year": 2025,
@@ -362,5 +362,6 @@
         }
       ]
     }
-  ]
+  ],
+  "seasonOver": true
 }

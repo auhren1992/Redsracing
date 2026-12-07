@@ -84,8 +84,11 @@ function renderSchedule(root, races, opts = {}) {
       // Normalize to renderer format
       const races = racesFs.map(r => ({
         date: r.date,
-        eventName: r.name,
-        name: r.name,
+        eventName: r.eventName || r.name,
+        name: r.eventName || r.name,
+        track: r.track || null,
+        city: r.city || null,
+        state: r.state || null,
         startTime: r.startTime || null,
         subtitle: r.special ? String(r.special) : (r.race ? `Race ${r.race}` : null),
       }));
@@ -98,11 +101,22 @@ function renderSchedule(root, races, opts = {}) {
 
   // Fallback to static JSON if Firestore unavailable/empty
   const data = await fetchJSON("data/schedule.json");
-  if (!data || !data.races) {
+  const seasonYear = data && (data.currentSeason || data.seasonYear);
+  const season = data && Array.isArray(data.seasons)
+    ? data.seasons.find((s) => s.year === seasonYear) || data.seasons[0]
+    : null;
+  const racesJson = (season && Array.isArray(season.races) && season.races)
+    || (data && Array.isArray(data.races) && data.races)
+    || null;
+  if (!racesJson || !racesJson.length) {
     root.innerHTML = '<p class="text-center text-slate-400">Schedule coming soon.</p>';
     return;
   }
-  const seasonOver = !!data.seasonOver;
-  const opts = { seasonOver, seasonYear: data.seasonYear, nextSeasonYear: data.nextSeasonYear };
-  renderSchedule(root, data.races, opts);
+  const seasonOver = !!(data && (data.seasonOver || (season && season.isActive === false)));
+  const opts = {
+    seasonOver,
+    seasonYear: seasonYear || (season && season.year),
+    nextSeasonYear: data && data.nextSeasonYear,
+  };
+  renderSchedule(root, racesJson, opts);
 })();

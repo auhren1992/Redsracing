@@ -44,7 +44,8 @@
       <meta name="twitter:image" content="/assets/img/og-default.jpg" />
       <script src="assets/js/page-meta.js" defer></script>
       <script src="assets/js/site-search.js" defer></script>
-  </head>
+    <link rel="stylesheet" href="styles/mobile-menu-tabs.css" />
+</head>
 <body class="flex flex-col min-h-screen">
   <div id="navigation-placeholder"></div>
 
@@ -285,7 +286,7 @@
       try {
         const todayStr = window.RRRaceDateTime
           ? window.RRRaceDateTime.localTodayYmd()
-          : new Date().toISOString().split('T')[0];
+          : (window.RRRaceDateTime ? window.RRRaceDateTime.localTodayYmd() : new Date().toISOString().split('T')[0]);
         const snap = await db.collection('races').where('season','==',2026).where('type','==','superCup').where('date','>=',todayStr).orderBy('date','asc').limit(1).get();
         if (!snap.empty) {
           const r = snap.docs[0].data();
@@ -366,7 +367,7 @@
         if (db2) {
           // Determine current race from schedule
           fetch('/data/schedule.json').then(function(r){ return r.json(); }).then(function(sched){
-            var today = new Date().toISOString().split('T')[0];
+            var today = (window.RRRaceDateTime ? window.RRRaceDateTime.localTodayYmd() : new Date().toISOString().split('T')[0]);
             var nextRace = null;
             for (var s of sched.seasons || []) {
               for (var race of s.races || []) {
@@ -459,5 +460,6 @@
 
   <script src="assets/js/cookie-consent.js"></script>
     <script src="assets/js/user-settings.js" defer></script>
+  <script src="assets/js/mobile-menu-tabs.js"></script>
 </body>
 </html>

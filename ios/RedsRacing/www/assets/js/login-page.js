@@ -11,6 +11,7 @@ import { resolveAppRoleForUser, defaultDashboardPath } from "./roles.js";
 import {
   applyNativeAppLock,
   finishStandaloneAppLogin,
+  finishStandaloneAppGuest,
   getNativeSession,
   isNativeAppWebView,
   nativeAppLockAvailable,
@@ -825,6 +826,7 @@ class LoginPageController {
    */
   handleContinueAsGuest() {
     try { localStorage.setItem('rr_guest_ok', '1'); } catch(_) {}
+    if (finishStandaloneAppGuest()) return;
     const returnTo = this.getReturnTo();
     navigateToInternal(returnTo || "/");
   }
@@ -844,7 +846,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (session.hasSession && session.biometricEnabled) {
         console.info("[Login] Native app: show biometric unlock (skip auto-redirect)");
       } else if (localStorage.getItem("rr_auth_uid")) {
-        console.info("[Login] Native app: auth marker present, redirecting");
+        console.info("[Login] Native app: auth marker present, opening main shell");
+        if (finishStandaloneAppLogin()) return;
         navigateToInternal(safeReturnTo || "/follower/index.html");
         return;
       }

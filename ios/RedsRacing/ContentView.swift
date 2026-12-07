@@ -123,7 +123,7 @@ struct ContentView: View {
                 // Bottom Navigation
                 bottomNav
             }
-            .edgesIgnoringSafeArea(.vertical)
+            .edgesIgnoringSafeArea(.top)
 
             // Loading indicator (only when not showing splash)
             if isLoading && !showSplash {
@@ -1148,9 +1148,12 @@ extension WebView.Coordinator: WKScriptMessageHandler {
                 return
             }
             if action == "guestContinue" {
-                // C3: user explicitly chose to continue as a guest — don't
-                // force them back to the login screen on next launch.
+                // Persist guest so the next launch skips forced login, and
+                // leave the login page the same way loginComplete does.
                 defaults.set(true, forKey: NativeAuthUserDefaultsKeys.guestOk)
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(name: .nativeLoginComplete, object: nil)
+                }
                 return
             }
             if action == "getSession" {

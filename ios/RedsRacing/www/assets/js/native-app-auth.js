@@ -47,23 +47,67 @@ export function isStandaloneAppLogin() {
   }
 }
 
-/** Tell native shell to open the main app WebView after auth (standalone login activity). */
+function shellCanReceiveAuth() {
+  return isStandaloneAppLogin() || isNativeAppWebView();
+}
+
+function callAndroidAuth(methodName) {
+  try {
+    const bridge = window.AndroidAuth;
+    const fn = bridge && bridge[methodName];
+    if (typeof fn !== "function") return false;
+    fn.call(bridge);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function postIosAuth(action) {
+  try {
+    const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.redsRacingAuth;
+    if (!h || typeof h.postMessage !== "function") return false;
+    h.postMessage({ action: action });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function rememberGuestChoice() {
+  try {
+    localStorage.setItem("rr_guest_ok", "1");
+  } catch (_) {}
+  try {
+    const bridge = window.FirebaseAuthBridge;
+    if (bridge && typeof bridge.guestContinue === "function") bridge.guestContinue();
+  } catch (_) {}
+}
+
+/**
+ * Tell native shell to open the main app after auth.
+ * True only when native navigation replaces the page (Android LoginActivity
+ * or iOS loginComplete). MainActivity's onLoginSuccess only stores prefs.
+ */
 export function finishStandaloneAppLogin() {
-  if (!isStandaloneAppLogin() && !isNativeAppWebView()) return false;
-  try {
-    if (typeof window.AndroidAuth !== "undefined" && window.AndroidAuth?.onLoginSuccess) {
-      window.AndroidAuth.onLoginSuccess();
-      return true;
-    }
-  } catch (_) {}
-  try {
-    const h = window.webkit?.messageHandlers?.redsRacingAuth;
-    if (h && typeof h.postMessage === "function") {
-      h.postMessage({ action: "loginComplete" });
-      return true;
-    }
-  } catch (_) {}
-  return false;
+  if (!shellCanReceiveAuth()) return false;
+  const androidCalled = callAndroidAuth("onLoginSuccess");
+  const iosLeftPage = postIosAuth("loginComplete");
+  const androidLeftPage = isStandaloneAppLogin() && androidCalled;
+  return androidLeftPage || iosLeftPage;
+}
+
+/**
+ * Guest continue. True only when native code leaves this page.
+ * Otherwise the caller must navigate itself.
+ */
+export function finishStandaloneAppGuest() {
+  if (!shellCanReceiveAuth()) return false;
+  rememberGuestChoice();
+  const androidCalled = callAndroidAuth("onGuestContinue");
+  const iosLeftPage = postIosAuth("guestContinue");
+  const androidLeftPage = isStandaloneAppLogin() && androidCalled;
+  return androidLeftPage || iosLeftPage;
 }
 
 export function nativeAppLockAvailable() {

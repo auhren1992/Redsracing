@@ -140,7 +140,12 @@ class LoginActivity : AppCompatActivity() {
         appLockBridge.attachWebView(webView)
         webView.addJavascriptInterface(firebaseAuthBridge, "FirebaseAuthBridge")
         webView.addJavascriptInterface(
-            AuthBridge(this, firebaseAuthBridge) { openMainApp() },
+            AuthBridge(
+                this,
+                firebaseAuthBridge,
+                onLoginSuccessExtra = { openMainApp(guest = false) },
+                onGuestContinueExtra = { openMainApp(guest = true) },
+            ),
             "AndroidAuth",
         )
         webView.addJavascriptInterface(appLockBridge, "AppLockBridge")

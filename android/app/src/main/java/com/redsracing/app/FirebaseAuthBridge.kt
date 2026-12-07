@@ -200,20 +200,22 @@ class FirebaseAuthBridge(private val context: Context) {
 
     /**
      * Check if a UID is stored (called natively on app launch).
-     * NOTE: this only reflects locally-persisted state and does not verify the
-     * stored UID against the current Firebase session. Prefer [hasValidSession]
-     * for routing decisions; this is kept for the biometric app-lock gate, which
-     * intentionally only needs to know "was someone signed in on this device".
+     * Local UID marker only (no token / native SDK check). Prefer
+     * [hasValidSession] for cold-start routing into MainActivity.
      */
     fun hasAuthUid(): Boolean {
         return peekStoredUid().isNotBlank()
     }
 
     /**
-     * Check whether the locally stored UID matches the currently signed-in
-     * Firebase user. Returns false (rather than true) whenever this cannot be
-     * verified, e.g. no stored UID, no current Firebase user, or a mismatch —
-     * which typically means a stale/tampered local marker.
+     * Whether the app may open MainActivity without forcing LoginActivity.
+     *
+     * Auth is WebView-primary: JS Firebase signs in and persists UID + ID token
+     * via this bridge. The native Firebase Auth SDK is often still signed-out,
+     * so requiring [FirebaseAuth.getInstance].currentUser caused cold starts to
+     * clear a good WebView session and bounce users to login forever.
+     *
+     * Order: native SDK match when present; otherwise stored UID + ID token.
      */
     fun hasValidSession(): Boolean {
         val storedUid = peekStoredUid()
@@ -224,6 +226,9 @@ class FirebaseAuthBridge(private val context: Context) {
             android.util.Log.e(TAG, "Failed to read current Firebase user", e)
             null
         }
-        return !currentUid.isNullOrBlank() && currentUid == storedUid
+        if (!currentUid.isNullOrBlank()) {
+            return currentUid == storedUid
+        }
+        return !getAuthToken().isNullOrBlank()
     }
 }
