@@ -1941,6 +1941,7 @@
                     <i class="fas fa-save mr-2"></i>Save Team Changes
                   </button>
                 </div>
+                <div id="driver-page-editor" class="mt-8 border-t border-slate-700 pt-6"></div>
               </div>
               
               <!-- Website Statistics Settings -->
@@ -2050,7 +2051,8 @@
                     </div>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Racing Season</label>
-                      <input type="text" id="racing-season" value="2025" class="modern-input w-full p-3 text-white" />
+                      <input type="text" id="racing-season" class="modern-input w-full p-3 text-white" placeholder="Leave blank to use the current year" />
+                      <p class="text-xs text-slate-500 mt-1">Jon and Jonny pages read this year. A blank value follows the calendar, so it rolls over each new year.</p>
                     </div>
                   </div>
                   
@@ -11772,7 +11774,8 @@
           'assets/js/feature-flags.js',
           'assets/js/admin-modules/bulk-photo-import.js',
           'assets/js/admin-modules/fan-passport.js',
-          'assets/js/admin-modules/quick-composer.js'
+          'assets/js/admin-modules/quick-composer.js',
+          'assets/js/admin-modules/driver-pages.js?v=20261207d'
         ];
         window.RR.adminAuthReady.then(function () {
           function loadNext(i) {

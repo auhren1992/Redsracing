@@ -375,7 +375,7 @@
       <script src="assets/js/page-meta.js" defer></script>
       <script src="assets/js/site-search.js" defer></script>
 </head>
-  <body>
+  <body data-rr-driver="jonny">
     <!-- Clean Modern Header -->
     <header class="bg-black/30 backdrop-blur-md sticky w-full top-0 z-50 border-b border-slate-700/50">
       <nav class="container mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 max-w-full">
@@ -602,11 +602,12 @@
               <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></div>
               <span class="text-sm font-semibold text-white">
                 <i class="fas fa-flag-checkered mr-1"></i>
-                Active Racing Season 2025
+                <span data-rr-field="season-label">Active Racing Season</span>
+                <script>document.currentScript.previousElementSibling.textContent = 'Active Racing Season ' + new Date().getFullYear();</script>
               </span>
             </div>
             
-            <h1 class="hero-title-3d text-6xl md:text-8xl font-racing uppercase tracking-wider mb-6">
+            <h1 class="hero-title-3d text-6xl md:text-8xl font-racing uppercase tracking-wider mb-6" data-rr-field="name">
               Jonny Kirsch
             </h1>
             
@@ -619,34 +620,34 @@
               <div class="h-px w-20 bg-gradient-to-l from-transparent via-yellow-400 to-transparent animate-pulse"></div>
             </div>
             
-            <p class="text-xl md:text-2xl font-bold text-slate-200 tracking-widest mb-12 max-w-3xl mx-auto">
+            <p class="text-xl md:text-2xl font-bold text-slate-200 tracking-widest mb-12 max-w-3xl mx-auto" data-rr-field="tagline">
               Rookie Sensation • Next Generation • Racing Legacy
             </p>
             
             <!-- Enhanced Stats Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <div class="stat-card-3d text-center group">
-                <div class="stat-number-3d mb-2">#88</div>
-                <div class="text-slate-300 font-semibold mb-1">Racing Number</div>
-                <div class="text-slate-500 text-sm">Up and Coming Driver</div>
+                <div class="stat-number-3d mb-2" data-rr-field="number">#88</div>
+                <div class="text-slate-300 font-semibold mb-1" data-rr-field="stat1-label">Racing Number</div>
+                <div class="text-slate-500 text-sm" data-rr-field="stat1-note">Up and Coming Driver</div>
                 <div class="progress-bar-3d mt-4">
                   <div class="progress-fill-3d" style="width: 100%"></div>
                 </div>
               </div>
               
               <div class="stat-card-3d text-center group">
-                <div class="stat-number-3d mb-2">2026</div>
-                <div class="text-slate-300 font-semibold mb-1">Rookie Year</div>
-                <div class="text-slate-500 text-sm">American Super Cups</div>
+                <div class="stat-number-3d mb-2" data-rr-field="stat2">2026</div>
+                <div class="text-slate-300 font-semibold mb-1" data-rr-field="stat2-label">Rookie Year</div>
+                <div class="text-slate-500 text-sm" data-rr-field="stat2-note">American Super Cups</div>
                 <div class="progress-bar-3d mt-4">
                   <div class="progress-fill-3d" style="width: 50%"></div>
                 </div>
               </div>
               
               <div class="stat-card-3d text-center group">
-                <div class="stat-number-3d mb-2">9</div>
-                <div class="text-slate-300 font-semibold mb-1">Years Old</div>
-                <div class="text-slate-500 text-sm">Young Talent</div>
+                <div class="stat-number-3d mb-2" data-rr-field="stat3">9</div>
+                <div class="text-slate-300 font-semibold mb-1" data-rr-field="stat3-label">Years Old</div>
+                <div class="text-slate-500 text-sm" data-rr-field="stat3-note">Young Talent</div>
                 <div class="progress-bar-3d mt-4">
                   <div class="progress-fill-3d" style="width: 80%"></div>
                 </div>
@@ -684,12 +685,12 @@
                   
                   <!-- Overlay Elements -->
                   <div class="absolute top-6 right-6 bg-red-600/90 backdrop-blur-sm px-4 py-2 rounded-full border border-red-400/30">
-                    <span class="text-white font-bold text-lg">#88</span>
+                    <span class="text-white font-bold text-lg" data-rr-field="number-badge">#88</span>
                   </div>
                   
                   <div class="absolute bottom-6 left-6 bg-black/80 backdrop-blur-sm px-6 py-3 rounded-xl border border-red-400/20">
-                    <p class="text-red-400 font-racing text-xl mb-1">THE ROOKIE</p>
-                    <p class="text-slate-300 text-sm">Rookie Sensation</p>
+                    <p class="text-red-400 font-racing text-xl mb-1" data-rr-field="role">THE ROOKIE</p>
+                    <p class="text-slate-300 text-sm" data-rr-field="role-sub">Rookie Sensation</p>
                     <div class="flex items-center mt-2">
                       <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></div>
                       <span class="text-xs text-green-400 font-semibold">Active</span>
@@ -699,10 +700,10 @@
                   <!-- Racing Achievements Overlay -->
                   <div class="absolute top-6 left-6 space-y-2">
                     <div class="bg-red-400/20 backdrop-blur-sm px-3 py-1 rounded-full border border-red-400/40">
-                      <span class="text-red-400 text-xs font-bold">🏁 ROOKIE 2026</span>
+                      <span class="text-red-400 text-xs font-bold" data-rr-field="chip1">🏁 ROOKIE 2026</span>
                     </div>
                     <div class="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-red-400/40">
-                      <span class="text-red-400 text-xs font-bold">⚡ 9 YEARS OLD</span>
+                      <span class="text-red-400 text-xs font-bold" data-rr-field="chip2">⚡ 9 YEARS OLD</span>
                     </div>
                   </div>
                 </div>
@@ -720,13 +721,13 @@
                 </h2>
                 
                 <div class="space-y-4 text-lg leading-relaxed">
-                  <p class="text-slate-300">
+                  <p class="text-slate-300" data-rr-field="story">
                     For nine-year-old Jonny, speed has always been a way of life. His journey began not on asphalt, but on dirt trails, mastering 4-wheelers and developing a natural feel for handling a machine at speed. This raw passion was later refined over 1.5 years of disciplined competition in indoor karting, where he learned sophisticated racecraft, precise control, and the art of the overtake. The first time he went to a race track was at 3 years old at Sycamore Speedway in 2018.
                   </p>
-                  <p class="text-slate-400">
+                  <p class="text-slate-400" data-rr-field="story">
                     Now, Jonny is ready to trade his kart for a stock car and step onto the big stage of the American Super Cups. He won't be doing it alone. This next chapter is a shared dream with his father, built on countless hours in the garage and a mutual love for the sport. When Jonny climbs behind the wheel of the iconic #88, he's not just a driver; he's the future of a family legacy.
                   </p>
-                  <p class="text-slate-400">
+                  <p class="text-slate-400" data-rr-field="story">
                     Off the track, Jonny's competitive spirit shines on the baseball diamond. The intense focus of the batter's box and the quick reflexes of an infielder translate directly to the split-second decisions required on the track.
                   </p>
                 </div>
@@ -739,35 +740,35 @@
                   Racing Journey
                 </h3>
                 
-                <div class="space-y-4">
-                  <div class="timeline-item-3d">
+                <div class="space-y-4" data-rr-timeline>
+                  <div class="timeline-item-3d" data-rr-timeline-item>
                     <div class="flex items-center justify-between mb-2">
-                      <h4 class="font-bold text-white">First Track Visit</h4>
-                      <span class="text-red-400 text-sm font-semibold">2018</span>
+                      <h4 class="font-bold text-white" data-rr-field="tl-title">First Track Visit</h4>
+                      <span class="text-red-400 text-sm font-semibold" data-rr-field="tl-year">2018</span>
                     </div>
-                    <p class="text-slate-400 text-sm">3 years old at Sycamore Speedway - where the passion began</p>
+                    <p class="text-slate-400 text-sm" data-rr-field="tl-body">3 years old at Sycamore Speedway - where the passion began</p>
                     <div class="progress-bar-3d mt-3">
                       <div class="progress-fill-3d" style="width: 50%"></div>
                     </div>
                   </div>
                   
-                  <div class="timeline-item-3d">
+                  <div class="timeline-item-3d" data-rr-timeline-item>
                     <div class="flex items-center justify-between mb-2">
-                      <h4 class="font-bold text-white">Indoor Karting</h4>
-                      <span class="text-red-400 text-sm font-semibold">2024-2025</span>
+                      <h4 class="font-bold text-white" data-rr-field="tl-title">Indoor Karting</h4>
+                      <span class="text-red-400 text-sm font-semibold" data-rr-field="tl-year">2024-2025</span>
                     </div>
-                    <p class="text-slate-400 text-sm">1.5 years mastering racecraft and precision control</p>
+                    <p class="text-slate-400 text-sm" data-rr-field="tl-body">1.5 years mastering racecraft and precision control</p>
                     <div class="progress-bar-3d mt-3">
                       <div class="progress-fill-3d" style="width: 75%"></div>
                     </div>
                   </div>
                   
-                  <div class="timeline-item-3d">
+                  <div class="timeline-item-3d" data-rr-timeline-item>
                     <div class="flex items-center justify-between mb-2">
-                      <h4 class="font-bold text-white">Rookie Season</h4>
-                      <span class="text-red-400 text-sm font-semibold">2026</span>
+                      <h4 class="font-bold text-white" data-rr-field="tl-title">Rookie Season</h4>
+                      <span class="text-red-400 text-sm font-semibold" data-rr-field="tl-year">2026</span>
                     </div>
-                    <p class="text-slate-400 text-sm">American Super Cups debut in #88 - the family legacy continues</p>
+                    <p class="text-slate-400 text-sm" data-rr-field="tl-body">American Super Cups debut in #88 - the family legacy continues</p>
                     <div class="progress-bar-3d mt-3">
                       <div class="progress-fill-3d" style="width: 100%"></div>
                     </div>
@@ -1311,6 +1312,7 @@
         }
       })();
     </script>
+    <script type="module" src="assets/js/driver-page-content.js?v=20261207d"></script>
     <script src="assets/js/speedhive-results.js?v=20251008"></script>
     <script src="assets/js/hotspot-mobile.js"></script>
     <!-- Sponsor Hotspots (Phase 3) -->
