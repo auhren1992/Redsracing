@@ -615,7 +615,18 @@
           <a href="settings.html" class="nav-link text-yellow-400" aria-current="page">Settings</a>
         </div>
 
-        <div class="settings-console-wrap ml-auto flex items-center gap-2 shrink-0">
+        <div id="auth-section" class="settings-console-wrap ml-auto flex items-center gap-2 shrink-0">
+          <a href="login.html" id="login-btn" class="bg-red-600 text-white px-3 py-2 rounded-md text-sm font-bold">Login</a>
+          <div id="user-profile" class="relative dropdown hidden">
+            <button type="button" class="dropdown-toggle flex items-center gap-2 bg-slate-800/70 px-3 py-2 rounded-lg border border-slate-600 text-white text-sm">
+              <i class="fas fa-user text-xs" aria-hidden="true"></i>
+              <span id="user-name">Driver</span>
+            </button>
+            <div class="dropdown-menu modern-dropdown right-0 w-44">
+              <a href="profile.html" class="dropdown-item">My Profile</a>
+              <button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign Out</button>
+            </div>
+          </div>
           <!-- Home stays visible for guests; admin-console links are hidden by navigation.js for non-admins -->
           <a
             href="index.html"

@@ -241,8 +241,110 @@
         
         onAuthStateChanged(auth, (user) => {
         // Wait for DOM to be ready before manipulating elements
+        function skipWebAuthChrome() {
+          const path = (window.location.pathname || '').toLowerCase();
+          if (/admin|dashboard|login|signup/.test(path)) return true;
+          try {
+            if (document.documentElement.classList.contains('rr-native-app')) return true;
+            if (window.__RR_NATIVE_APP__) return true;
+          } catch (_) {}
+          return false;
+        }
+
+        function authNode(tag, attrs, text) {
+          const node = document.createElement(tag);
+          const fields = attrs || {};
+          Object.keys(fields).forEach((key) => {
+            if (key === 'className') node.className = fields[key];
+            else node.setAttribute(key, fields[key]);
+          });
+          if (text) node.textContent = text;
+          return node;
+        }
+
+        function menuBarsIcon() {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', 'w-6 h-6');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('aria-hidden', 'true');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+          svg.appendChild(path);
+          return svg;
+        }
+
+        function buildMenuButton() {
+          const btn = authNode('button', {
+            type: 'button',
+            id: 'mobile-menu-button',
+            className: 'lg:hidden shrink-0 text-white focus:outline-none',
+            'aria-label': 'Open menu'
+          });
+          btn.appendChild(menuBarsIcon());
+          return btn;
+        }
+
+        function buildFallbackAuth() {
+          const header = authNode('header', { className: 'rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700' });
+          const nav = authNode('nav', { className: 'container mx-auto px-4 py-3 flex items-center gap-3' });
+          nav.appendChild(buildMenuButton());
+          const brand = authNode('a', { href: 'index.html', className: 'font-racing text-2xl uppercase tracking-wide' });
+          brand.appendChild(authNode('span', { className: 'title-blue' }, 'Reds'));
+          brand.appendChild(authNode('span', { className: 'neon-yellow' }, 'Racing'));
+          const section = authNode('div', { id: 'auth-section', className: 'ml-auto flex items-center' });
+          section.appendChild(authNode('a', {
+            href: 'login.html',
+            id: 'login-btn',
+            className: 'bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold'
+          }, 'Login'));
+          const profile = authNode('div', { id: 'user-profile', className: 'relative dropdown hidden' });
+          const toggle = authNode('button', {
+            type: 'button',
+            className: 'dropdown-toggle flex items-center gap-2 bg-slate-800/70 px-3 py-2 rounded-lg border border-slate-600 text-white'
+          });
+          toggle.appendChild(authNode('i', { className: 'fas fa-user text-xs', 'aria-hidden': 'true' }));
+          toggle.appendChild(authNode('span', { id: 'user-name' }, 'Driver'));
+          const menu = authNode('div', { className: 'dropdown-menu modern-dropdown right-0 w-44' });
+          menu.appendChild(authNode('a', { href: 'admin-console.html', className: 'dropdown-item' }, 'Dashboard'));
+          menu.appendChild(authNode('a', { href: 'settings.html', className: 'dropdown-item' }, 'Settings'));
+          menu.appendChild(authNode('a', { href: 'profile.html', className: 'dropdown-item' }, 'My Profile'));
+          menu.appendChild(authNode('button', {
+            type: 'button',
+            id: 'user-logout',
+            className: 'dropdown-item w-full text-left'
+          }, 'Sign Out'));
+          profile.appendChild(toggle);
+          profile.appendChild(menu);
+          section.appendChild(profile);
+          nav.appendChild(brand);
+          nav.appendChild(section);
+          header.appendChild(nav);
+          return header;
+        }
+
+        function dropOrphanMenuButton(host) {
+          const real = host.querySelector('#mobile-menu-button');
+          const orphan = document.querySelector('#mobile-menu-button[data-rr-orphan="1"]');
+          if (orphan && real && orphan !== real) orphan.remove();
+        }
+
+        function ensureFallbackAuth() {
+          if (document.getElementById('user-profile')) return;
+          if (skipWebAuthChrome()) return;
+          const host = document.getElementById('navigation-placeholder');
+          if (!host) return;
+          host.replaceChildren(buildFallbackAuth());
+          dropOrphanMenuButton(host);
+        }
+
         const handleAuth = () => {
         try {
+          ensureFallbackAuth();
           const loginBtn = document.getElementById('login-btn');
           const userProfile = document.getElementById('user-profile');
           const mobileLoginBtn = document.getElementById('mobile-login-btn');
@@ -408,7 +510,7 @@
                                  window.location.pathname.includes('dashboard') ||
                                  window.location.pathname.includes('login') ||
                                  window.location.pathname.includes('signup');
-              if (!isAdminPage) {
+              if (!isAdminPage && !skipWebAuthChrome()) {
                 console.warn('[RedsRacing Auth] #user-profile element not found on:', window.location.pathname);
                 console.warn('[RedsRacing Auth] This page may be missing the profile dropdown HTML');
               }
