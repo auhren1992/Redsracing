@@ -22,6 +22,34 @@
     document.head.appendChild(link);
   }
 
+  function labelSignIn(el, id) {
+    if (!el) return;
+    if (!el.id) el.id = id;
+    var span = el.querySelector('span');
+    if (span) span.textContent = 'Sign in';
+    else el.textContent = 'Sign in';
+  }
+
+  function ensureUserProfile(parent) {
+    if (!parent || document.getElementById('user-profile')) return;
+    var profile = document.createElement('div');
+    profile.id = 'user-profile';
+    profile.className = 'relative dropdown hidden';
+    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown"><a href="profile.html" class="dropdown-item">My Profile</a><a href="settings.html" class="dropdown-item">Settings</a><button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign out</button></div>';
+    parent.appendChild(profile);
+  }
+
+  function normalizeSignIn() {
+    try {
+      labelSignIn(document.querySelector('.home-mobile-bar a.login, header #login-btn'), 'login-btn');
+      labelSignIn(document.querySelector('header nav a[href="login.html"]'), 'login-btn');
+      var desktop = document.getElementById('login-btn');
+      if (desktop && desktop.parentElement) ensureUserProfile(desktop.parentElement);
+      var mobile = document.querySelector('#mobile-menu a[href="login.html"]');
+      labelSignIn(mobile, 'mobile-login-btn');
+    } catch (_) {}
+  }
+
   function mountProChrome() {
     try {
       if (document.body && document.body.classList.contains('admin-console-page')) return;
@@ -411,6 +439,7 @@
 
         const handleAuth = () => {
         try {
+          normalizeSignIn();
           ensureFallbackAuth();
           const loginBtn = document.getElementById('login-btn');
           const userProfile = document.getElementById('user-profile');
@@ -1358,6 +1387,7 @@
   }
 
   function ready() {
+    try { normalizeSignIn(); } catch (_) {}
     try { hideAdminConsoleLinks(); } catch (_) {} // Hide admin links by default until role verified
     try { upgradeNavMenus(); } catch (_) {}
     try { quietNavLabels(); } catch (_) {}
