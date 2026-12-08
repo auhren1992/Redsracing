@@ -5,7 +5,7 @@
   function proChromeHref() {
     var scripts = document.querySelectorAll('script[src*="navigation.js"]');
     var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
-    var file = 'styles/pro-chrome.css?v=20261208c';
+    var file = 'styles/pro-chrome.css?v=20261208d';
     if (src.indexOf('assets/js/navigation.js') !== -1) {
       return src.replace('assets/js/navigation.js', file);
     }
@@ -42,8 +42,36 @@
     var profile = document.createElement('div');
     profile.id = 'user-profile';
     profile.className = 'relative dropdown hidden';
-    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown hidden"><a href="profile.html" class="dropdown-item">My Profile</a><a href="settings.html" class="dropdown-item">Settings</a><button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign out</button></div>';
+    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown hidden"></div>';
     parent.appendChild(profile);
+  }
+
+  function accountMenuItem(tag, attrs, text) {
+    var el = document.createElement(tag);
+    Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+    el.textContent = text;
+    return el;
+  }
+
+  function unifyAccountMenu() {
+    try {
+      var profile = document.getElementById('user-profile');
+      if (!profile || profile.dataset.rrAccountMenu === '1') return;
+      var menu = profile.querySelector('.dropdown-menu');
+      if (!menu) return;
+      profile.dataset.rrAccountMenu = '1';
+      menu.className = 'dropdown-menu modern-dropdown hidden';
+      menu.replaceChildren(
+        accountMenuItem('a', { href: 'profile.html', class: 'dropdown-item' }, 'My Profile'),
+        accountMenuItem('a', { href: 'settings.html', class: 'dropdown-item' }, 'Settings'),
+        accountMenuItem('a', { href: 'admin-console.html', class: 'dropdown-item', hidden: '' }, 'Dashboard'),
+        accountMenuItem('button', { type: 'button', id: 'user-logout', class: 'dropdown-item' }, 'Sign out')
+      );
+      var btn = profile.querySelector('.dropdown-toggle');
+      if (!btn) return;
+      btn.textContent = 'Account';
+      btn.classList.add('nav-link');
+    } catch (_) {}
   }
 
   function normalizeSignIn() {
@@ -54,6 +82,7 @@
       if (desktop && desktop.parentElement) ensureUserProfile(desktop.parentElement);
       var mobile = document.querySelector('#mobile-menu a[href="login.html"]');
       labelSignIn(mobile, 'mobile-login-btn');
+      unifyAccountMenu();
     } catch (_) {}
   }
 
@@ -75,6 +104,7 @@
     } catch (_) {}
   }
   primeAuthMode();
+  unifyAccountMenu();
 
   function stripEmojiText(value) {
     return String(value || '')
@@ -457,6 +487,7 @@
         try {
           normalizeSignIn();
           ensureFallbackAuth();
+          unifyAccountMenu();
           const loginBtn = document.getElementById('login-btn');
           const userProfile = document.getElementById('user-profile');
           const mobileLoginBtn = document.getElementById('mobile-login-btn');
@@ -762,6 +793,7 @@
     if (window.location.pathname.includes('admin-console')) return;
     document.querySelectorAll('a[href*="admin-console"]').forEach(function(link) {
       if (link.id === 'login-btn' || link.id === 'mobile-login-btn') return;
+      link.setAttribute('hidden', '');
       link.style.display = 'none';
     });
   }
@@ -782,6 +814,7 @@
       } catch (_) {}
       if (isAdminAppRole(appRole)) {
         document.querySelectorAll('a[href*="admin-console"]').forEach(function(link) {
+          link.removeAttribute('hidden');
           link.style.display = '';
         });
         console.log('[RedsRacing Auth] Admin role confirmed — admin links visible');

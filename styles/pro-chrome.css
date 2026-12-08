@@ -457,6 +457,21 @@ html:not(.rr-native-app) #user-profile > .dropdown-menu {
   pointer-events: none !important;
 }
 
+html:not(.rr-native-app) #user-profile > .dropdown-menu .dropdown-item {
+  justify-content: flex-start !important;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+html:not(.rr-native-app) #user-profile a[hidden] {
+  display: none !important;
+}
+
 html:not(.rr-native-app) #user-profile > .dropdown-menu:not(.hidden) {
   display: block !important;
   visibility: visible !important;
