@@ -368,3 +368,51 @@
     color: #e2e8f0 !important;
   }
 }
+
+/* Signed out: one Sign in button. Signed in: that button hides and Account shows. */
+html:not(.rr-native-app) body[data-auth="signed-in"] #login-btn,
+html:not(.rr-native-app) body[data-auth="signed-in"] #mobile-login-btn,
+html:not(.rr-native-app) body[data-auth="signed-in"] a.login,
+html:not(.rr-native-app) body[data-auth="signed-in"] #account-toggle-loggedout {
+  display: none !important;
+}
+
+html:not(.rr-native-app) body[data-auth="signed-out"] #login-btn,
+html:not(.rr-native-app) body[data-auth="signed-out"] a.login,
+html:not(.rr-native-app) body[data-auth="signed-out"] #mobile-login-btn {
+  display: flex !important;
+}
+
+html:not(.rr-native-app) body[data-auth="signed-out"] #user-profile,
+html:not(.rr-native-app) body[data-auth="signed-out"] #mobile-user-profile {
+  display: none !important;
+}
+
+html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile,
+html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile.hidden {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-direction: column;
+  width: 100%;
+}
+
+html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile > .dropdown-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #f7ff00 !important;
+  background: #f7ff00 !important;
+  color: #070b14 !important;
+  box-shadow: 0 0 18px rgb(247 255 0 / 0.35);
+}
+
+html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile .text-left,
+html:not(.rr-native-app) body[data-auth="signed-in"] #user-name {
+  display: block !important;
+  color: #070b14 !important;
+}

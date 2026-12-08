@@ -28,6 +28,13 @@
     var span = el.querySelector('span');
     if (span) span.textContent = 'Sign in';
     else el.textContent = 'Sign in';
+    if (el.dataset.rrSignBound) return;
+    el.dataset.rrSignBound = '1';
+    el.addEventListener('click', function (event) {
+      if (document.body.getAttribute('data-auth') !== 'signed-in') return;
+      event.preventDefault();
+      window.location.href = 'profile.html';
+    });
   }
 
   function ensureUserProfile(parent) {
