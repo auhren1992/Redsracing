@@ -5,7 +5,7 @@
   function proChromeHref() {
     var scripts = document.querySelectorAll('script[src*="navigation.js"]');
     var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
-    var file = 'styles/pro-chrome.css?v=20261208b';
+    var file = 'styles/pro-chrome.css?v=20261208c';
     if (src.indexOf('assets/js/navigation.js') !== -1) {
       return src.replace('assets/js/navigation.js', file);
     }
@@ -42,7 +42,7 @@
     var profile = document.createElement('div');
     profile.id = 'user-profile';
     profile.className = 'relative dropdown hidden';
-    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown"><a href="profile.html" class="dropdown-item">My Profile</a><a href="settings.html" class="dropdown-item">Settings</a><button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign out</button></div>';
+    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown hidden"><a href="profile.html" class="dropdown-item">My Profile</a><a href="settings.html" class="dropdown-item">Settings</a><button type="button" id="user-logout" class="dropdown-item w-full text-left">Sign out</button></div>';
     parent.appendChild(profile);
   }
 
@@ -66,6 +66,15 @@
     } catch (_) {}
   }
   mountProChrome();
+
+  function primeAuthMode() {
+    try {
+      if (!document.body) return;
+      var uid = localStorage.getItem('rr_auth_uid');
+      document.body.setAttribute('data-auth', uid ? 'signed-in' : 'signed-out');
+    } catch (_) {}
+  }
+  primeAuthMode();
 
   function stripEmojiText(value) {
     return String(value || '')

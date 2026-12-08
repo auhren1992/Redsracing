@@ -16,6 +16,7 @@
     left: 0 !important;
     top: 0 !important;
     bottom: 0 !important;
+    box-sizing: border-box !important;
     width: 260px !important;
     max-width: 260px !important;
     height: 100vh !important;
@@ -109,7 +110,12 @@
     white-space: nowrap;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header nav > div,
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header nav > div > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header nav > div:not(#auth-section, #user-profile),
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links {
     display: flex !important;
     flex-direction: column !important;
@@ -119,7 +125,7 @@
     margin: 1.15rem 0 0 !important;
     position: static !important;
     flex: 1 1 auto !important;
-    padding-bottom: 5.5rem !important;
+    padding-bottom: 4.75rem !important;
   }
 
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links a.login {
@@ -186,8 +192,23 @@
   }
 
   html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) #auth-section {
-    margin-top: auto;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: auto !important;
     padding-top: 1rem;
+    gap: 0.55rem;
+    box-sizing: border-box;
+  }
+
+  html:not(.rr-native-app) #rr-theme-toggle {
+    align-self: flex-end !important;
+    position: static !important;
+    flex: none !important;
   }
 
   html:not(.rr-native-app) body:not(.admin-console-page) #login-btn {
@@ -245,7 +266,7 @@
     transform: none !important;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page) header .dropdown-menu:not(.hidden),
+  html:not(.rr-native-app) body:not(.admin-console-page) header .dropdown:not(#user-profile) > .dropdown-menu:not(.hidden),
   html:not(.rr-native-app) body:not(.admin-console-page) header .dropdown-menu-nested:not(.hidden) {
     display: block !important;
     visibility: visible !important;
@@ -369,10 +390,17 @@
   }
 }
 
-/* Signed out: one Sign in button. Signed in: that button hides and Account shows. */
+/* Account stays hidden until sign-in is confirmed. Sign in and Account never show together. */
+html:not(.rr-native-app) #user-profile,
+html:not(.rr-native-app) #mobile-user-profile,
+html:not(.rr-native-app) #account-toggle-loggedout {
+  display: none !important;
+}
+
 html:not(.rr-native-app) body[data-auth="signed-in"] #login-btn,
 html:not(.rr-native-app) body[data-auth="signed-in"] #mobile-login-btn,
-html:not(.rr-native-app) body[data-auth="signed-in"] a.login,
+html:not(.rr-native-app) body[data-auth="signed-in"]:not(.mobile-app) .home-mobile-bar .links a.login,
+html:not(.rr-native-app) body[data-auth="signed-in"]:not(.rr-auth-page) header a.login,
 html:not(.rr-native-app) body[data-auth="signed-in"] #account-toggle-loggedout {
   display: none !important;
 }
@@ -383,27 +411,31 @@ html:not(.rr-native-app) body[data-auth="signed-out"] #mobile-login-btn {
   display: flex !important;
 }
 
-html:not(.rr-native-app) body[data-auth="signed-out"] #user-profile,
-html:not(.rr-native-app) body[data-auth="signed-out"] #mobile-user-profile {
-  display: none !important;
-}
-
 html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile,
 html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile.hidden {
   display: flex !important;
   visibility: visible !important;
   opacity: 1 !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
   flex-direction: column;
-  width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-top: auto !important;
 }
 
 html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile > .dropdown-toggle {
   display: flex !important;
   align-items: center;
   justify-content: center !important;
-  width: 100%;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
   min-height: 44px;
+  height: auto !important;
   padding: 0.7rem 0.9rem;
+  overflow: hidden;
   border-radius: 8px;
   border: 1px solid #f7ff00 !important;
   background: #f7ff00 !important;
@@ -415,4 +447,27 @@ html:not(.rr-native-app) body[data-auth="signed-in"] #user-profile .text-left,
 html:not(.rr-native-app) body[data-auth="signed-in"] #user-name {
   display: block !important;
   color: #070b14 !important;
+}
+
+/* Account menu stays closed until clicked, then opens up inside the sidebar. */
+html:not(.rr-native-app) #user-profile > .dropdown-menu {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html:not(.rr-native-app) #user-profile > .dropdown-menu:not(.hidden) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  transform: none !important;
 }
