@@ -121,6 +121,15 @@
         ]
       },
       {
+        "source": "/legends.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      },
+      {
         "source": "/styles/pro-chrome.css",
         "headers": [
           {
