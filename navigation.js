@@ -2,28 +2,32 @@
 (function () {
   'use strict';
 
+  function proChromeHref() {
+    var scripts = document.querySelectorAll('script[src*="navigation.js"]');
+    var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
+    var file = 'styles/pro-chrome.css?v=20261208b';
+    if (src.indexOf('assets/js/navigation.js') !== -1) {
+      return src.replace('assets/js/navigation.js', file);
+    }
+    if (src) return src.replace(/navigation\.js(\?.*)?$/, file);
+    return file;
+  }
+
+  function appendStyle(id, href) {
+    if (document.getElementById(id)) return;
+    var link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
   function mountProChrome() {
     try {
-      if (document.getElementById('rr-pro-chrome')) return;
       if (document.body && document.body.classList.contains('admin-console-page')) return;
-      var scripts = document.querySelectorAll('script[src*="navigation.js"]');
-      var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : 'navigation.js';
-      var href = 'styles/pro-chrome.css?v=20261208b';
-      if (src && src.indexOf('assets/js/navigation.js') !== -1) {
-        href = src.replace('assets/js/navigation.js', 'styles/pro-chrome.css?v=20261208b');
-      } else if (src) {
-        href = src.replace(/navigation\.js(\?.*)?$/, 'styles/pro-chrome.css?v=20261208b');
-      }
-      var link = document.createElement('link');
-      link.id = 'rr-pro-chrome';
-      link.rel = 'stylesheet';
-      link.href = href;
-      document.head.appendChild(link);
-      var pages = document.createElement('link');
-      pages.id = 'rr-pro-pages';
-      pages.rel = 'stylesheet';
-      pages.href = href.replace('pro-chrome.css', 'pro-pages.css');
-      document.head.appendChild(pages);
+      var href = proChromeHref();
+      appendStyle('rr-pro-chrome', href);
+      appendStyle('rr-pro-pages', href.replace('pro-chrome.css', 'pro-pages.css'));
     } catch (_) {}
   }
   mountProChrome();

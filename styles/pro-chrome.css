@@ -5,12 +5,12 @@
  */
 
 @media (width >= 1024px) {
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.mobile-app):not(.rr-auth-page) {
+  html:not(.rr-native-app) body:not(.admin-console-page, .mobile-app, .rr-auth-page) {
     padding-left: 260px !important;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.mobile-app):not(.rr-auth-page) header.sticky,
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.mobile-app):not(.rr-auth-page) header[class*="sticky"],
+  html:not(.rr-native-app) body:not(.admin-console-page, .mobile-app, .rr-auth-page) header.sticky,
+  html:not(.rr-native-app) body:not(.admin-console-page, .mobile-app, .rr-auth-page) header[class*="sticky"],
   html:not(.rr-native-app) body:not(.mobile-app) header.home-mobile-bar {
     position: fixed !important;
     left: 0 !important;
@@ -39,8 +39,8 @@
     overflow: visible !important;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) header nav,
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) header > nav {
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header nav,
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header > nav {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -109,7 +109,7 @@
     white-space: nowrap;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) header nav > div,
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) header nav > div,
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links {
     display: flex !important;
     flex-direction: column !important;
@@ -185,7 +185,7 @@
     padding-right: 0.9rem !important;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) #auth-section {
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) #auth-section {
     margin-top: auto;
     padding-top: 1rem;
   }
@@ -201,12 +201,12 @@
     padding: 0.75rem 1rem !important;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .dropdown {
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) .dropdown {
     position: relative;
   }
 
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .dropdown-menu,
-  html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .dropdown-menu-nested {
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) .dropdown-menu,
+  html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) .dropdown-menu-nested {
     position: absolute !important;
     left: calc(100% + 18px) !important;
     top: 0 !important;
