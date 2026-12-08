@@ -75,7 +75,7 @@
       <div id="mobile-menu-tabs" class="mobile-menu-tabs" aria-hidden="true">
         <!-- Header -->
         <div class="mobile-menu-header">
-          <div class="mobile-menu-logo">REDSRACING</div>
+          <div class="mobile-menu-logo"><span>Reds</span><span class="y">Racing</span></div>
           <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
             <i class="fas fa-times"></i>
           </button>
@@ -282,11 +282,11 @@
         
         <!-- Login Button (shown when not logged in) -->
         <div style="padding: 1rem;">
-          <a href="login.html" id="mobile-menu-login-link" class="mobile-nav-link" style="background: linear-gradient(135deg, #ef4444, #dc2626); border-color: #ef4444;">
-            <div class="mobile-nav-link-icon" style="background: rgba(255, 255, 255, 0.2); color: white;">
+          <a href="login.html" id="mobile-menu-login-link" class="mobile-nav-link">
+            <div class="mobile-nav-link-icon">
               <i class="fas fa-sign-in-alt"></i>
             </div>
-            <span style="color: white;">Driver Login</span>
+            <span>Sign in</span>
           </a>
         </div>
       </div>

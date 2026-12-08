@@ -2,6 +2,54 @@
 (function () {
   'use strict';
 
+  function mountProChrome() {
+    try {
+      if (document.getElementById('rr-pro-chrome')) return;
+      if (document.body && document.body.classList.contains('admin-console-page')) return;
+      var scripts = document.querySelectorAll('script[src*="navigation.js"]');
+      var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : 'navigation.js';
+      var href = 'styles/pro-chrome.css?v=20261208b';
+      if (src && src.indexOf('assets/js/navigation.js') !== -1) {
+        href = src.replace('assets/js/navigation.js', 'styles/pro-chrome.css?v=20261208b');
+      } else if (src) {
+        href = src.replace(/navigation\.js(\?.*)?$/, 'styles/pro-chrome.css?v=20261208b');
+      }
+      var link = document.createElement('link');
+      link.id = 'rr-pro-chrome';
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+      var pages = document.createElement('link');
+      pages.id = 'rr-pro-pages';
+      pages.rel = 'stylesheet';
+      pages.href = href.replace('pro-chrome.css', 'pro-pages.css');
+      document.head.appendChild(pages);
+    } catch (_) {}
+  }
+  mountProChrome();
+
+  function stripEmojiText(value) {
+    return String(value || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function quietNavLabels() {
+    try {
+      if (window.__RR_NATIVE_APP__ || document.documentElement.classList.contains('rr-native-app')) return;
+      if (/RedsRacingApp\//.test(navigator.userAgent || '')) return;
+      var nodes = document.querySelectorAll(
+        'header .nav-link, header .dropdown-toggle, #mobile-menu .mobile-nav-item, #mobile-menu .mobile-accordion > span'
+      );
+      nodes.forEach(function (el) {
+        el.childNodes.forEach(function (node) {
+          if (node.nodeType === 3) node.nodeValue = ' ' + stripEmojiText(node.nodeValue) + ' ';
+        });
+      });
+    } catch (_) {}
+  }
+
   /** Home link after sign-out from role hub pages under fan/, crew/, or racer/. */
   function rrPostLogoutHome() {
     try {
@@ -289,11 +337,18 @@
           return btn;
         }
 
+        function navDrop(label) {
+          const wrap = authNode('div', { className: 'relative dropdown' });
+          wrap.appendChild(authNode('button', { type: 'button', className: 'dropdown-toggle nav-link' }, label));
+          wrap.appendChild(authNode('div', { className: 'dropdown-menu modern-dropdown hidden' }));
+          return wrap;
+        }
+
         function buildFallbackAuth() {
           const header = authNode('header', { className: 'rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700' });
           const nav = authNode('nav', { className: 'container mx-auto px-4 py-3 flex items-center gap-3' });
           nav.appendChild(buildMenuButton());
-          const brand = authNode('a', { href: 'index.html', className: 'font-racing text-2xl uppercase tracking-wide' });
+          const brand = authNode('a', { href: 'index.html', className: 'rr-brand font-racing text-2xl uppercase tracking-wide' });
           brand.appendChild(authNode('span', { className: 'title-blue' }, 'Reds'));
           brand.appendChild(authNode('span', { className: 'neon-yellow' }, 'Racing'));
           const section = authNode('div', { id: 'auth-section', className: 'ml-auto flex items-center' });
@@ -301,7 +356,7 @@
             href: 'login.html',
             id: 'login-btn',
             className: 'bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold'
-          }, 'Login'));
+          }, 'Sign in'));
           const profile = authNode('div', { id: 'user-profile', className: 'relative dropdown hidden' });
           const toggle = authNode('button', {
             type: 'button',
@@ -321,8 +376,14 @@
           profile.appendChild(toggle);
           profile.appendChild(menu);
           section.appendChild(profile);
+          const links = authNode('div', { className: 'hidden lg:flex items-center space-x-6 font-bold ml-auto' });
+          links.appendChild(authNode('a', { href: 'index.html', className: 'nav-link' }, 'Home'));
+          links.appendChild(navDrop('Drivers'));
+          links.appendChild(navDrop('Racing'));
+          links.appendChild(navDrop('Community'));
+          links.appendChild(section);
           nav.appendChild(brand);
-          nav.appendChild(section);
+          nav.appendChild(links);
           header.appendChild(nav);
           return header;
         }
@@ -340,6 +401,8 @@
           if (!host) return;
           host.replaceChildren(buildFallbackAuth());
           dropOrphanMenuButton(host);
+          try { upgradeNavMenus(); } catch (_) {}
+          try { quietNavLabels(); } catch (_) {}
         }
 
         const handleAuth = () => {
@@ -649,6 +712,7 @@
     // Don't hide links if we're on the admin console page itself
     if (window.location.pathname.includes('admin-console')) return;
     document.querySelectorAll('a[href*="admin-console"]').forEach(function(link) {
+      if (link.id === 'login-btn' || link.id === 'mobile-login-btn') return;
       link.style.display = 'none';
     });
   }
@@ -1034,9 +1098,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown hidden">
-                  <a href="driver.html" class="dropdown-item">👤 Profile</a>
-                  <a href="gallery.html" class="dropdown-item">📸 Gallery</a>
-                  <a href="jons.html" class="dropdown-item">📊 K1 Karting Archive</a>
+                  <a href="driver.html" class="dropdown-item">Profile</a>
+                  <a href="gallery.html" class="dropdown-item">Gallery</a>
+                  <a href="jons.html" class="dropdown-item">K1 Karting Archive</a>
                 </div>
               </div>
               <div class="relative dropdown-nested">
@@ -1045,9 +1109,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown hidden">
-                  <a href="jonny.html" class="dropdown-item">👤 Profile</a>
-                  <a href="jonny-gallery.html" class="dropdown-item">📸 Gallery</a>
-                  <a href="jonny-results.html" class="dropdown-item">📊 Race Results</a>
+                  <a href="jonny.html" class="dropdown-item">Profile</a>
+                  <a href="jonny-gallery.html" class="dropdown-item">Gallery</a>
+                  <a href="jonny-results.html" class="dropdown-item">Race Results</a>
                 </div>
               </div>
               <a href="legends.html" class="dropdown-item">Team Legends</a>
@@ -1057,27 +1121,27 @@
         if (label.includes('racing')) {
           console.log('[RedsRacing] Upgrading Racing desktop menu');
           menu.innerHTML = `
-            <a href="live.html" class="dropdown-item">🔴 Live Race</a>
-            <a href="next-race.html" class="dropdown-item">⚡ Next Race Hub</a>
-            <a href="schedule.html" class="dropdown-item">📅 Schedule</a>
-            <a href="stats.html" class="dropdown-item">📊 Season Stats</a>
-            <a href="recaps.html" class="dropdown-item">🏁 Race Recaps</a>
-            <a href="leaderboard.html" class="dropdown-item">🏆 Leaderboard</a>
-            <a href="tracks.html" class="dropdown-item">🗺️ Track Guides</a>
-            <a href="videos.html" class="dropdown-item">🎥 Videos</a>
+            <a href="live.html" class="dropdown-item">Live Race</a>
+            <a href="next-race.html" class="dropdown-item">Next Race Hub</a>
+            <a href="schedule.html" class="dropdown-item">Schedule</a>
+            <a href="stats.html" class="dropdown-item">Season Stats</a>
+            <a href="recaps.html" class="dropdown-item">Race Recaps</a>
+            <a href="leaderboard.html" class="dropdown-item">Leaderboard</a>
+            <a href="tracks.html" class="dropdown-item">Track Guides</a>
+            <a href="videos.html" class="dropdown-item">Videos</a>
           `;
         }
         if (label.includes('community')) {
           console.log('[RedsRacing] Upgrading Community desktop menu');
           menu.innerHTML = `
-            <a href="predictions.html" class="dropdown-item">🏆 Predictions</a>
-            <a href="fan-wall.html" class="dropdown-item">📣 Fan Wall</a>
-            <a href="qna.html" class="dropdown-item">❓ Q&A</a>
-            <a href="feedback.html" class="dropdown-item">💬 Feedback</a>
-            <a href="about.html" class="dropdown-item">ℹ️ About Us</a>
-            <a href="contact.html" class="dropdown-item">📞 Contact</a>
-            <a href="racing-guide.html" class="dropdown-item">📖 Racing Guide</a>
-            <a href="sponsorship.html" class="dropdown-item">💰 Sponsorship</a>
+            <a href="predictions.html" class="dropdown-item">Predictions</a>
+            <a href="fan-wall.html" class="dropdown-item">Fan Wall</a>
+            <a href="qna.html" class="dropdown-item">Q&amp;A</a>
+            <a href="feedback.html" class="dropdown-item">Feedback</a>
+            <a href="about.html" class="dropdown-item">About Us</a>
+            <a href="contact.html" class="dropdown-item">Contact</a>
+            <a href="racing-guide.html" class="dropdown-item">Racing Guide</a>
+            <a href="sponsorship.html" class="dropdown-item">Sponsorship</a>
           `;
         }
       });
@@ -1099,17 +1163,17 @@
                 <span>Jon Kirsch #8</span><i class="fas fa-chevron-down accordion-icon"></i>
               </button>
               <div class="mobile-accordion-content mobile-accordion-content-nested">
-                <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
-                <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
-                <a href="jons.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 K1 Karting Archive</a>
+                <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Profile</a>
+                <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Gallery</a>
+                <a href="jons.html" class="mobile-nav-subitem mobile-nav-subitem-nested">K1 Karting Archive</a>
               </div>
               <button class="mobile-accordion mobile-accordion-nested">
                 <span>Jonny Kirsch #88</span><i class="fas fa-chevron-down accordion-icon"></i>
               </button>
               <div class="mobile-accordion-content mobile-accordion-content-nested">
-                <a href="jonny.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
-                <a href="jonny-gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
-                <a href="jonny-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 Race Results</a>
+                <a href="jonny.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Profile</a>
+                <a href="jonny-gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Gallery</a>
+                <a href="jonny-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Race Results</a>
               </div>
               <a href="legends.html" class="mobile-nav-subitem">Team Legends</a>
             `;
@@ -1118,31 +1182,32 @@
           if (label.includes('racing')) {
             console.log('[RedsRacing] Upgrading Racing mobile menu');
             content.innerHTML = `
-              <a href="live.html" class="mobile-nav-subitem">🔴 Live Race</a>
-              <a href="next-race.html" class="mobile-nav-subitem">⚡ Next Race Hub</a>
-              <a href="schedule.html" class="mobile-nav-subitem">📅 Schedule</a>
-              <a href="stats.html" class="mobile-nav-subitem">📊 Season Stats</a>
-              <a href="recaps.html" class="mobile-nav-subitem">🏁 Race Recaps</a>
-              <a href="leaderboard.html" class="mobile-nav-subitem">🏆 Leaderboard</a>
-              <a href="tracks.html" class="mobile-nav-subitem">🗺️ Track Guides</a>
-              <a href="videos.html" class="mobile-nav-subitem">🎥 Videos</a>
+              <a href="live.html" class="mobile-nav-subitem">Live Race</a>
+              <a href="next-race.html" class="mobile-nav-subitem">Next Race Hub</a>
+              <a href="schedule.html" class="mobile-nav-subitem">Schedule</a>
+              <a href="stats.html" class="mobile-nav-subitem">Season Stats</a>
+              <a href="recaps.html" class="mobile-nav-subitem">Race Recaps</a>
+              <a href="leaderboard.html" class="mobile-nav-subitem">Leaderboard</a>
+              <a href="tracks.html" class="mobile-nav-subitem">Track Guides</a>
+              <a href="videos.html" class="mobile-nav-subitem">Videos</a>
             `;
           }
           if (label.includes('community')) {
             console.log('[RedsRacing] Upgrading Community mobile menu');
             content.innerHTML = `
-              <a href="predictions.html" class="mobile-nav-subitem">🏆 Predictions</a>
-              <a href="fan-wall.html" class="mobile-nav-subitem">📣 Fan Wall</a>
-              <a href="qna.html" class="mobile-nav-subitem">❓ Q&A</a>
-              <a href="feedback.html" class="mobile-nav-subitem">💬 Feedback</a>
-              <a href="about.html" class="mobile-nav-subitem">ℹ️ About Us</a>
-              <a href="contact.html" class="mobile-nav-subitem">📞 Contact</a>
-              <a href="racing-guide.html" class="mobile-nav-subitem">📖 Racing Guide</a>
-              <a href="sponsorship.html" class="mobile-nav-subitem">💰 Sponsorship</a>
+              <a href="predictions.html" class="mobile-nav-subitem">Predictions</a>
+              <a href="fan-wall.html" class="mobile-nav-subitem">Fan Wall</a>
+              <a href="qna.html" class="mobile-nav-subitem">Q&amp;A</a>
+              <a href="feedback.html" class="mobile-nav-subitem">Feedback</a>
+              <a href="about.html" class="mobile-nav-subitem">About Us</a>
+              <a href="contact.html" class="mobile-nav-subitem">Contact</a>
+              <a href="racing-guide.html" class="mobile-nav-subitem">Racing Guide</a>
+              <a href="sponsorship.html" class="mobile-nav-subitem">Sponsorship</a>
             `;
           }
         });
       }
+      quietNavLabels();
       console.log('[RedsRacing] Navigation upgrade complete');
       
       // Re-initialize mobile menu to handle dynamically added nested accordions
@@ -1291,6 +1356,7 @@
   function ready() {
     try { hideAdminConsoleLinks(); } catch (_) {} // Hide admin links by default until role verified
     try { upgradeNavMenus(); } catch (_) {}
+    try { quietNavLabels(); } catch (_) {}
     try { normalizeMobileHeader(); } catch (_) {}
     try { initDropdowns(); } catch (_) {}
     try { initMobileMenu(); } catch (_) {}

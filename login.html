@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      try {
+        if (window.__RR_NATIVE_APP__ || /RedsRacingApp\//.test(navigator.userAgent || '')) {
+          document.documentElement.classList.add('rr-native-app');
+        }
+      } catch (e) {}
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login - RedsRacing #8</title>
@@ -22,13 +29,15 @@
     <link rel="stylesheet" href="styles/input-fix.css" />
     <link rel="stylesheet" href="styles/modern-nav.css" />
     <link rel="stylesheet" href="styles/modern-effects.css" />
+    <link rel="stylesheet" href="styles/pro-chrome.css?v=20261208b" />
+    <link rel="stylesheet" href="styles/pro-auth.css?v=20261208b" />
       <meta name="theme-color" content="#fbbf24" />
       <meta property="og:image" content="/assets/img/og-default.jpg" />
       <meta name="twitter:image" content="/assets/img/og-default.jpg" />
       <script src="assets/js/page-meta.js" defer></script>
       <script src="assets/js/site-search.js" defer></script>
 </head>
-  <body class="bg-dark-blue">
+  <body class="bg-dark-blue rr-auth-page">
     <header
       class="bg-black/30 backdrop-blur-md sticky w-full top-0 z-50 border-b border-slate-700/50"
     >
@@ -62,7 +71,8 @@
           <span class="title-blue">Reds</span
           ><span class="neon-yellow">Racing</span>
         </a>
-        <div class="hidden lg:flex items-center space-x-6 font-bold ml-auto">
+        <a class="rr-auth-back" href="index.html">Back to site</a>
+        <div class="rr-auth-site-nav hidden lg:flex items-center space-x-6 font-bold ml-auto">
           <a href="index.html" class="nav-link">🏠 Home</a>
           <div class="relative dropdown">
             <button class="dropdown-toggle nav-link">
@@ -459,19 +469,11 @@
               </button>
               <p class="text-xs text-slate-400 -mt-3 text-center">You can browse public pages as a guest. Some features require sign-in.</p>
 
-              <div class="mt-2 pt-6 border-t border-slate-600">
-                <p class="text-center text-slate-300 mb-4">Don't have an account?</p>
-                <a
-                  href="signup.html"
-                  class="w-full block text-center bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold py-3.5 px-6 rounded-lg hover:from-blue-500 hover:to-blue-400 transition-all duration-300 shadow-lg hover:shadow-blue-500/30 transform hover:-translate-y-0.5 text-lg"
-                >
-                  🏁 Create New Account
-                </a>
-                <p class="text-xs text-slate-400 text-center mt-3">
-                  Sign up free to access fan features, photo uploads, and more!
-                </p>
-              </div>
             </form>
+            <p class="rr-auth-switch">
+              New here?
+              <a href="signup.html">Create an account</a>
+            </p>
           </div>
         </section>
       </div>

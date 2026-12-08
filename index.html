@@ -31,6 +31,8 @@
     <script src="assets/js/native-notifications.js?v=20260813n"></script>
     <link rel="stylesheet" href="styles/mobile-web.css?v=2026080915" />
     <link rel="stylesheet" href="styles/site-flash.css?v=2026120711" />
+    <link rel="stylesheet" href="styles/pro-chrome.css?v=20261208b" />
+    <link rel="stylesheet" href="styles/pro-pages.css?v=20261208b" />
     
     <!-- Analytics Tracker -->
     <script type="module" src="assets/js/analytics-tracker.js"></script>
@@ -1024,53 +1026,7 @@
         }
       }
 
-      /* Compact mobile site nav (web browser only — native apps use bottom tabs). */
-      .home-mobile-bar {
-        display: none !important;
-      }
-      @media (max-width: 767.98px) {
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar {
-          display: flex !important;
-          position: sticky;
-          top: 0;
-          z-index: 80;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.75rem;
-          padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
-          background: rgba(2, 6, 23, 0.88);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        }
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar a.brand {
-          font-family: "Racing Sans One", cursive;
-          font-size: 1.35rem;
-          text-decoration: none;
-          letter-spacing: 0.02em;
-        }
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar a.brand .b { color: #60a5fa; }
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar a.brand .y { color: #fbbf24; }
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links {
-          display: flex;
-          gap: 0.4rem;
-          flex-wrap: wrap;
-          justify-content: flex-end;
-        }
-        html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links a {
-          min-height: 40px;
-          display: inline-flex;
-          align-items: center;
-          padding: 0.4rem 0.7rem;
-          border-radius: 9999px;
-          border: 1px solid rgba(148, 163, 184, 0.25);
-          background: rgba(30, 41, 59, 0.65);
-          color: #e2e8f0;
-          text-decoration: none;
-          font-size: 0.75rem;
-          font-weight: 700;
-        }
-        .container { padding-top: 0.5rem; }
-      }
+      .home-mobile-bar { position: relative; }
     </style>
       <meta name="theme-color" content="#fbbf24" />
       <meta property="og:image" content="/assets/img/og-default.jpg" />
@@ -1079,15 +1035,30 @@
       <script src="assets/js/site-search.js" defer></script>
   </head>
   <body>
-    <nav class="home-mobile-bar" aria-label="Mobile site navigation">
+    <header class="home-mobile-bar">
       <a class="brand" href="index.html"><span class="b">Reds</span><span class="y">Racing</span></a>
-      <div class="links">
+      <button type="button" class="home-nav-toggle" id="home-nav-toggle" aria-expanded="false" aria-controls="home-nav-links">Menu</button>
+      <nav id="home-nav-links" class="links" aria-label="Site">
         <a href="next-race.html">Next Race</a>
         <a href="schedule.html">Schedule</a>
+        <a href="driver.html">Drivers</a>
         <a href="gallery.html">Gallery</a>
-        <a href="login.html">Login</a>
-      </div>
-    </nav>
+        <a href="live.html">Live</a>
+        <a href="login.html" class="login">Sign in</a>
+      </nav>
+    </header>
+    <script>
+      (function () {
+        var btn = document.getElementById('home-nav-toggle');
+        var links = document.getElementById('home-nav-links');
+        if (!btn || !links) return;
+        btn.addEventListener('click', function () {
+          var open = links.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.textContent = open ? 'Close' : 'Menu';
+        });
+      })();
+    </script>
     <!-- Animated Background -->
     <div class="bg-animation">
       <div class="bg-gradient gradient-1"></div>
@@ -1228,7 +1199,7 @@
       <div class="cta-container" style="display: flex; flex-direction: column; gap: 1.5rem; align-items: center; max-width: 600px; margin: 0 auto;">
         <!-- Primary CTAs -->
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; width: 100%;">
-          <a href="team.html" class="cta-button cta-primary" style="flex: 1; min-width: 200px; max-width: 280px;" onclick="trackEvent('cta_enter_site', {source: 'homepage_hero', position: 'primary'})">
+          <a href="login.html" class="cta-button cta-primary" style="flex: 1; min-width: 200px; max-width: 280px;" onclick="trackEvent('cta_enter_site', {source: 'homepage_hero', position: 'primary'})">
             <i class="fas fa-flag-checkered"></i>
             <span>Enter Garage</span>
           </a>

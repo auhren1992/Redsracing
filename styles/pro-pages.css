@@ -1,0 +1,134 @@
+/**
+ * Shared page skin for the public website.
+ * Loaded with the sidebar. The native app and the admin console are left alone.
+ * Colors stay cyan #00c6ff and yellow #f7ff00 on #070b14.
+ */
+
+/* One in-page ad is enough. Hide the floating Auto ads overlays. */
+html:not(.rr-native-app) .google-auto-placed,
+html:not(.rr-native-app) ins.adsbygoogle[data-anchor-status],
+html:not(.rr-native-app) ins.adsbygoogle[data-vignette-loaded] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) {
+  background: #070b14 !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main section[class*="bg-gradient"],
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main section[class*="from-slate"],
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main section[class*="bg-slate-9"],
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main section.rr-section {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main h1,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .hero-title-3d,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .sched-hero__title {
+  font-size: clamp(2.4rem, 4.2vw, 3.75rem) !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.15 !important;
+  margin-bottom: 1rem !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .rr-hero,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .driver-hero-3d,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .racing-gallery-hero,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .team-hero-min,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .sched-hero {
+  background-color: #070b14 !important;
+  padding-top: 2.75rem !important;
+  padding-bottom: 2.25rem !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .team-hero-min__accent {
+  margin: 0 auto 1.25rem !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .racing-gallery-hero h1 span {
+  display: inline-block;
+  line-height: 1.05;
+  padding: 0.06em 0;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .driver-hero-3d .fa-trophy {
+  display: block;
+  margin: 0.35rem 0;
+  line-height: 1;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) main {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .rr-btn i,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) a.rr-btn i,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) button i.fas,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) a i.fas {
+  margin-right: 0.55rem;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .rr-panel,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .card,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .stat-card,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .video-item,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .gallery-item {
+  background: #0d1424 !important;
+  border: 1px solid rgb(0 198 255 / 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .rr-btn--primary,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) #edit-profile-btn {
+  background: #f7ff00 !important;
+  color: #070b14 !important;
+  border-color: #f7ff00 !important;
+}
+
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .rr-accentLine,
+html:not(.rr-native-app) body:not(.admin-console-page):not(.rr-auth-page) .team-hero-min__accent {
+  background: #f7ff00 !important;
+  height: 3px !important;
+  opacity: 1 !important;
+}
+
+/* Profile: one centered column instead of the wide dashboard. */
+html:not(.rr-native-app) #profile-content > section > .max-w-6xl {
+  max-width: 44rem !important;
+}
+
+html:not(.rr-native-app) #profile-content .rr-heroShell {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  text-align: center;
+}
+
+html:not(.rr-native-app) #profile-content .rr-heroShell .relative,
+html:not(.rr-native-app) #profile-content .rr-heroShell .flex {
+  justify-content: center !important;
+  text-align: center;
+}
+
+html:not(.rr-native-app) #profile-content .rr-monogram,
+html:not(.rr-native-app) #profile-content .rr-heroShell::before {
+  display: none !important;
+}
+
+html:not(.rr-native-app) #profile-content .grid.lg\:grid-cols-12 {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html:not(.rr-native-app) #profile-main-card {
+  position: static !important;
+}
