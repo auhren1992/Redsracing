@@ -10,11 +10,10 @@
  * Behavior:
  *   - Runs only on public, content-heavy pages (deny-list below).
  *   - Loads the AdSense loader if a page doesn't already include it.
- *   - Injects up to 3 placements:
- *       top     -> immediately after the first <main> or first <section>
- *       mid     -> between two content sections roughly mid-page
- *       bottom  -> just before </main> (or appended to body)
- *   - Uses the 3 existing slot IDs and rotates them by position.
+ *   - Injects one placement at the bottom of the page.
+ *   - Skips the page when it already has a manual ad unit.
+ *   - Removes Google Auto ads overlays (anchor and vignette) so they
+ *     do not stack on top of that single unit.
  *   - Skips pages where ads would violate AdSense policy (auth, settings,
  *     admin, dashboards, debug/test pages).
  */
@@ -66,9 +65,8 @@
 
   function pathMatchesDenied(p, denied) {
     var needle = '/' + denied;
-    if (p === needle) return true;
-    if (p.lastIndexOf(needle) === p.length - denied.length - 1) return true;
-    return p.indexOf(needle) !== -1;
+    var at = p.lastIndexOf(needle);
+    return at !== -1 && at === p.length - needle.length;
   }
 
   function isDeniedPath(pathname) {
@@ -212,10 +210,6 @@
     return true;
   }
 
-  function shouldInjectMidAd() {
-    return getContentSections().length >= 2;
-  }
-
   function log() {
     if (window.console && console.info) {
       try { console.info.apply(console, arguments); } catch (e) {}
@@ -234,14 +228,30 @@
 
     ensureAdSenseLoader();
 
+    function pageAlreadyHasAd() {
+      return !!document.querySelector('.rr-ad-slot');
+    }
+
+    function removeAutoOverlays() {
+      var extras = document.querySelectorAll(
+        '.google-auto-placed, ins.adsbygoogle, ins.adsbygoogle[data-anchor-status], ins.adsbygoogle[data-vignette-loaded]'
+      );
+      extras.forEach(function (node) {
+        if (node.closest && node.closest('.rr-ad-slot')) return;
+        if (node.parentNode) node.parentNode.removeChild(node);
+      });
+    }
+
     var run = function () {
-      var results = { top: false, mid: false, bottom: false };
+      var results = { bottom: false, skipped: false };
       try {
-        results.top = inject('top', SLOTS.top);
-        if (shouldInjectMidAd()) {
-          results.mid = inject('mid', SLOTS.mid);
+        if (pageAlreadyHasAd()) {
+          results.skipped = true;
+        } else {
+          results.bottom = inject('bottom', SLOTS.bottom);
         }
-        results.bottom = inject('bottom', SLOTS.bottom);
+        removeAutoOverlays();
+        setTimeout(removeAutoOverlays, 1500);
       } catch (e) {
         if (window.console && console.warn) {
           console.warn('[ads-inject] failed:', e && e.message);

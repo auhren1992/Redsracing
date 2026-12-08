@@ -2,6 +2,132 @@
 (function () {
   'use strict';
 
+  function proChromeHref() {
+    var scripts = document.querySelectorAll('script[src*="navigation.js"]');
+    var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
+    var file = 'styles/pro-chrome.css?v=20261208f';
+    if (src.indexOf('assets/js/navigation.js') !== -1) {
+      return src.replace('assets/js/navigation.js', file);
+    }
+    if (src) return src.replace(/navigation\.js(\?.*)?$/, file);
+    return file;
+  }
+
+  function appendStyle(id, href) {
+    if (document.getElementById(id)) return;
+    var link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function labelSignIn(el, id) {
+    if (!el) return;
+    if (!el.id) el.id = id;
+    var span = el.querySelector('span');
+    if (span) span.textContent = 'Sign in';
+    else el.textContent = 'Sign in';
+    if (el.dataset.rrSignBound) return;
+    el.dataset.rrSignBound = '1';
+    el.addEventListener('click', function (event) {
+      if (document.body.getAttribute('data-auth') !== 'signed-in') return;
+      event.preventDefault();
+      window.location.href = 'profile.html';
+    });
+  }
+
+  function ensureUserProfile(parent) {
+    if (!parent || document.getElementById('user-profile')) return;
+    var profile = document.createElement('div');
+    profile.id = 'user-profile';
+    profile.className = 'relative dropdown hidden';
+    profile.innerHTML = '<button type="button" class="dropdown-toggle nav-link">Account</button><div class="dropdown-menu modern-dropdown hidden"></div>';
+    parent.appendChild(profile);
+  }
+
+  function accountMenuItem(tag, attrs, text) {
+    var el = document.createElement(tag);
+    Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+    el.textContent = text;
+    return el;
+  }
+
+  function unifyAccountMenu() {
+    try {
+      var profile = document.getElementById('user-profile');
+      if (!profile || profile.dataset.rrAccountMenu === '1') return;
+      var menu = profile.querySelector('.dropdown-menu');
+      if (!menu) return;
+      profile.dataset.rrAccountMenu = '1';
+      menu.className = 'dropdown-menu modern-dropdown hidden';
+      menu.replaceChildren(
+        accountMenuItem('a', { href: 'profile.html', class: 'dropdown-item' }, 'My Profile'),
+        accountMenuItem('a', { href: 'settings.html', class: 'dropdown-item' }, 'Settings'),
+        accountMenuItem('a', { href: 'admin-console.html', class: 'dropdown-item', hidden: '' }, 'Dashboard'),
+        accountMenuItem('button', { type: 'button', id: 'user-logout', class: 'dropdown-item' }, 'Sign out')
+      );
+      var btn = profile.querySelector('.dropdown-toggle');
+      if (!btn) return;
+      btn.textContent = 'Account';
+      btn.classList.add('nav-link');
+    } catch (_) {}
+  }
+
+  function normalizeSignIn() {
+    try {
+      labelSignIn(document.querySelector('.home-mobile-bar a.login, header #login-btn'), 'login-btn');
+      labelSignIn(document.querySelector('header nav a[href="login.html"]'), 'login-btn');
+      var desktop = document.getElementById('login-btn');
+      if (desktop && desktop.parentElement) ensureUserProfile(desktop.parentElement);
+      var mobile = document.querySelector('#mobile-menu a[href="login.html"]');
+      labelSignIn(mobile, 'mobile-login-btn');
+      unifyAccountMenu();
+    } catch (_) {}
+  }
+
+  function mountProChrome() {
+    try {
+      if (document.body && document.body.classList.contains('admin-console-page')) return;
+      var href = proChromeHref();
+      appendStyle('rr-pro-chrome', href);
+      appendStyle('rr-pro-pages', href.replace('pro-chrome.css', 'pro-pages.css'));
+    } catch (_) {}
+  }
+  mountProChrome();
+
+  function primeAuthMode() {
+    try {
+      if (!document.body) return;
+      var uid = localStorage.getItem('rr_auth_uid');
+      document.body.setAttribute('data-auth', uid ? 'signed-in' : 'signed-out');
+    } catch (_) {}
+  }
+  primeAuthMode();
+  unifyAccountMenu();
+
+  function stripEmojiText(value) {
+    return String(value || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function quietNavLabels() {
+    try {
+      if (window.__RR_NATIVE_APP__ || document.documentElement.classList.contains('rr-native-app')) return;
+      if (/RedsRacingApp\//.test(navigator.userAgent || '')) return;
+      var nodes = document.querySelectorAll(
+        'header .nav-link, header .dropdown-toggle, #mobile-menu .mobile-nav-item, #mobile-menu .mobile-accordion > span'
+      );
+      nodes.forEach(function (el) {
+        el.childNodes.forEach(function (node) {
+          if (node.nodeType === 3) node.nodeValue = ' ' + stripEmojiText(node.nodeValue) + ' ';
+        });
+      });
+    } catch (_) {}
+  }
+
   /** Home link after sign-out from role hub pages under fan/, crew/, or racer/. */
   function rrPostLogoutHome() {
     try {
@@ -289,11 +415,18 @@
           return btn;
         }
 
+        function navDrop(label) {
+          const wrap = authNode('div', { className: 'relative dropdown' });
+          wrap.appendChild(authNode('button', { type: 'button', className: 'dropdown-toggle nav-link' }, label));
+          wrap.appendChild(authNode('div', { className: 'dropdown-menu modern-dropdown hidden' }));
+          return wrap;
+        }
+
         function buildFallbackAuth() {
           const header = authNode('header', { className: 'rr-fallback-auth sticky top-0 z-50 bg-slate-950/95 border-b border-slate-700' });
           const nav = authNode('nav', { className: 'container mx-auto px-4 py-3 flex items-center gap-3' });
           nav.appendChild(buildMenuButton());
-          const brand = authNode('a', { href: 'index.html', className: 'font-racing text-2xl uppercase tracking-wide' });
+          const brand = authNode('a', { href: 'index.html', className: 'rr-brand font-racing text-2xl uppercase tracking-wide' });
           brand.appendChild(authNode('span', { className: 'title-blue' }, 'Reds'));
           brand.appendChild(authNode('span', { className: 'neon-yellow' }, 'Racing'));
           const section = authNode('div', { id: 'auth-section', className: 'ml-auto flex items-center' });
@@ -301,7 +434,7 @@
             href: 'login.html',
             id: 'login-btn',
             className: 'bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md font-bold'
-          }, 'Login'));
+          }, 'Sign in'));
           const profile = authNode('div', { id: 'user-profile', className: 'relative dropdown hidden' });
           const toggle = authNode('button', {
             type: 'button',
@@ -321,8 +454,14 @@
           profile.appendChild(toggle);
           profile.appendChild(menu);
           section.appendChild(profile);
+          const links = authNode('div', { className: 'hidden lg:flex items-center space-x-6 font-bold ml-auto' });
+          links.appendChild(authNode('a', { href: 'index.html', className: 'nav-link' }, 'Home'));
+          links.appendChild(navDrop('Drivers'));
+          links.appendChild(navDrop('Racing'));
+          links.appendChild(navDrop('Community'));
+          links.appendChild(section);
           nav.appendChild(brand);
-          nav.appendChild(section);
+          nav.appendChild(links);
           header.appendChild(nav);
           return header;
         }
@@ -340,11 +479,15 @@
           if (!host) return;
           host.replaceChildren(buildFallbackAuth());
           dropOrphanMenuButton(host);
+          try { upgradeNavMenus(); } catch (_) {}
+          try { quietNavLabels(); } catch (_) {}
         }
 
         const handleAuth = () => {
         try {
+          normalizeSignIn();
           ensureFallbackAuth();
+          unifyAccountMenu();
           const loginBtn = document.getElementById('login-btn');
           const userProfile = document.getElementById('user-profile');
           const mobileLoginBtn = document.getElementById('mobile-login-btn');
@@ -649,6 +792,8 @@
     // Don't hide links if we're on the admin console page itself
     if (window.location.pathname.includes('admin-console')) return;
     document.querySelectorAll('a[href*="admin-console"]').forEach(function(link) {
+      if (link.id === 'login-btn' || link.id === 'mobile-login-btn') return;
+      link.setAttribute('hidden', '');
       link.style.display = 'none';
     });
   }
@@ -669,6 +814,7 @@
       } catch (_) {}
       if (isAdminAppRole(appRole)) {
         document.querySelectorAll('a[href*="admin-console"]').forEach(function(link) {
+          link.removeAttribute('hidden');
           link.style.display = '';
         });
         console.log('[RedsRacing Auth] Admin role confirmed — admin links visible');
@@ -682,16 +828,33 @@
     }
   }
 
+  var sidebarHoverMenu = null;
+  var sidebarCloseTimer = null;
+
+  function closeMenu(menu) {
+    if (!menu) return;
+    menu.classList.add('hidden');
+    menu.setAttribute('aria-hidden', 'true');
+    try {
+      menu.style.display = 'none';
+      menu.style.visibility = 'hidden';
+      menu.style.opacity = '0';
+    } catch (_) {}
+    var toggle = menu.previousElementSibling;
+    if (toggle && toggle.setAttribute) toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeSiblingMenus(menu) {
+    document.querySelectorAll('header .dropdown-menu, header .dropdown-menu-nested').forEach(function (other) {
+      if (menu && (other === menu || menu.contains(other) || other.contains(menu))) return;
+      closeMenu(other);
+    });
+  }
+
   function hideAllDropdowns() {
-    document.querySelectorAll('.dropdown-menu, .modern-dropdown').forEach((menu) => {
-      menu.classList.add('hidden');
-      menu.setAttribute('aria-hidden', 'true');
-      // Ensure it's not visually visible if CSS missing
-      try {
-        menu.style.display = 'none';
-        menu.style.visibility = 'hidden';
-        menu.style.opacity = '0';
-      } catch (_) {}
+    sidebarHoverMenu = null;
+    document.querySelectorAll('.dropdown-menu, .dropdown-menu-nested, .modern-dropdown').forEach(function (menu) {
+      closeMenu(menu);
     });
   }
 
@@ -731,22 +894,10 @@
         e.stopPropagation();
         const nestedMenu = nestedToggleBtn.nextElementSibling;
         if (nestedMenu && nestedMenu.classList.contains('dropdown-menu-nested')) {
-          // Close all other nested menus
-          document.querySelectorAll('.dropdown-menu-nested').forEach((m) => {
-            if (m !== nestedMenu) {
-              m.classList.add('hidden');
-            }
-          });
-          
-          const isHidden = nestedMenu.classList.contains('hidden');
-          if (isHidden) {
-            nestedMenu.classList.remove('hidden');
-            nestedMenu.style.display = 'block';
-            nestedMenu.style.visibility = 'visible';
-            nestedMenu.style.opacity = '1';
-          } else {
-            nestedMenu.classList.add('hidden');
-          }
+          const wasHidden = nestedMenu.classList.contains('hidden');
+          closeSiblingMenus(wasHidden ? nestedMenu : null);
+          if (wasHidden) showMenu(nestedMenu);
+          sidebarHoverMenu = wasHidden ? nestedMenu : null;
         }
         return;
       }
@@ -756,24 +907,15 @@
         e.stopPropagation();
         const menu = toggleBtn.nextElementSibling;
         if (menu && menu.classList.contains('dropdown-menu')) {
-          // Close all other dropdowns first
-          document.querySelectorAll('.dropdown-menu').forEach((m) => {
-            if (m !== menu) {
-              m.classList.add('hidden');
-              m.setAttribute('aria-hidden', 'true');
-              const otherToggle = m.previousElementSibling;
-              if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
-            }
-          });
-
-          const isHidden = menu.classList.contains('hidden');
-          if (isHidden) {
+          const wasHidden = menu.classList.contains('hidden');
+          closeSiblingMenus(wasHidden ? menu : null);
+          if (wasHidden) {
             showMenu(menu);
             toggleBtn.setAttribute('aria-expanded', 'true');
+            sidebarHoverMenu = menu;
           } else {
-            menu.classList.add('hidden');
-            menu.setAttribute('aria-hidden', 'true');
-            toggleBtn.setAttribute('aria-expanded', 'false');
+            closeMenu(menu);
+            sidebarHoverMenu = null;
           }
         }
         return;
@@ -794,6 +936,40 @@
       if (e.key === 'Escape') {
         hideAllDropdowns();
       }
+    });
+
+    bindSidebarHover();
+  }
+
+  function sidebarDropMenu(node) {
+    var drop = node && node.closest ? node.closest('header .dropdown') : null;
+    if (!drop || drop.id === 'user-profile') return null;
+    return drop.querySelector(':scope > .dropdown-menu, :scope > .dropdown-menu-nested');
+  }
+
+  function bindSidebarHover() {
+    var header = document.querySelector('header');
+    if (!header || header.dataset.rrMenuHover) return;
+    header.dataset.rrMenuHover = '1';
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (finePointer) {
+      header.addEventListener('mouseover', function (event) {
+        var menu = sidebarDropMenu(event.target);
+        if (!menu) return;
+        if (sidebarCloseTimer) clearTimeout(sidebarCloseTimer);
+        if (menu === sidebarHoverMenu) return;
+        closeSiblingMenus(menu);
+        showMenu(menu);
+        sidebarHoverMenu = menu;
+      });
+    }
+
+    header.addEventListener('mouseleave', function () {
+      if (sidebarCloseTimer) clearTimeout(sidebarCloseTimer);
+      sidebarCloseTimer = setTimeout(function () {
+        hideAllDropdowns();
+      }, 160);
     });
   }
 
@@ -1034,9 +1210,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown hidden">
-                  <a href="driver.html" class="dropdown-item">👤 Profile</a>
-                  <a href="gallery.html" class="dropdown-item">📸 Gallery</a>
-                  <a href="jons.html" class="dropdown-item">📊 K1 Karting Archive</a>
+                  <a href="driver.html" class="dropdown-item">Profile</a>
+                  <a href="gallery.html" class="dropdown-item">Gallery</a>
+                  <a href="jons.html" class="dropdown-item">K1 Karting Archive</a>
                 </div>
               </div>
               <div class="relative dropdown-nested">
@@ -1045,9 +1221,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown hidden">
-                  <a href="jonny.html" class="dropdown-item">👤 Profile</a>
-                  <a href="jonny-gallery.html" class="dropdown-item">📸 Gallery</a>
-                  <a href="jonny-results.html" class="dropdown-item">📊 Race Results</a>
+                  <a href="jonny.html" class="dropdown-item">Profile</a>
+                  <a href="jonny-gallery.html" class="dropdown-item">Gallery</a>
+                  <a href="jonny-results.html" class="dropdown-item">Race Results</a>
                 </div>
               </div>
               <a href="legends.html" class="dropdown-item">Team Legends</a>
@@ -1057,27 +1233,27 @@
         if (label.includes('racing')) {
           console.log('[RedsRacing] Upgrading Racing desktop menu');
           menu.innerHTML = `
-            <a href="live.html" class="dropdown-item">🔴 Live Race</a>
-            <a href="next-race.html" class="dropdown-item">⚡ Next Race Hub</a>
-            <a href="schedule.html" class="dropdown-item">📅 Schedule</a>
-            <a href="stats.html" class="dropdown-item">📊 Season Stats</a>
-            <a href="recaps.html" class="dropdown-item">🏁 Race Recaps</a>
-            <a href="leaderboard.html" class="dropdown-item">🏆 Leaderboard</a>
-            <a href="tracks.html" class="dropdown-item">🗺️ Track Guides</a>
-            <a href="videos.html" class="dropdown-item">🎥 Videos</a>
+            <a href="live.html" class="dropdown-item">Live Race</a>
+            <a href="next-race.html" class="dropdown-item">Next Race Hub</a>
+            <a href="schedule.html" class="dropdown-item">Schedule</a>
+            <a href="stats.html" class="dropdown-item">Season Stats</a>
+            <a href="recaps.html" class="dropdown-item">Race Recaps</a>
+            <a href="leaderboard.html" class="dropdown-item">Leaderboard</a>
+            <a href="tracks.html" class="dropdown-item">Track Guides</a>
+            <a href="videos.html" class="dropdown-item">Videos</a>
           `;
         }
         if (label.includes('community')) {
           console.log('[RedsRacing] Upgrading Community desktop menu');
           menu.innerHTML = `
-            <a href="predictions.html" class="dropdown-item">🏆 Predictions</a>
-            <a href="fan-wall.html" class="dropdown-item">📣 Fan Wall</a>
-            <a href="qna.html" class="dropdown-item">❓ Q&A</a>
-            <a href="feedback.html" class="dropdown-item">💬 Feedback</a>
-            <a href="about.html" class="dropdown-item">ℹ️ About Us</a>
-            <a href="contact.html" class="dropdown-item">📞 Contact</a>
-            <a href="racing-guide.html" class="dropdown-item">📖 Racing Guide</a>
-            <a href="sponsorship.html" class="dropdown-item">💰 Sponsorship</a>
+            <a href="predictions.html" class="dropdown-item">Predictions</a>
+            <a href="fan-wall.html" class="dropdown-item">Fan Wall</a>
+            <a href="qna.html" class="dropdown-item">Q&amp;A</a>
+            <a href="feedback.html" class="dropdown-item">Feedback</a>
+            <a href="about.html" class="dropdown-item">About Us</a>
+            <a href="contact.html" class="dropdown-item">Contact</a>
+            <a href="racing-guide.html" class="dropdown-item">Racing Guide</a>
+            <a href="sponsorship.html" class="dropdown-item">Sponsorship</a>
           `;
         }
       });
@@ -1099,17 +1275,17 @@
                 <span>Jon Kirsch #8</span><i class="fas fa-chevron-down accordion-icon"></i>
               </button>
               <div class="mobile-accordion-content mobile-accordion-content-nested">
-                <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
-                <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
-                <a href="jons.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 K1 Karting Archive</a>
+                <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Profile</a>
+                <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Gallery</a>
+                <a href="jons.html" class="mobile-nav-subitem mobile-nav-subitem-nested">K1 Karting Archive</a>
               </div>
               <button class="mobile-accordion mobile-accordion-nested">
                 <span>Jonny Kirsch #88</span><i class="fas fa-chevron-down accordion-icon"></i>
               </button>
               <div class="mobile-accordion-content mobile-accordion-content-nested">
-                <a href="jonny.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
-                <a href="jonny-gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
-                <a href="jonny-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 Race Results</a>
+                <a href="jonny.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Profile</a>
+                <a href="jonny-gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Gallery</a>
+                <a href="jonny-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">Race Results</a>
               </div>
               <a href="legends.html" class="mobile-nav-subitem">Team Legends</a>
             `;
@@ -1118,31 +1294,32 @@
           if (label.includes('racing')) {
             console.log('[RedsRacing] Upgrading Racing mobile menu');
             content.innerHTML = `
-              <a href="live.html" class="mobile-nav-subitem">🔴 Live Race</a>
-              <a href="next-race.html" class="mobile-nav-subitem">⚡ Next Race Hub</a>
-              <a href="schedule.html" class="mobile-nav-subitem">📅 Schedule</a>
-              <a href="stats.html" class="mobile-nav-subitem">📊 Season Stats</a>
-              <a href="recaps.html" class="mobile-nav-subitem">🏁 Race Recaps</a>
-              <a href="leaderboard.html" class="mobile-nav-subitem">🏆 Leaderboard</a>
-              <a href="tracks.html" class="mobile-nav-subitem">🗺️ Track Guides</a>
-              <a href="videos.html" class="mobile-nav-subitem">🎥 Videos</a>
+              <a href="live.html" class="mobile-nav-subitem">Live Race</a>
+              <a href="next-race.html" class="mobile-nav-subitem">Next Race Hub</a>
+              <a href="schedule.html" class="mobile-nav-subitem">Schedule</a>
+              <a href="stats.html" class="mobile-nav-subitem">Season Stats</a>
+              <a href="recaps.html" class="mobile-nav-subitem">Race Recaps</a>
+              <a href="leaderboard.html" class="mobile-nav-subitem">Leaderboard</a>
+              <a href="tracks.html" class="mobile-nav-subitem">Track Guides</a>
+              <a href="videos.html" class="mobile-nav-subitem">Videos</a>
             `;
           }
           if (label.includes('community')) {
             console.log('[RedsRacing] Upgrading Community mobile menu');
             content.innerHTML = `
-              <a href="predictions.html" class="mobile-nav-subitem">🏆 Predictions</a>
-              <a href="fan-wall.html" class="mobile-nav-subitem">📣 Fan Wall</a>
-              <a href="qna.html" class="mobile-nav-subitem">❓ Q&A</a>
-              <a href="feedback.html" class="mobile-nav-subitem">💬 Feedback</a>
-              <a href="about.html" class="mobile-nav-subitem">ℹ️ About Us</a>
-              <a href="contact.html" class="mobile-nav-subitem">📞 Contact</a>
-              <a href="racing-guide.html" class="mobile-nav-subitem">📖 Racing Guide</a>
-              <a href="sponsorship.html" class="mobile-nav-subitem">💰 Sponsorship</a>
+              <a href="predictions.html" class="mobile-nav-subitem">Predictions</a>
+              <a href="fan-wall.html" class="mobile-nav-subitem">Fan Wall</a>
+              <a href="qna.html" class="mobile-nav-subitem">Q&amp;A</a>
+              <a href="feedback.html" class="mobile-nav-subitem">Feedback</a>
+              <a href="about.html" class="mobile-nav-subitem">About Us</a>
+              <a href="contact.html" class="mobile-nav-subitem">Contact</a>
+              <a href="racing-guide.html" class="mobile-nav-subitem">Racing Guide</a>
+              <a href="sponsorship.html" class="mobile-nav-subitem">Sponsorship</a>
             `;
           }
         });
       }
+      quietNavLabels();
       console.log('[RedsRacing] Navigation upgrade complete');
       
       // Re-initialize mobile menu to handle dynamically added nested accordions
@@ -1289,8 +1466,10 @@
   }
 
   function ready() {
+    try { normalizeSignIn(); } catch (_) {}
     try { hideAdminConsoleLinks(); } catch (_) {} // Hide admin links by default until role verified
     try { upgradeNavMenus(); } catch (_) {}
+    try { quietNavLabels(); } catch (_) {}
     try { normalizeMobileHeader(); } catch (_) {}
     try { initDropdowns(); } catch (_) {}
     try { initMobileMenu(); } catch (_) {}

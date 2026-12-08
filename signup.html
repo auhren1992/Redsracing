@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      try {
+        if (window.__RR_NATIVE_APP__ || /RedsRacingApp\//.test(navigator.userAgent || '')) {
+          document.documentElement.classList.add('rr-native-app');
+        }
+      } catch (e) {}
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign Up - RedsRacing #8</title>
@@ -16,6 +23,8 @@
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/mobile-web.css?v=2026080915" />
     <link rel="stylesheet" href="styles/input-fix.css" />
+    <link rel="stylesheet" href="styles/pro-chrome.css?v=20261208f" />
+    <link rel="stylesheet" href="styles/pro-auth.css?v=20261208f" />
     <script src="assets/js/guest-gate.js"></script>
     <script>
       // Already logged in — skip signup entirely
@@ -31,26 +40,30 @@
       <script src="assets/js/page-meta.js" defer></script>
       <script src="assets/js/site-search.js" defer></script>
   </head>
-  <body class="flex items-center justify-center min-h-screen p-4 signup-page-bg">
-    <div class="w-full max-w-md signup-container">
-      <!-- Logo Header -->
-      <div class="text-center mb-8 logo-animation">
-        <a
-          href="index.html"
-          class="text-5xl font-racing uppercase tracking-wider hover-glow"
-        >
-          <span class="title-blue">Reds</span
-          ><span class="neon-yellow">Racing</span>
-        </a>
-        <p class="text-slate-400 mt-3 text-sm font-medium">Join the racing community</p>
-      </div>
-
-      <!-- Form Container -->
+  <body class="rr-auth-page rr-signup-page signup-page-bg">
+    <header class="rr-auth-top">
+      <a href="index.html" class="rr-brand"><span class="title-blue">Reds</span><span class="neon-yellow">Racing</span></a>
+      <a class="rr-auth-back" href="login.html">Sign in</a>
+    </header>
+    <main class="rr-auth-main">
+    <div class="rr-auth-shell">
+      <section class="rr-auth-hero hidden lg:block">
+        <div class="rr-auth-hero__inner">
+          <div class="rr-auth-kicker">Join the team</div>
+          <h1 class="rr-auth-title">Create your <em>account</em></h1>
+          <p class="rr-auth-sub">Fans can sign up free. Racers and crew use an invite code from the team.</p>
+          <div class="rr-auth-features">
+            <div class="rr-auth-chip"><div><b>Fan</b><span>Follow the cars, photos, and race updates.</span></div></div>
+            <div class="rr-auth-chip"><div><b>Racer or crew</b><span>Invite code unlocks the team tools.</span></div></div>
+          </div>
+        </div>
+      </section>
+      <div class="w-full signup-container">
       <div class="form-container p-8 rounded-xl shadow-2xl signup-form-card">
-        <h2 class="text-3xl font-bold text-center text-white mb-2">
-          Create Your Account
+        <h2 class="text-3xl font-bold text-white mb-2">
+          Create your account
         </h2>
-        <p class="text-center text-slate-400 mb-6 text-sm">Start your racing journey today</p>
+        <p class="text-slate-400 mb-6 text-sm">Use a username you can sign in with later.</p>
 
         <!-- Error Message Display -->
         <div id="error-box" class="error-message p-4 rounded-md mb-4 hidden">
@@ -201,15 +214,13 @@
           </button>
         </div>
       </div>
-      <p class="text-center text-slate-400 text-sm mt-8 fade-in-up">
+      <p class="rr-auth-switch">
         Already have an account?
-        <a
-          href="login.html"
-          class="font-bold neon-yellow hover:text-yellow-300 transition-colors underline-offset-2 hover:underline"
-          >Sign in</a
-        >
+        <a href="login.html">Sign in</a>
       </p>
+      </div>
     </div>
+    </main>
 
     <script type="module" src="assets/js/signup-page.js"></script>
       <script src="assets/js/user-settings.js" defer></script>
