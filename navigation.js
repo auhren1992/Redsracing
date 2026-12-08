@@ -5,7 +5,7 @@
   function proChromeHref() {
     var scripts = document.querySelectorAll('script[src*="navigation.js"]');
     var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
-    var file = 'styles/pro-chrome.css?v=20261208d';
+    var file = 'styles/pro-chrome.css?v=20261208e';
     if (src.indexOf('assets/js/navigation.js') !== -1) {
       return src.replace('assets/js/navigation.js', file);
     }
@@ -828,16 +828,33 @@
     }
   }
 
+  var sidebarHoverMenu = null;
+  var sidebarCloseTimer = null;
+
+  function closeMenu(menu) {
+    if (!menu) return;
+    menu.classList.add('hidden');
+    menu.setAttribute('aria-hidden', 'true');
+    try {
+      menu.style.display = 'none';
+      menu.style.visibility = 'hidden';
+      menu.style.opacity = '0';
+    } catch (_) {}
+    var toggle = menu.previousElementSibling;
+    if (toggle && toggle.setAttribute) toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeSiblingMenus(menu) {
+    document.querySelectorAll('header .dropdown-menu, header .dropdown-menu-nested').forEach(function (other) {
+      if (menu && (other === menu || menu.contains(other) || other.contains(menu))) return;
+      closeMenu(other);
+    });
+  }
+
   function hideAllDropdowns() {
-    document.querySelectorAll('.dropdown-menu, .modern-dropdown').forEach((menu) => {
-      menu.classList.add('hidden');
-      menu.setAttribute('aria-hidden', 'true');
-      // Ensure it's not visually visible if CSS missing
-      try {
-        menu.style.display = 'none';
-        menu.style.visibility = 'hidden';
-        menu.style.opacity = '0';
-      } catch (_) {}
+    sidebarHoverMenu = null;
+    document.querySelectorAll('.dropdown-menu, .dropdown-menu-nested, .modern-dropdown').forEach(function (menu) {
+      closeMenu(menu);
     });
   }
 
@@ -877,22 +894,10 @@
         e.stopPropagation();
         const nestedMenu = nestedToggleBtn.nextElementSibling;
         if (nestedMenu && nestedMenu.classList.contains('dropdown-menu-nested')) {
-          // Close all other nested menus
-          document.querySelectorAll('.dropdown-menu-nested').forEach((m) => {
-            if (m !== nestedMenu) {
-              m.classList.add('hidden');
-            }
-          });
-          
-          const isHidden = nestedMenu.classList.contains('hidden');
-          if (isHidden) {
-            nestedMenu.classList.remove('hidden');
-            nestedMenu.style.display = 'block';
-            nestedMenu.style.visibility = 'visible';
-            nestedMenu.style.opacity = '1';
-          } else {
-            nestedMenu.classList.add('hidden');
-          }
+          const wasHidden = nestedMenu.classList.contains('hidden');
+          closeSiblingMenus(wasHidden ? nestedMenu : null);
+          if (wasHidden) showMenu(nestedMenu);
+          sidebarHoverMenu = wasHidden ? nestedMenu : null;
         }
         return;
       }
@@ -902,24 +907,15 @@
         e.stopPropagation();
         const menu = toggleBtn.nextElementSibling;
         if (menu && menu.classList.contains('dropdown-menu')) {
-          // Close all other dropdowns first
-          document.querySelectorAll('.dropdown-menu').forEach((m) => {
-            if (m !== menu) {
-              m.classList.add('hidden');
-              m.setAttribute('aria-hidden', 'true');
-              const otherToggle = m.previousElementSibling;
-              if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
-            }
-          });
-
-          const isHidden = menu.classList.contains('hidden');
-          if (isHidden) {
+          const wasHidden = menu.classList.contains('hidden');
+          closeSiblingMenus(wasHidden ? menu : null);
+          if (wasHidden) {
             showMenu(menu);
             toggleBtn.setAttribute('aria-expanded', 'true');
+            sidebarHoverMenu = menu;
           } else {
-            menu.classList.add('hidden');
-            menu.setAttribute('aria-hidden', 'true');
-            toggleBtn.setAttribute('aria-expanded', 'false');
+            closeMenu(menu);
+            sidebarHoverMenu = null;
           }
         }
         return;
@@ -940,6 +936,40 @@
       if (e.key === 'Escape') {
         hideAllDropdowns();
       }
+    });
+
+    bindSidebarHover();
+  }
+
+  function sidebarDropMenu(node) {
+    var drop = node && node.closest ? node.closest('header .dropdown') : null;
+    if (!drop || drop.id === 'user-profile') return null;
+    return drop.querySelector(':scope > .dropdown-menu, :scope > .dropdown-menu-nested');
+  }
+
+  function bindSidebarHover() {
+    var header = document.querySelector('header');
+    if (!header || header.dataset.rrMenuHover) return;
+    header.dataset.rrMenuHover = '1';
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (finePointer) {
+      header.addEventListener('mouseover', function (event) {
+        var menu = sidebarDropMenu(event.target);
+        if (!menu) return;
+        if (sidebarCloseTimer) clearTimeout(sidebarCloseTimer);
+        if (menu === sidebarHoverMenu) return;
+        closeSiblingMenus(menu);
+        showMenu(menu);
+        sidebarHoverMenu = menu;
+      });
+    }
+
+    header.addEventListener('mouseleave', function () {
+      if (sidebarCloseTimer) clearTimeout(sidebarCloseTimer);
+      sidebarCloseTimer = setTimeout(function () {
+        hideAllDropdowns();
+      }, 160);
     });
   }
 

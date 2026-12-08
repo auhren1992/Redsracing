@@ -276,6 +276,14 @@
     overflow: visible !important;
   }
 
+  html:not(.rr-native-app) header .dropdown-menu.hidden,
+  html:not(.rr-native-app) header .dropdown-menu-nested.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   html:not(.rr-native-app) body:not(.mobile-app) .home-nav-toggle {
     display: none !important;
   }
