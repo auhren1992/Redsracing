@@ -100,63 +100,12 @@ html:not(.rr-native-app) body:not(.admin-console-page, .rr-auth-page) .team-hero
   opacity: 1 !important;
 }
 
-/* Profile: one centered column instead of the wide dashboard. */
-html:not(.rr-native-app) #profile-content > section > .max-w-6xl {
-  max-width: 44rem !important;
-}
-
-html:not(.rr-native-app) #profile-content .rr-heroShell {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  text-align: center;
-}
-
-html:not(.rr-native-app) #profile-content .rr-heroShell .relative,
-html:not(.rr-native-app) #profile-content .rr-heroShell .flex {
-  justify-content: center !important;
-  text-align: center;
-}
-
-html:not(.rr-native-app) #profile-content .rr-monogram,
-html:not(.rr-native-app) #profile-content .rr-heroShell::before {
-  display: none !important;
-}
-
-html:not(.rr-native-app) #profile-content .grid.lg\:grid-cols-12 {
-  display: flex !important;
-  flex-direction: column !important;
-}
-
+/* Profile layout lives on #rr-account-sheet in profile.html. */
 html:not(.rr-native-app) #profile-main-card {
   position: static !important;
-  text-align: center;
-}
-
-html:not(.rr-native-app) #profile-main-card .rr-id {
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.9rem;
-}
-
-html:not(.rr-native-app) #profile-main-card .rr-avatarRing {
-  width: 6.5rem;
-  height: 6.5rem;
-  background: linear-gradient(135deg, #00c6ff, #f7ff00);
+  text-align: left !important;
 }
 
 html:not(.rr-native-app) #profile-display-name {
   color: #fff !important;
-  letter-spacing: 0.06em;
-}
-
-html:not(.rr-native-app) #profile-content header .rr-kicker {
-  color: #f7ff00;
-  letter-spacing: 0.18em;
-}
-
-html:not(.rr-native-app) #profile-content .rr-statNum {
-  color: #f7ff00;
 }

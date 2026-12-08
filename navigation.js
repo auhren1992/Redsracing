@@ -5,7 +5,7 @@
   function proChromeHref() {
     var scripts = document.querySelectorAll('script[src*="navigation.js"]');
     var src = scripts.length ? scripts[scripts.length - 1].getAttribute('src') : '';
-    var file = 'styles/pro-chrome.css?v=20261208e';
+    var file = 'styles/pro-chrome.css?v=20261208f';
     if (src.indexOf('assets/js/navigation.js') !== -1) {
       return src.replace('assets/js/navigation.js', file);
     }

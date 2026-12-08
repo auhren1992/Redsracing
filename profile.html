@@ -208,6 +208,252 @@
         font-weight: 800;
       }
       html[data-theme="light"] .rr-chip { background: rgba(255, 255, 255, 0.7); }
+
+      /* Account sheet. Scoped so the old card stack cannot come back. */
+      #rr-account-sheet {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 3.5rem;
+        color: #e8eef8;
+      }
+      #rr-account-sheet .acct-banner {
+        margin: 0 0 1.25rem;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgb(0 198 255 / 0.35);
+      }
+      #rr-account-sheet .acct-banner img {
+        display: block;
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+      #rr-account-sheet .acct-identity {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 1.15rem 1.35rem;
+        align-items: center;
+        padding-bottom: 1.15rem;
+        border-bottom: 3px solid #f7ff00;
+        text-align: left;
+      }
+      #rr-account-sheet .acct-avatar {
+        width: 5.6rem;
+        height: 5.6rem;
+        padding: 3px;
+        background: linear-gradient(135deg, #00c6ff, #f7ff00);
+      }
+      #rr-account-sheet .acct-avatar .rr-avatarInner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #070b14;
+      }
+      #rr-account-sheet #profile-avatar-placeholder {
+        color: #f7ff00;
+        font-family: "Racing Sans One", cursive;
+        font-size: 2rem;
+      }
+      #rr-account-sheet .acct-kicker {
+        margin: 0;
+        color: #f7ff00;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      #rr-account-sheet #profile-display-name {
+        margin: 0.15rem 0 0;
+        color: #fff;
+        font-family: "Racing Sans One", cursive;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      #rr-account-sheet .acct-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem 0.8rem;
+        margin: 0.55rem 0 0;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+      #rr-account-sheet .acct-role {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid rgb(0 198 255 / 0.45);
+        color: #e2e8f0;
+        font-size: 0.82rem;
+      }
+      #rr-account-sheet .acct-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        min-width: 9.5rem;
+      }
+      #rr-account-sheet .acct-actions button,
+      #rr-account-sheet .acct-actions a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0.55rem 0.9rem;
+        border-radius: 8px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      #rr-account-sheet #edit-profile-btn {
+        border: 1px solid #f7ff00;
+        background: #f7ff00;
+        color: #070b14;
+        box-shadow: 0 0 16px rgb(247 255 0 / 0.28);
+      }
+      #rr-account-sheet .acct-actions a,
+      #rr-account-sheet #logout-button {
+        border: 1px solid rgb(148 163 184 / 0.35);
+        background: transparent;
+        color: #e2e8f0;
+      }
+      #rr-account-sheet #logout-button { color: #fecaca; border-color: rgb(248 113 113 / 0.45); }
+      #rr-account-sheet .acct-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1.15rem 0 0.7rem;
+      }
+      #rr-account-sheet .acct-stats div {
+        padding: 0.85rem 0.9rem;
+        border-radius: 10px;
+        background: #0d1424;
+        border: 1px solid rgb(0 198 255 / 0.28);
+      }
+      #rr-account-sheet .acct-stats dt {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      #rr-account-sheet .acct-stats dd {
+        margin: 0.35rem 0 0;
+        color: #f7ff00;
+        font-family: "Racing Sans One", cursive;
+        font-size: 1.25rem;
+        line-height: 1.15;
+      }
+      #rr-account-sheet .acct-progress {
+        height: 4px;
+        border-radius: 999px;
+        background: rgb(148 163 184 / 0.2);
+        overflow: hidden;
+      }
+      #rr-account-sheet #profile-completion-bar {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #00c6ff, #f7ff00);
+      }
+      #rr-account-sheet .acct-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.7rem;
+      }
+      #rr-account-sheet .acct-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+      #rr-account-sheet section {
+        margin-top: 1rem;
+        padding: 1.05rem 1.1rem 1.15rem;
+        border-radius: 12px;
+        background: #0d1424;
+        border: 1px solid rgb(148 163 184 / 0.22);
+      }
+      #rr-account-sheet .acct-grid section { margin-top: 0; }
+      #rr-account-sheet h2 {
+        margin: 0;
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      #rr-account-sheet #profile-bio,
+      #rr-account-sheet #profile-favorite-cars {
+        margin: 0.65rem 0 0;
+        color: #cbd5e1;
+        line-height: 1.55;
+      }
+      #rr-account-sheet .acct-sign {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 0.9rem;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+      #rr-account-sheet .acct-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      #rr-account-sheet #garage-count { color: #94a3b8; font-size: 0.85rem; }
+      #rr-account-sheet #profile-garage {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.9rem;
+      }
+      #rr-account-sheet #profile-social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+      #rr-account-sheet .acct-note {
+        margin: 0.45rem 0 0;
+        color: #94a3b8;
+        font-size: 0.92rem;
+      }
+      #rr-account-sheet .acct-alert {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.55rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: 8px;
+        background: rgb(255 255 255 / 0.04);
+      }
+      #rr-account-sheet #sub-save-btn {
+        margin-top: 0.8rem;
+        width: 100%;
+        min-height: 42px;
+        border: 0;
+        border-radius: 8px;
+        background: #f7ff00;
+        color: #070b14;
+        font-weight: 800;
+      }
+      @media (max-width: 760px) {
+        #rr-account-sheet .acct-identity,
+        #rr-account-sheet .acct-grid,
+        #rr-account-sheet .acct-stats {
+          grid-template-columns: 1fr;
+        }
+        #rr-account-sheet .acct-stats { grid-template-columns: 1fr 1fr; }
+      }
       .rr-colorInput {
         height: 44px;
         padding: 8px;
@@ -459,205 +705,132 @@
 
       <!-- Profile Content -->
       <div id="profile-content" class="hidden">
-        <section class="container mx-auto px-6 pt-10 pb-14">
-          <div class="max-w-6xl mx-auto">
-            <!-- Banner (optional, shown when profile has bannerUrl) -->
-            <div id="profile-banner" class="hidden rr-panel rounded-3xl overflow-hidden mb-6">
-              <img id="profile-banner-img" alt="Profile banner" class="w-full h-44 md:h-56 object-cover" />
+        <section id="rr-account-sheet">
+          <div id="profile-banner" class="acct-banner hidden">
+            <img id="profile-banner-img" alt="Profile banner" />
+          </div>
+
+          <div id="profile-main-card" class="acct-identity">
+            <div class="acct-avatar rr-avatarRing">
+              <div class="rr-avatarInner">
+                <img id="profile-avatar" src="" alt="Avatar" class="hidden" />
+                <span id="profile-avatar-placeholder">?</span>
+              </div>
             </div>
-
-            <header class="text-center mb-8">
-              <div class="rr-kicker">Your account</div>
-              <h1 class="mt-2 text-4xl md:text-5xl font-racing uppercase tracking-wide rr-value">Profile</h1>
-              <p class="mt-3" style="color: var(--rr-muted);">Name, garage, and the cars you follow.</p>
-              <div class="mt-5 flex flex-wrap justify-center gap-3">
-                <a href="schedule.html" class="rr-btn"><i class="fa-solid fa-flag-checkered"></i>Schedule</a>
-                <a href="videos.html" class="rr-btn"><i class="fa-solid fa-play"></i>Highlights</a>
-                <a href="gallery.html" class="rr-btn"><i class="fa-solid fa-camera"></i>Gallery</a>
-              </div>
-            </header>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <!-- Left identity card -->
-              <aside id="profile-main-card" class="rr-panel rounded-3xl overflow-hidden lg:col-span-4 lg:sticky lg:top-24 self-start">
-                <div class="p-6">
-                  <div class="rr-id flex items-start gap-4">
-                    <div class="rr-avatarRing w-20 h-20 flex-shrink-0">
-                      <div class="rr-avatarInner w-full h-full flex items-center justify-center">
-                        <img id="profile-avatar" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
-                        <span id="profile-avatar-placeholder" class="text-3xl font-black" style="color: var(--rr-muted);">?</span>
-                      </div>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h2 id="profile-display-name" class="text-2xl font-racing uppercase tracking-wide rr-value truncate">Loading...</h2>
-                        <span id="profile-status-emoji" class="text-xl" aria-hidden="true"></span>
-                        <span id="profile-theme-dot" class="color-dot" title="Theme color"></span>
-                      </div>
-                      <div class="mt-1 flex flex-wrap items-center gap-2">
-                        <span id="profile-username" class="font-semibold" style="color: var(--rr-muted);">@loading</span>
-                        <span class="rr-chip"><span id="role-emoji">🏎️</span><span id="role-text">Loading...</span></span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mt-5 rr-panel rounded-2xl p-4" style="background: var(--rr-bg-elev); border-color: var(--rr-border); box-shadow: none;">
-                    <div class="rr-kicker">Member since</div>
-                    <div id="profile-join-date" class="mt-2 rr-statNum">Loading...</div>
-                  </div>
-
-                  <div class="mt-4 grid grid-cols-2 gap-3">
-                    <div class="rr-panel rounded-2xl p-4" style="background: var(--rr-bg-elev); border-color: var(--rr-border); box-shadow: none;">
-                      <div class="rr-kicker">Garage</div>
-                      <div class="mt-2 flex items-baseline gap-2">
-                        <div id="stat-cars-count" class="rr-statNum">0</div>
-                        <div style="color: var(--rr-muted); font-weight: 800;">cars</div>
-                      </div>
-                    </div>
-                    <div class="rr-panel rounded-2xl p-4" style="background: var(--rr-bg-elev); border-color: var(--rr-border); box-shadow: none;">
-                      <div class="rr-kicker">Track</div>
-                      <div id="profile-favorite-track" class="mt-2 rr-statNum" style="font-size: 1rem;">—</div>
-                    </div>
-                  </div>
-
-                  <div class="mt-4 flex flex-col gap-3">
-                    <button id="edit-profile-btn" class="rr-btn rr-btn--primary w-full">
-                      <i class="fa-solid fa-pen-to-square"></i>
-                      Edit profile
-                    </button>
-                    <div class="grid grid-cols-2 gap-3">
-                      <a href="admin-console.html" class="rr-btn"><i class="fa-solid fa-gauge"></i>Dashboard</a>
-                      <a href="index.html" class="rr-btn"><i class="fa-solid fa-house"></i>Home</a>
-                    </div>
-                    <button id="logout-button" class="rr-btn rr-btn--danger w-full">
-                      <i class="fa-solid fa-right-from-bracket"></i>
-                      Sign out
-                    </button>
-                  </div>
-                </div>
-              </aside>
-
-              <!-- Right content panels -->
-              <div class="lg:col-span-8 space-y-5">
-                <!-- Fan Zone: makes the profile fun for fans -->
-                <section class="rr-panel rounded-3xl p-6">
-                  <div class="flex items-start justify-between gap-4">
-                    <div>
-                      <div class="rr-kicker">Fan zone</div>
-                      <h3 class="mt-2 text-xl font-bold rr-value">Badges & progress</h3>
-                      <p class="mt-2" style="color: var(--rr-muted);">Earn badges by completing your profile and staying active.</p>
-                    </div>
-                    <div class="text-right">
-                      <div class="rr-kicker">Completion</div>
-                      <div id="profile-completion" class="mt-2 rr-statNum">—%</div>
-                    </div>
-                  </div>
-                  <div class="mt-4 rr-panel rounded-2xl p-4" style="background: var(--rr-bg-elev); border-color: var(--rr-border); box-shadow: none;">
-                    <div class="h-2 rounded-full" style="background: rgba(148,163,184,0.16); overflow:hidden;">
-                      <div id="profile-completion-bar" style="height:100%; width:0%; background: linear-gradient(90deg, rgba(0,198,255,0.85), rgba(247,255,0,0.75)); border-radius:9999px;"></div>
-                    </div>
-                    <div class="mt-3 flex flex-wrap gap-2" id="profile-badges"></div>
-                  </div>
-                  <div class="mt-4 flex flex-wrap gap-3">
-                    <a href="recaps.html" class="rr-btn"><i class="fa-solid fa-clapperboard"></i>Recaps</a>
-                    <a href="fan-wall.html" class="rr-btn"><i class="fa-solid fa-comments"></i>Fan Wall</a>
-                    <a href="feedback.html" class="rr-btn"><i class="fa-solid fa-message"></i>Send a message</a>
-                  </div>
-                </section>
-
-                <section class="rr-panel rounded-3xl p-6">
-                  <div class="rr-kicker">About</div>
-                  <h3 class="mt-2 text-xl font-bold rr-value">Bio</h3>
-                  <p id="profile-bio" class="mt-3 leading-relaxed" style="color: var(--rr-muted);">No bio provided.</p>
-                </section>
-
-                <section id="profile-display" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <article class="rr-panel rounded-3xl p-6">
-                    <div class="rr-kicker">Favorites</div>
-                    <h3 class="mt-2 text-xl font-bold rr-value">Cars</h3>
-                    <p id="profile-favorite-cars" class="mt-3" style="color: var(--rr-muted);">—</p>
-                  </article>
-
-                  <article class="rr-panel rounded-3xl p-6">
-                    <div class="rr-kicker">Signature</div>
-                    <h3 class="mt-2 text-xl font-bold rr-value">Style</h3>
-                    <p class="mt-3" style="color: var(--rr-muted);">Your emoji + accent color are your signature.</p>
-                    <div class="mt-4 flex items-center gap-3">
-                      <span class="rr-signature-emoji text-2xl" aria-hidden="true"></span>
-                      <span class="rr-signature-dot color-dot" title="Theme color"></span>
-                      <span style="color: var(--rr-muted); font-weight: 800;">Theme accent</span>
-                    </div>
-                  </article>
-                </section>
-
-                <section id="social-section" class="hidden rr-panel rounded-3xl p-6">
-                  <div class="rr-kicker">Social</div>
-                  <h3 class="mt-2 text-xl font-bold rr-value">Links</h3>
-                  <div id="profile-social-links" class="mt-4 flex flex-wrap gap-3"></div>
-                </section>
-
-                <section class="rr-panel rounded-3xl p-6">
-                  <div class="flex items-center justify-between gap-4">
-                    <div>
-                      <div class="rr-kicker">Garage</div>
-                      <h3 class="mt-2 text-xl font-bold rr-value">Cars</h3>
-                    </div>
-                    <div id="garage-count" class="text-sm" style="color: var(--rr-muted);"></div>
-                  </div>
-                  <div id="profile-garage" class="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-                </section>
-
-                <!-- Fan Notifications Subscription -->
-                <section class="rr-panel rounded-3xl p-6" id="fan-subscription-section" style="display:none;">
-                  <div class="rr-kicker">Notifications</div>
-                  <h3 class="mt-2 text-xl font-bold rr-value">Fan Push Subscriptions</h3>
-                  <p class="text-sm mt-2" style="color:var(--rr-muted);">Subscribe to push topics to get race-day alerts for your favourite car.</p>
-                  <div class="mt-4 flex flex-col gap-3">
-                    <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);padding:.6rem .9rem;border-radius:.5rem;">
-                      <span style="font-size:.9rem;">Jon #8 Fan Alerts</span>
-                      <input type="checkbox" id="sub-fan-8" style="width:1.1rem;height:1.1rem;accent-color:#fbbf24;" />
-                    </label>
-                    <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);padding:.6rem .9rem;border-radius:.5rem;">
-                      <span style="font-size:.9rem;">Jonny #88 Fan Alerts</span>
-                      <input type="checkbox" id="sub-fan-88" style="width:1.1rem;height:1.1rem;accent-color:#fbbf24;" />
-                    </label>
-                  </div>
-                  <button id="sub-save-btn" class="mt-4 w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 rounded-xl text-sm transition">Save Subscriptions</button>
-                  <div id="sub-status" style="font-size:.8rem;min-height:1.2em;margin-top:.4rem;"></div>
-                  <script>
-                  (function(){
-                    var sec = document.getElementById('fan-subscription-section');
-                    var db2 = window.firebase && window.firebase.firestore && window.firebase.firestore();
-                    var auth2 = window.firebase && window.firebase.auth && window.firebase.auth();
-                    if (!db2 || !auth2) return;
-                    auth2.onAuthStateChanged(function(user){
-                      if (!user) return;
-                      sec.style.display = 'block';
-                      db2.doc('users/' + user.uid).get().then(function(snap){
-                        if (!snap.exists) return;
-                        var d = snap.data();
-                        document.getElementById('sub-fan-8').checked  = !!(d.subscriptions && d.subscriptions['fan-8']);
-                        document.getElementById('sub-fan-88').checked = !!(d.subscriptions && d.subscriptions['fan-88']);
-                      });
-                    });
-                    document.getElementById('sub-save-btn').addEventListener('click', function(){
-                      var user = auth2.currentUser;
-                      if (!user) return;
-                      var s8  = document.getElementById('sub-fan-8').checked;
-                      var s88 = document.getElementById('sub-fan-88').checked;
-                      db2.doc('users/' + user.uid).set({ subscriptions: { 'fan-8': s8, 'fan-88': s88 } }, { merge: true })
-                        .then(function(){
-                          var st = document.getElementById('sub-status');
-                          st.style.color = '#4ade80'; st.textContent = '✓ Saved';
-                        })
-                        .catch(function(e){ document.getElementById('sub-status').textContent = '✗ ' + e.message; });
-                    });
-                  })();
-                  </script>
-                </section>
-              </div>
+            <div class="acct-who">
+              <p class="acct-kicker">Account</p>
+              <h1 id="profile-display-name">Loading...</h1>
+              <p class="acct-meta">
+                <span id="profile-username">@loading</span>
+                <span class="acct-role"><span id="role-emoji">🏎️</span><span id="role-text">Loading...</span></span>
+                <span id="profile-status-emoji" aria-hidden="true"></span>
+                <span id="profile-theme-dot" class="color-dot" title="Theme color"></span>
+              </p>
+            </div>
+            <div class="acct-actions">
+              <button id="edit-profile-btn" type="button">Edit profile</button>
+              <a href="admin-console.html">Dashboard</a>
+              <a href="index.html">Home</a>
+              <button id="logout-button" type="button">Sign out</button>
             </div>
           </div>
+
+          <dl class="acct-stats">
+            <div>
+              <dt>Member since</dt>
+              <dd id="profile-join-date">Loading...</dd>
+            </div>
+            <div>
+              <dt>Garage</dt>
+              <dd><span id="stat-cars-count">0</span> cars</dd>
+            </div>
+            <div>
+              <dt>Track</dt>
+              <dd id="profile-favorite-track">—</dd>
+            </div>
+            <div>
+              <dt>Profile</dt>
+              <dd id="profile-completion">—%</dd>
+            </div>
+          </dl>
+          <div class="acct-progress" aria-hidden="true">
+            <div id="profile-completion-bar"></div>
+          </div>
+          <div id="profile-badges" class="acct-badges"></div>
+
+          <div class="acct-grid">
+            <section>
+              <h2>Bio</h2>
+              <p id="profile-bio">No bio provided.</p>
+            </section>
+            <section id="profile-display">
+              <h2>Favorite cars</h2>
+              <p id="profile-favorite-cars">—</p>
+              <div class="acct-sign">
+                <span class="rr-signature-emoji" aria-hidden="true"></span>
+                <span class="rr-signature-dot color-dot" title="Theme color"></span>
+                <span>Signature</span>
+              </div>
+            </section>
+          </div>
+
+          <section id="social-section" class="hidden">
+            <h2>Links</h2>
+            <div id="profile-social-links"></div>
+          </section>
+
+          <section>
+            <div class="acct-head">
+              <h2>Garage</h2>
+              <span id="garage-count"></span>
+            </div>
+            <div id="profile-garage"></div>
+          </section>
+
+          <section id="fan-subscription-section" style="display:none;">
+            <h2>Race-day alerts</h2>
+            <p class="acct-note">Get a push when your car is on track.</p>
+            <label class="acct-alert">
+              <span>Jon #8 fan alerts</span>
+              <input type="checkbox" id="sub-fan-8" style="width:1.1rem;height:1.1rem;accent-color:#f7ff00;" />
+            </label>
+            <label class="acct-alert">
+              <span>Jonny #88 fan alerts</span>
+              <input type="checkbox" id="sub-fan-88" style="width:1.1rem;height:1.1rem;accent-color:#f7ff00;" />
+            </label>
+            <button id="sub-save-btn" type="button">Save alerts</button>
+            <div id="sub-status"></div>
+            <script>
+            (function(){
+              var sec = document.getElementById('fan-subscription-section');
+              var db2 = window.firebase && window.firebase.firestore && window.firebase.firestore();
+              var auth2 = window.firebase && window.firebase.auth && window.firebase.auth();
+              if (!db2 || !auth2) return;
+              auth2.onAuthStateChanged(function(user){
+                if (!user) return;
+                sec.style.display = 'block';
+                db2.doc('users/' + user.uid).get().then(function(snap){
+                  if (!snap.exists) return;
+                  var d = snap.data();
+                  document.getElementById('sub-fan-8').checked  = !!(d.subscriptions && d.subscriptions['fan-8']);
+                  document.getElementById('sub-fan-88').checked = !!(d.subscriptions && d.subscriptions['fan-88']);
+                });
+              });
+              document.getElementById('sub-save-btn').addEventListener('click', function(){
+                var user = auth2.currentUser;
+                if (!user) return;
+                var s8  = document.getElementById('sub-fan-8').checked;
+                var s88 = document.getElementById('sub-fan-88').checked;
+                db2.doc('users/' + user.uid).set({ subscriptions: { 'fan-8': s8, 'fan-88': s88 } }, { merge: true })
+                  .then(function(){
+                    var st = document.getElementById('sub-status');
+                    st.style.color = '#4ade80'; st.textContent = 'Saved';
+                  })
+                  .catch(function(e){ document.getElementById('sub-status').textContent = e.message; });
+              });
+            })();
+            </script>
+          </section>
         </section>
 
         <!-- Edit Drawer -->
@@ -670,7 +843,7 @@
                   <div>
                     <div class="rr-kicker">Edit</div>
                     <h3 class="mt-2 text-2xl font-racing uppercase tracking-wide rr-value">Profile details</h3>
-                    <p class="mt-2 text-sm" style="color: var(--rr-muted);">Luxury look: minimal emoji, clean name, strong contrast.</p>
+                    <p class="mt-2 text-sm" style="color: var(--rr-muted);">Name, garage, and the cars you follow.</p>
                   </div>
                   <button id="cancel-edit-btn" class="rr-btn" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
