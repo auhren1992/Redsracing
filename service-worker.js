@@ -12,7 +12,7 @@
  */
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = "redsracing-v2-20261208c";
+const CACHE_VERSION = "redsracing-v2-20261230a";
 const STATIC_CACHE = CACHE_VERSION + "-static";
 const HTML_CACHE = CACHE_VERSION + "-html";
 
@@ -20,7 +20,8 @@ const PRECACHE_URLS = [
   "/index.html",
   "/team.html",
   "/schedule.html",
-  "/driver.html",
+  "/jon.html",
+  "/jon-results.html",
   "/jonny.html",
   "/gallery.html",
   "/manifest.json",

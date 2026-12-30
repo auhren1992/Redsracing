@@ -31,7 +31,7 @@ const PUBLIC = {
     description: "Follow Jon Kirsch #8 and Jonny Kirsch #88 — schedule, results, gallery, predictions and live race-day updates from RedsRacing.",
     keywords: 'RedsRacing, Jon Kirsch, Jonny Kirsch, stock car racing, dirt racing, short track racing, #8, #88',
   },
-  driver: {
+  jon: {
     title: 'Jon Kirsch #8 — RedsRacing Driver Profile',
     description: 'The veteran. Driver and team leader of RedsRacing #8. Stats, gallery, the #8 car spec sheet, and career highlights.',
     keywords: 'Jon Kirsch, RedsRacing #8, stock car driver, racing veteran',
@@ -65,6 +65,11 @@ const PUBLIC = {
     title: "Jonny's Gallery — RedsRacing #88",
     description: 'Race-day photos and behind-the-scenes shots from the #88 of Jonny Kirsch.',
     keywords: 'RedsRacing #88 gallery, Jonny Kirsch photos',
+  },
+  'jon-results': {
+    title: 'Jon #8 — Race Results',
+    description: 'Finishes, lap times, and season performance for Jon Kirsch #8.',
+    keywords: 'Jon Kirsch results, #8 race results',
   },
   'jonny-results': {
     title: 'Jonny #88 — Race Results',

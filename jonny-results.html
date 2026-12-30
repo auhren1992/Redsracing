@@ -6,31 +6,38 @@
          crossorigin="anonymous"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Jonny Kirsch (#88) race results — track-by-track finishes and season performance for RedsRacing. Follow Jonny’s progress through the season." />
+    <meta name="description" content="Jonny Kirsch (#88) race results — finishes, lap times, and season performance for RedsRacing." />
     <link rel="canonical" href="https://www.redsracing.org/jonny-results.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RedsRacing" />
     <meta property="og:title" content="Jonny #88 — Race Results" />
-    <meta property="og:description" content="Jonny Kirsch (#88) race results and season performance for RedsRacing." />
+    <meta property="og:description" content="Jonny Kirsch (#88) race results — finishes, lap times, and season performance for RedsRacing." />
     <meta property="og:url" content="https://www.redsracing.org/jonny-results.html" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="/assets/img/og-default.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jonny #88 — Race Results" />
-    <meta name="twitter:description" content="Jonny Kirsch (#88) race results and season performance for RedsRacing." />
+    <meta name="twitter:description" content="Jonny Kirsch (#88) race results — finishes, lap times, and season performance for RedsRacing." />
+    <meta name="twitter:image" content="/assets/img/og-default.jpg" />
+    <meta name="theme-color" content="#070b14" />
     <title>Jonny #88 — Race Results</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Racing+Sans+One&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <link rel="stylesheet" href="styles/tailwind.css" />
     <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/mobile-web.css">
+    <link rel="stylesheet" href="styles/mobile-web.css" />
     <link rel="stylesheet" href="styles/input-fix.css" />
     <link rel="stylesheet" href="styles/modern-nav.css" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-      <link rel="manifest" href="/manifest.json" />
-      <meta name="theme-color" content="#fbbf24" />
-      <meta property="og:image" content="/assets/img/og-default.jpg" />
-      <meta name="twitter:image" content="/assets/img/og-default.jpg" />
-      <script src="assets/js/page-meta.js" defer></script>
-      <script src="assets/js/site-search.js" defer></script>
-</head>
-  <body>
+    <link rel="stylesheet" href="styles/pro-driver.css?v=20261230" />
+    <script src="assets/js/page-meta.js" defer></script>
+    <script src="assets/js/site-search.js" defer></script>
+  </head>
+  <body class="drv-body">
     <header class="bg-black/30 backdrop-blur-md sticky w-full top-0 z-50 border-b border-slate-700/50">
       <nav class="container mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 max-w-full">
         <button id="mobile-menu-button" class="lg:hidden shrink-0 text-white focus:outline-none" >
@@ -58,8 +65,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown">
-                  <a href="driver.html" class="dropdown-item">👤 Profile</a>
+                  <a href="jon.html" class="dropdown-item">👤 Profile</a>
                   <a href="gallery.html" class="dropdown-item">📸 Gallery</a>
+                  <a href="jon-results.html" class="dropdown-item">📊 Race Results</a>
                 </div>
               </div>
               
@@ -167,8 +175,9 @@
             <span>Jon Kirsch #8</span><i class="fas fa-chevron-down accordion-icon"></i>
           </button>
           <div class="mobile-accordion-content mobile-accordion-content-nested">
-            <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
+            <a href="jon.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
             <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
+            <a href="jon-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 Race Results</a>
           </div>
           
           <!-- Jonny Kirsch Nested -->
@@ -245,18 +254,48 @@
       </div>
     </header>
 
-    <main class="py-10">
-      <section class="container mx-auto px-6">
-        <h1 class="font-racing text-5xl uppercase text-white mb-2">Jonny <span class="neon-yellow">Race Results</span></h1>
-        <p class="text-slate-400 mb-6">Official season results powered by MYLAPS Speedhive</p>
-        <div id="jonny-results-root"></div>
-      </section>
+    <main id="drv">
+      <nav class="drv-tabs" aria-label="Jonny Kirsch">
+        <div class="drv-wrap drv-tabs__list">
+          <a class="drv-tab" href="jonny.html">Overview</a>
+          <a class="drv-tab" href="jonny-results.html" aria-current="page">Race Results</a>
+          <a class="drv-tab" href="jonny-gallery.html">Gallery</a>
+        </div>
+      </nav>
+      <div class="drv-pagehead">
+        <div class="drv-wrap">
+          <p class="drv-eyebrow">Jonny Kirsch · #88</p>
+          <h1 class="drv-h1 drv-h1--page">Race Results</h1>
+          <p class="drv-muted">Finishing positions, lap times, and race times from Jonny's rookie season.</p>
+        </div>
+      </div>
+      <div class="drv-wrap res-page">
+        <div id="race-results-page" data-driver="jonny" aria-busy="true">
+          <p class="res-loading">Loading race results…</p>
+        </div>
+      </div>
+
+      <div class="drv-foot" role="contentinfo">
+        <div class="drv-wrap">
+          <div class="drv-legal">
+            <p>© <span id="year">2026</span> RedsRacing #8 &amp; #88. All rights reserved.</p>
+            <div class="drv-legal__links">
+              <a href="https://www.facebook.com/share/1F1RTxz9xa/" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://www.tiktok.com/@redsracing" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="contact.html">Contact</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="terms.html">Terms of Service</a>
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
-<script type="module" src="navigation.js"></script>
-    <script type="module" src="assets/js/jonny-speedhive-results.js"></script>
-      <script src="assets/js/cookie-consent.js"></script>
-  <div style="text-align:center;padding:1.5rem 1rem;border-top:1px solid rgba(148,163,184,0.1);margin-top:2rem;font-size:0.75rem;color:#64748b;"><a href="privacy-policy.html" style="color:#94a3b8;text-decoration:none;margin:0 8px;">Privacy Policy</a> | <a href="terms.html" style="color:#94a3b8;text-decoration:none;margin:0 8px;">Terms of Service</a> | <a href="contact.html" style="color:#94a3b8;text-decoration:none;margin:0 8px;">Contact</a><div style="margin-top:4px;">&copy; 2026 RedsRacing #8 &amp; #88</div></div>
+    <script type="module" src="navigation.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module" src="assets/js/race-results.js?v=20261230"></script>
+    <script src="assets/js/cookie-consent.js"></script>
     <script src="assets/js/user-settings.js" defer></script>
-</body>
+  </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * Admin editor for driver.html and jonny.html.
+ * Admin editor for jon.html and jonny.html.
  * Writes config/site.driverPages. The public pages (and both apps) read that doc.
  */
 (function () {
@@ -152,7 +152,7 @@
   function buildEditor(mount) {
     const intro = document.createElement('p');
     intro.className = 'text-slate-400 text-sm mb-4';
-    intro.textContent = 'Edit Jon (driver.html) and Jonny (jonny.html) here. Leave a box blank to keep what is already on the page. Leave the season blank to use the current calendar year, including after New Year. Both phone apps load these same pages.';
+    intro.textContent = 'Edit Jon (jon.html) and Jonny (jonny.html) here. Leave a box blank to keep what is already on the page. Leave the season blank to use the current calendar year, including after New Year. Both phone apps load these same pages.';
     const seasonLabel = document.createElement('label');
     seasonLabel.className = 'block text-sm text-slate-300 mb-4 max-w-xl';
     const seasonTitle = document.createElement('span');
@@ -167,7 +167,7 @@
     seasonLabel.appendChild(seasonInput);
     const grid = document.createElement('div');
     grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-8';
-    grid.appendChild(driverColumn('jon', 'Jon Kirsch — driver.html'));
+    grid.appendChild(driverColumn('jon', 'Jon Kirsch — jon.html'));
     grid.appendChild(driverColumn('jonny', 'Jonny Kirsch — jonny.html'));
     const row = document.createElement('div');
     row.className = 'mt-6 flex items-center gap-4';
