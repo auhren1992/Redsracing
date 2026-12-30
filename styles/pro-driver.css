@@ -1601,8 +1601,7 @@ body.drv-body {
 
   #drv .res-table--sessions tr {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, auto));
-    justify-content: space-between;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     align-items: start;
     gap: 10px 12px;
     padding: 14px 0;
@@ -1618,6 +1617,7 @@ body.drv-body {
   }
 
   #drv .res-table--sessions .res-c-place {
+    grid-column: span 3;
     width: auto;
   }
 
@@ -1626,7 +1626,7 @@ body.drv-body {
   }
 
   #drv .res-table--sessions .res-c-name {
-    grid-column: 2 / -1;
+    grid-column: 4 / -1;
   }
 
   #drv .res-best {
@@ -1646,8 +1646,10 @@ body.drv-body {
   #drv .res-table--sessions td.res-num,
   #drv .res-table--sessions td.res-strong {
     display: flex;
+    grid-column: span 2;
     width: auto;
     font-size: 14px;
+    text-align: left;
     flex-direction: column;
   }
 
