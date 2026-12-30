@@ -1,7 +1,4 @@
-/**
- * Shared race results view for jon-results.html and jonny-results.html,
- * plus the compact "latest result" panel on jon.html.
- */
+/** Shared race results view for jon-results.html and jonny-results.html. */
 import {
   loadResults,
   summarizeSeason,
@@ -198,12 +195,12 @@ function lapSection(sessions) {
 
 /* ---------- Event card ---------- */
 
-function eventTitle(event, tag) {
+function eventTitle(event) {
   const where = [event.track === event.name ? '' : event.track, event.location].filter(Boolean).join(' · ');
   return add(
     el('div', 'res-event__title'),
     el('span', 'res-event__date', formatDate(event.date)),
-    el(tag || 'h3', 'res-event__name', event.name),
+    el('h3', 'res-event__name', event.name),
     where ? el('span', 'res-event__where', where) : null,
   );
 }
@@ -314,47 +311,20 @@ function renderPage(root, data) {
   root.replaceChildren(bar, slot);
 }
 
-/* ---------- Latest result teaser ---------- */
-
-function renderTeaser(root, data) {
-  const season = data.seasons.find((s) => s.events.length);
-  if (!season) return;
-  const event = season.events[0];
-  const main = headlineSession(event);
-  const sum = summarizeSeason(season);
-  const latest = add(el('div', 'res-event res-event--teaser'), add(el('div', 'res-event__head'), placeBlock(main), eventTitle(event), eventMetrics(event, main)));
-  const facts = add(
-    el('dl', 'res-summary res-summary--compact'),
-    stat(season.year + ' events', sum.events),
-    stat('Podiums', sum.podiums),
-    stat('Best finish', sum.best ? ordinal(sum.best) : DASH),
-    stat('Fastest lap', formatTime(sum.fastest.time)),
-  );
-  root.replaceChildren(latest, facts);
-}
-
-async function mount(root, render, onError) {
+async function startPage(root) {
+  root.setAttribute('aria-busy', 'true');
+  root.replaceChildren(el('p', 'res-loading', 'Loading race results…'));
   try {
-    render(root, await loadResults(root.dataset.driver));
+    renderPage(root, await loadResults(root.dataset.driver));
   } catch (err) {
     console.error('[race-results] could not load results for ' + root.dataset.driver, err);
-    onError(err);
+    const retry = button('drv-btn drv-btn--ghost', 'Try again');
+    retry.addEventListener('click', () => startPage(root));
+    root.replaceChildren(message('Results could not be loaded', 'Check your connection and try again.', retry));
   } finally {
     root.removeAttribute('aria-busy');
   }
 }
 
-function startPage(root) {
-  root.setAttribute('aria-busy', 'true');
-  root.replaceChildren(el('p', 'res-loading', 'Loading race results…'));
-  mount(root, renderPage, () => {
-    const retry = button('drv-btn drv-btn--ghost', 'Try again');
-    retry.addEventListener('click', () => startPage(root));
-    root.replaceChildren(message('Results could not be loaded', 'Check your connection and try again.', retry));
-  });
-}
-
 const page = document.getElementById('race-results-page');
 if (page) startPage(page);
-const teaser = document.getElementById('race-results-teaser');
-if (teaser) mount(teaser, renderTeaser, () => teaser.replaceChildren());
