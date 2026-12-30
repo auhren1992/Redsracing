@@ -7,9 +7,10 @@ import {
   eventBestLap,
   formatTime,
   formatSpeed,
+  formatGap,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261230';
+} from './race-results-data.js?v=20261230b';
 
 const DASH = '—';
 
@@ -45,6 +46,15 @@ function placeChip(session) {
   return el('span', 'res-chip res-tier-' + tier(session.position), placeText(session));
 }
 
+function fieldText(session) {
+  return session.position && session.field ? 'of ' + session.field : '';
+}
+
+function placeCell(session) {
+  const field = fieldText(session);
+  return add(el('span', 'res-placecell'), placeChip(session), field ? el('span', 'res-field', field) : null);
+}
+
 function placeBlock(session) {
   const block = el('div', 'res-place res-tier-' + tier(session.position));
   const value = el('span', 'res-place__value');
@@ -54,7 +64,8 @@ function placeBlock(session) {
     value.classList.add('res-place__value--text');
     value.textContent = session.status || DASH;
   }
-  const caption = session.kind === 'feature' ? 'Finish' : session.type;
+  const field = fieldText(session);
+  const caption = session.kind === 'feature' ? field || 'Finish' : session.type;
   return add(block, value, el('span', 'res-place__label', caption));
 }
 
@@ -90,6 +101,11 @@ function championshipStat(champ) {
   return stat('Championship', ordinal(champ.position), champ.points ? champ.points + ' points' : '');
 }
 
+function winsStat(sum) {
+  if (sum.wins) return stat('Feature wins', sum.wins, plural(sum.heatWins, 'heat win', 'heat wins'));
+  return stat('Heat wins', sum.heatWins, plural(sum.poles, 'pole', 'poles'));
+}
+
 function renderSummary(season) {
   const sum = summarizeSeason(season);
   const grid = el('dl', 'res-summary');
@@ -97,7 +113,7 @@ function renderSummary(season) {
     grid,
     championshipStat(season.championship),
     stat('Events', sum.events),
-    stat('Feature wins', sum.wins, plural(sum.heatWins, 'heat win', 'heat wins')),
+    winsStat(sum),
     stat('Podiums', sum.podiums, plural(sum.top5, 'top-5 finish', 'top-5 finishes')),
     stat('Best finish', sum.best ? ordinal(sum.best) : DASH),
     stat('Avg. finish', sum.average ? sum.average.toFixed(1) : DASH),
@@ -139,12 +155,22 @@ function sessionName(session) {
   return add(wrap, el('span', 'res-session__name', session.type), session.note ? el('span', 'res-session__note', session.note) : null);
 }
 
+function bestLapCell(session) {
+  if (!session.bestLapNumber || session.bestLap == null) return formatTime(session.bestLap);
+  return add(el('span', 'res-best'), document.createTextNode(formatTime(session.bestLap)), el('small', '', 'Lap ' + session.bestLapNumber));
+}
+
+function gapText(session) {
+  return session.position === 1 && session.gap == null ? 'Leader' : formatGap(session.gap);
+}
+
 function sessionColumns(sessions) {
   return [
-    { label: 'Place', cls: 'res-c-place', cell: placeChip },
+    { label: 'Place', cls: 'res-c-place', cell: placeCell },
     { label: 'Session', cls: 'res-c-name', cell: sessionName },
     ...optional(sessions, 'start', { label: 'Start', cls: 'res-num', cell: (s) => (s.start ? 'P' + s.start : DASH) }),
-    { label: 'Best lap', cls: 'res-num res-strong', cell: (s) => formatTime(s.bestLap) },
+    { label: 'Best lap', cls: 'res-num res-strong', cell: (s) => bestLapCell(s) },
+    ...optional(sessions, 'gap', { label: 'Gap to leader', cls: 'res-num', cell: gapText }),
     ...optional(sessions, 'speed', { label: 'MPH', cls: 'res-num', cell: (s) => formatSpeed(s.speed) }),
     ...optional(sessions, 'laps', { label: 'Laps', cls: 'res-num', cell: (s) => (s.laps ? String(s.laps) : DASH) }),
     ...optional(sessions, 'totalTime', { label: 'Race time', cls: 'res-num', cell: (s) => formatTime(s.totalTime) }),
@@ -202,14 +228,18 @@ function eventTitle(event) {
     el('span', 'res-event__date', formatDate(event.date)),
     el('h3', 'res-event__name', event.name),
     where ? el('span', 'res-event__where', where) : null,
+    event.note ? el('span', 'res-event__where', event.note) : null,
   );
 }
 
 function eventMetrics(event, main) {
+  const features = sessionsOf(event, 'feature');
+  const races = features.length > 1
+    ? [placeMetric('Features', features)]
+    : [placeMetric('Qualifying', sessionsOf(event, 'qualifying')), placeMetric('Heat', sessionsOf(event, 'heat'))];
   return add(
-    el('div', 'res-metrics'),
-    placeMetric('Qualifying', sessionsOf(event, 'qualifying')),
-    placeMetric('Heat', sessionsOf(event, 'heat')),
+    el('div', 'res-metrics' + (races.length === 1 ? ' res-metrics--double' : '')),
+    ...races,
     metric('Best lap', formatTime(eventBestLap(event))),
     metric('Race time', formatTime(main.totalTime)),
   );
@@ -235,7 +265,7 @@ function renderEvent(event, index, open) {
   const head = add(el('div', 'res-event__head'), placeBlock(main), eventTitle(event), eventMetrics(event, main), toggle);
   head.addEventListener('click', () => setOpen(card, toggle, panel, panel.hidden));
 
-  const rows = event.sessions.map((s) => ({ item: s, cls: s === main ? 'is-main' : '' }));
+  const rows = event.sessions.map((s) => ({ item: s, cls: s === main || s.kind === 'feature' ? 'is-main' : '' }));
   add(panel, table('res-table res-table--sessions', sessionColumns(event.sessions), rows), lapSection(event.sessions));
   setOpen(card, toggle, panel, open);
   return add(card, head, panel);

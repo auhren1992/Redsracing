@@ -40,6 +40,18 @@ export function formatTime(value) {
   return minutes ? minutes + ':' + seconds.padStart(6, '0') : seconds;
 }
 
+/** Gap to the leader: seconds as a number, or text such as "2 laps". */
+export function formatGap(gap) {
+  if (gap == null) return DASH;
+  return typeof gap === 'number' ? '+' + formatTime(gap) : '+' + gap;
+}
+
+function parseGap(value) {
+  const raw = text(value);
+  if (/lap/i.test(raw)) return raw;
+  return parseTime(raw);
+}
+
 export function formatSpeed(value) {
   return value == null ? DASH : value.toFixed(1);
 }
@@ -92,6 +104,9 @@ function normalizeSession(raw) {
     kind: kindOf(type),
     position: position || positive(raw.status),
     status: positive(status) ? '' : status,
+    field: positive(raw.field),
+    gap: parseGap(raw.gap),
+    bestLapNumber: positive(raw.bestLapNumber),
     start: positive(raw.start),
     bestLap: parseTime(raw.bestLap) || fastest(lapTimes.map((lap) => lap.time)),
     speed: positive(raw.speed),
@@ -116,6 +131,7 @@ function normalizeEvent(raw, index) {
     name: text(raw.name) || track || 'Race event',
     track,
     location: text(raw.location),
+    note: text(raw.note),
     sessions,
   };
 }
@@ -164,10 +180,10 @@ export function sessionsOf(event, kind) {
   return event.sessions.filter((session) => session.kind === kind);
 }
 
-/** The headline result for an event: the last feature, else the last race. */
+/** The headline result for an event: the best feature, else the last race. */
 export function headlineSession(event) {
   const features = sessionsOf(event, 'feature');
-  if (features.length) return features[features.length - 1];
+  if (features.length) return features.reduce((best, s) => ((s.position || Infinity) < (best.position || Infinity) ? s : best));
   const races = event.sessions.filter((s) => s.kind !== 'practice' && s.kind !== 'qualifying');
   const pool = races.length ? races : event.sessions;
   return pool[pool.length - 1];
@@ -199,6 +215,7 @@ export function summarizeSeason(season) {
     wins: countWhere(finishes, (pos) => pos === 1),
     podiums: countWhere(finishes, (pos) => pos <= 3),
     top5: countWhere(finishes, (pos) => pos <= 5),
+    poles: countWhere(all, (s) => s.kind === 'qualifying' && s.position === 1),
     heatWins: countWhere(all, (s) => s.kind === 'heat' && s.position === 1),
     best: finishes.length ? Math.min(...finishes) : null,
     average: finishes.length ? total / finishes.length : null,
