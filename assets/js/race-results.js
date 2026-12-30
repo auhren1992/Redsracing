@@ -135,7 +135,7 @@ function table(className, columns, rows) {
     const tr = el('tr', row.cls);
     columns.forEach((col) => {
       const td = el('td', col.cls);
-      td.dataset.label = col.label;
+      td.dataset.label = col.short || col.label;
       const content = col.cell(row.item);
       if (content === DASH) td.classList.add('is-empty');
       td.append(content);
@@ -170,7 +170,7 @@ function sessionColumns(sessions) {
     { label: 'Session', cls: 'res-c-name', cell: sessionName },
     ...optional(sessions, 'start', { label: 'Start', cls: 'res-num', cell: (s) => (s.start ? 'P' + s.start : DASH) }),
     { label: 'Best lap', cls: 'res-num res-strong', cell: (s) => bestLapCell(s) },
-    ...optional(sessions, 'gap', { label: 'Gap to leader', cls: 'res-num', cell: gapText }),
+    ...optional(sessions, 'gap', { label: 'Gap to leader', short: 'Gap', cls: 'res-num', cell: gapText }),
     ...optional(sessions, 'speed', { label: 'MPH', cls: 'res-num', cell: (s) => formatSpeed(s.speed) }),
     ...optional(sessions, 'laps', { label: 'Laps', cls: 'res-num', cell: (s) => (s.laps ? String(s.laps) : DASH) }),
     ...optional(sessions, 'totalTime', { label: 'Race time', cls: 'res-num', cell: (s) => formatTime(s.totalTime) }),
