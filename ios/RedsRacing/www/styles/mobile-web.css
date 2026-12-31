@@ -41,7 +41,7 @@ html:not(.rr-native-app) {
   }
 
   /* Header row: hamburger LEFT, brand, then trailing actions — fits narrow phones */
-  html:not(.rr-native-app) header > nav,
+  html:not(.rr-native-app) header > nav:not(#home-nav-links),
   html:not(.rr-native-app) header nav.container {
     display: flex !important;
     align-items: center !important;

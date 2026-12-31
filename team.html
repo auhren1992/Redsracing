@@ -729,9 +729,27 @@
         <div class="team-hero-min__texture" aria-hidden="true"></div>
         <div class="team-hero-min__glow" aria-hidden="true"></div>
         <div class="container relative z-10 mx-auto px-6 py-12 md:py-16 lg:py-20 text-center">
-          <p class="text-slate-500 text-xs md:text-sm font-bold uppercase tracking-[0.28em] mb-6">
+          <p id="team-season-label" class="text-slate-500 text-xs md:text-sm font-bold uppercase tracking-[0.28em] mb-6">
             American Super Cup • 2026
           </p>
+          <div id="team-roster-stats" hidden class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8">
+            <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3">
+              <div id="team-stat-drivers" class="text-cyan-300 font-bold text-xl"></div>
+              <div class="text-slate-500 text-xs uppercase tracking-wider">Active drivers</div>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3">
+              <div id="team-stat-experience" class="text-yellow-300 font-bold text-xl"></div>
+              <div class="text-slate-500 text-xs uppercase tracking-wider">Experience</div>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3">
+              <div id="team-stat-legacy" class="text-cyan-300 font-bold text-xl"></div>
+              <div class="text-slate-500 text-xs uppercase tracking-wider">Team legacy</div>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3">
+              <div id="team-stat-spirit" class="text-yellow-300 font-bold text-xl"></div>
+              <div class="text-slate-500 text-xs uppercase tracking-wider">Racing spirit</div>
+            </div>
+          </div>
           <div class="team-hero-min__accent mb-8" aria-hidden="true"></div>
           <h1 class="font-racing text-white uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.06] mb-6">
             Meet the <span class="team-hero-title-em">Team</span>
@@ -1813,6 +1831,7 @@
       })();
     </script>
       <script src="assets/js/cookie-consent.js"></script>
+    <script src="assets/js/site-settings.js?v=20261231d"></script>
     <script>
       // Crew section loader — reads crew_profiles via Firestore REST so we
       // don't need to pull in the SDK on every page.
