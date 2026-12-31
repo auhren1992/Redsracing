@@ -7,6 +7,7 @@
 
   var SITE_URL = 'https://firestore.googleapis.com/v1/projects/redsracing-a7f8b/databases/(default)/documents/config/site';
   var appliedCopyright = '';
+  var appliedSeason = '';
   var appliedSocial = null;
   var socialWatching = false;
 
@@ -139,13 +140,24 @@
     setRaceSeason(race, saved);
   }
 
+  function applyHomepageTitle(season) {
+    var saved = textOf(season);
+    if (!/^\d{4}$/.test(saved)) return;
+    if (!document.getElementById('season-badge-label')) return;
+    var title = document.title || '';
+    if (!/\b(?:19|20)\d{2}\b/.test(title)) return;
+    document.title = title.replace(/\b(?:19|20)\d{2}\b/, saved);
+  }
+
   function applyHomepageSeason(season) {
     var badge = seasonBadge(season);
     if (!badge) return;
+    appliedSeason = textOf(season);
     window.RRSiteSettings = window.RRSiteSettings || {};
     window.RRSiteSettings.seasonLabel = badge;
-    window.RRSiteSettings.season = textOf(season);
+    window.RRSiteSettings.season = appliedSeason;
     setText(document.getElementById('season-badge-label'), badge);
+    applyHomepageTitle(appliedSeason);
     applyUpcomingSeason(season);
   }
 
@@ -229,10 +241,14 @@
       });
   };
 
-  window.addEventListener('load', function () {
+  function reapplyLateSettings() {
+    if (appliedSeason) applyHomepageSeason(appliedSeason);
     if (appliedCopyright) applyCopyright(appliedCopyright);
     if (appliedSocial) applySocial(appliedSocial);
-  });
+  }
+
+  window.addEventListener('load', reapplyLateSettings);
+  setTimeout(reapplyLateSettings, 2000);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadSite);
