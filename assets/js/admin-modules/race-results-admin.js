@@ -112,28 +112,41 @@
     renderSessions(mount, current);
   }
 
+  function defaultLede() {
+    if (driver === 'jonny') return "Finishing positions, lap times, and race times from Jonny's rookie season.";
+    return 'Finishing positions, lap times, and race times for every weekend.';
+  }
+
+  function publishedResults(snap) {
+    if (!snap.exists) return null;
+    const saved = snap.data();
+    if (!saved || !Array.isArray(saved.seasons) || !saved.seasons.length) return null;
+    return saved;
+  }
+
+  async function fileResults() {
+    const res = await fetch('data/results/' + driver + '.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('Could not load the current results file');
+    return res.json();
+  }
+
+  function fillEditor(mount) {
+    if (!Array.isArray(data.seasons)) data.seasons = [];
+    seasonIndex = 0;
+    eventIndex = 0;
+    mount.querySelector('#rr-page-title').value = data.pageTitle || 'Race Results';
+    mount.querySelector('#rr-page-lede').value = data.pageLede || defaultLede();
+    mount.querySelector('#rr-series').value = data.series || '';
+    render(mount);
+  }
+
   async function loadDriver(mount) {
     status('Loading results…');
     try {
-      const snap = await db().doc('config/race_results_' + driver).get();
-      if (snap.exists && Array.isArray(snap.data().seasons) && snap.data().seasons.length) {
-        data = snap.data();
-        status('Showing the published results.');
-      } else {
-        const res = await fetch('data/results/' + driver + '.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error('Could not load the current results file');
-        data = await res.json();
-        status('Showing the current results. Save to publish edits.');
-      }
-      if (!Array.isArray(data.seasons)) data.seasons = [];
-      seasonIndex = 0;
-      eventIndex = 0;
-      mount.querySelector('#rr-page-title').value = data.pageTitle || 'Race Results';
-      mount.querySelector('#rr-page-lede').value = data.pageLede || (driver === 'jonny'
-        ? "Finishing positions, lap times, and race times from Jonny's rookie season."
-        : 'Finishing positions, lap times, and race times for every weekend.');
-      mount.querySelector('#rr-series').value = data.series || '';
-      render(mount);
+      const saved = publishedResults(await db().doc('config/race_results_' + driver).get());
+      data = saved || await fileResults();
+      status(saved ? 'Showing the published results.' : 'Showing the current results. Save to publish edits.');
+      fillEditor(mount);
     } catch (err) {
       console.error('[race-results-admin] load failed', err);
       status('Results could not be loaded.');
