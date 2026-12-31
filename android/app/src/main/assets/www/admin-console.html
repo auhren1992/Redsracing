@@ -170,7 +170,9 @@
           '#raceday': 'raceday-section',
           '#audit': 'audit-section',
           '#data-quality': 'data-quality-section',
-          '#releases': 'releases-section'
+          '#releases': 'releases-section',
+          '#app-versions': 'app-versions-section',
+          '#settings': 'app-versions-section'
         };
         function showBanner(msg) {
           try {
@@ -1372,7 +1374,7 @@
                 <i class="fas fa-rocket w-5 mr-3 text-indigo-400"></i>
                 <span>Releases</span>
               </a>
-              <a href="#settings" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
+              <a href="#app-versions" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
                 <i class="fas fa-mobile-alt w-5 mr-3 text-cyan-400"></i>
                 <span>App versions</span>
               </a>
@@ -2657,195 +2659,6 @@
                 <div id="backup-operation-result" class="mt-3 text-sm text-slate-300"></div>
               </div>
 
-              <!-- Mobile App Management -->
-              <div class="admin-card rounded-xl p-6">
-                <h3 class="text-xl font-bold text-white mb-4">
-                  <i class="fas fa-mobile-alt text-cyan-400 mr-2"></i>
-                  Mobile App Management
-                </h3>
-                <p class="text-slate-400 text-sm mb-4">Monitor your Android and iOS apps</p>
-                
-                <!-- App Stats -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                  <!-- Android -->
-                  <div class="bg-gradient-to-br from-green-900/30 to-slate-800/30 border border-green-700/50 rounded-lg p-4">
-                    <div class="flex items-center justify-between mb-3">
-                      <h4 class="text-white font-semibold flex items-center">
-                        <i class="fab fa-android text-green-400 mr-2 text-xl"></i>Android App
-                      </h4>
-                      <span id="android-status-badge" class="px-2 py-1 bg-slate-600 text-white text-xs rounded">—</span>
-                    </div>
-                    <div class="space-y-2">
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Version:</span>
-                        <span class="text-white font-medium" id="android-version">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Devices seen (7d / total):</span>
-                        <span class="text-green-400 font-medium" id="android-users">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">WebView JS errors (7d):</span>
-                        <span class="text-yellow-400 font-medium" id="android-crashes">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Store rating:</span>
-                        <span class="text-white font-medium" id="android-rating">Not tracked</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <!-- iOS -->
-                  <div class="bg-gradient-to-br from-blue-900/30 to-slate-800/30 border border-blue-700/50 rounded-lg p-4">
-                    <div class="flex items-center justify-between mb-3">
-                      <h4 class="text-white font-semibold flex items-center">
-                        <i class="fab fa-apple text-blue-400 mr-2 text-xl"></i>iOS App
-                      </h4>
-                      <span id="ios-status-badge" class="px-2 py-1 bg-slate-600 text-white text-xs rounded">—</span>
-                    </div>
-                    <div class="space-y-2">
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Version:</span>
-                        <span class="text-white font-medium" id="ios-version">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Devices seen (7d / total):</span>
-                        <span class="text-blue-400 font-medium" id="ios-users">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">WebView JS errors (7d):</span>
-                        <span class="text-yellow-400 font-medium" id="ios-crashes">--</span>
-                      </div>
-                      <div class="flex justify-between text-sm">
-                        <span class="text-slate-400">Store rating:</span>
-                        <span class="text-white font-medium" id="ios-rating">Not tracked</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- App Version Management -->
-                <div class="bg-slate-800/50 border border-slate-700/50 rounded-lg p-4 mb-4">
-                  <h4 class="text-white font-semibold mb-3">App Version Management</h4>
-                  
-                  <!-- Version Distribution Stats -->
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div class="bg-slate-900/50 border border-slate-700/50 rounded-lg p-3">
-                      <h5 class="text-white font-medium text-sm mb-2">Android Version Distribution</h5>
-                      <div id="android-version-distribution" class="text-xs text-slate-300 space-y-1">
-                        <div class="text-slate-500">Loading...</div>
-                      </div>
-                    </div>
-                    <div class="bg-slate-900/50 border border-slate-700/50 rounded-lg p-3">
-                      <h5 class="text-white font-medium text-sm mb-2">iOS Version Distribution</h5>
-                      <div id="ios-version-distribution" class="text-xs text-slate-300 space-y-1">
-                        <div class="text-slate-500">Loading...</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <!-- Android Version Config -->
-                  <div class="bg-slate-900/50 border border-green-700/30 rounded-lg p-3 mb-3">
-                    <h5 class="text-white font-medium text-sm mb-2 flex items-center">
-                      <i class="fab fa-android text-green-400 mr-2"></i>Android Version Config
-                    </h5>
-                    <div class="grid grid-cols-2 gap-3">
-                      <div>
-                        <label class="block text-xs text-slate-400 mb-1">Latest Version Code</label>
-                        <input type="number" id="android-latest-version" class="modern-input w-full p-2 text-white text-sm" placeholder="205" />
-                      </div>
-                      <div>
-                        <label class="block text-xs text-slate-400 mb-1">Minimum Required</label>
-                        <input type="number" id="android-min-version" class="modern-input w-full p-2 text-white text-sm" placeholder="200" />
-                      </div>
-                      <div class="col-span-2">
-                        <label class="block text-xs text-slate-400 mb-1">Version Name (store marketing)</label>
-                        <input type="text" id="android-version-name" class="modern-input w-full p-2 text-white text-sm" placeholder="11.2.19" />
-                      </div>
-                    </div>
-                    <div class="mt-2">
-                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
-                      <textarea id="android-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Fixed app login&#10;• Updated race results"></textarea>
-                    </div>
-                  </div>
-                  
-                  <!-- iOS Version Config -->
-                  <div class="bg-slate-900/50 border border-blue-700/30 rounded-lg p-3 mb-3">
-                    <h5 class="text-white font-medium text-sm mb-2 flex items-center">
-                      <i class="fab fa-apple text-blue-400 mr-2"></i>iOS Version Config
-                    </h5>
-                    <div class="grid grid-cols-2 gap-3">
-                      <div>
-                        <label class="block text-xs text-slate-400 mb-1">Latest Version Code</label>
-                        <input type="number" id="ios-latest-version" class="modern-input w-full p-2 text-white text-sm" placeholder="205" />
-                      </div>
-                      <div>
-                        <label class="block text-xs text-slate-400 mb-1">Minimum Required</label>
-                        <input type="number" id="ios-min-version" class="modern-input w-full p-2 text-white text-sm" placeholder="200" />
-                      </div>
-                      <div class="col-span-2">
-                        <label class="block text-xs text-slate-400 mb-1">Version Name (store marketing)</label>
-                        <input type="text" id="ios-version-name" class="modern-input w-full p-2 text-white text-sm" placeholder="11.2.19" />
-                      </div>
-                    </div>
-                    <div class="mt-2">
-                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
-                      <textarea id="ios-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Updated race results&#10;• Login fixes"></textarea>
-                    </div>
-                  </div>
-                  
-                  <div class="flex justify-end space-x-2">
-                    <button id="load-version-config-btn" class="modern-btn text-white px-3 py-2 rounded text-sm">
-                      <i class="fas fa-sync mr-2"></i>Load Current
-                    </button>
-                    <button id="save-version-config-btn" class="success-btn text-white px-3 py-2 rounded text-sm">
-                      <i class="fas fa-save mr-2"></i>Save Config
-                    </button>
-                  </div>
-                </div>
-                
-                <!-- Push Notifications -->
-                <div class="bg-slate-800/50 border border-slate-700/50 rounded-lg p-4 mb-4">
-                  <h4 class="text-white font-semibold mb-3">Send Push Notification</h4>
-                  <div class="space-y-3">
-                    <div>
-                      <label class="block text-sm text-slate-300 mb-1">Platform</label>
-                      <select id="push-platform" class="modern-input w-full p-2 text-white">
-                        <option value="both">Both (Android + iOS)</option>
-                        <option value="android">Android Only</option>
-                        <option value="ios">iOS Only</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="block text-sm text-slate-300 mb-1">Title</label>
-                      <input type="text" id="push-title" class="modern-input w-full p-2 text-white" placeholder="Race Alert!" />
-                    </div>
-                    <div>
-                      <label class="block text-sm text-slate-300 mb-1">Message</label>
-                      <textarea id="push-message" rows="2" class="modern-input w-full p-2 text-white resize-none" placeholder="Next race starts in 1 hour!"></textarea>
-                    </div>
-                  </div>
-                  <div class="mt-4 flex justify-end">
-                    <button id="send-push-notification-btn" class="success-btn text-white px-4 py-2 rounded text-sm">
-                      <i class="fas fa-bell mr-2"></i>Send Notification
-                    </button>
-                  </div>
-                </div>
-                
-                <div class="flex flex-wrap gap-2">
-                  <button id="refresh-app-stats-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
-                    <i class="fas fa-sync mr-2"></i>Refresh Stats
-                  </button>
-                  <button id="view-crash-reports-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
-                    <i class="fas fa-bug mr-2"></i>View Crash Reports
-                  </button>
-                  <button id="app-analytics-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
-                    <i class="fas fa-chart-bar mr-2"></i>App Analytics
-                  </button>
-                </div>
-                <div id="app-operation-result" class="mt-3 text-sm text-slate-300"></div>
-              </div>
-
               <!-- Revenue & Monetization -->
               <div class="admin-card rounded-xl p-6">
                 <h3 class="text-xl font-bold text-white mb-4">
@@ -3654,6 +3467,204 @@
               </div>
               <div id="quality-results" class="space-y-3"><div class="text-slate-500 text-center py-8">Click "Run Checks" to validate data</div></div>
             </div>
+          </div>
+
+          <!-- App versions -->
+          <div id="app-versions-section" class="space-y-6 hidden">
+            <div class="flex items-center justify-between">
+              <h2 class="text-3xl font-bold text-white">
+                <i class="fas fa-mobile-alt text-cyan-400 mr-3"></i>
+                App versions
+              </h2>
+            </div>
+              <!-- Mobile App Management -->
+              <div class="admin-card rounded-xl p-6">
+                <h3 class="text-xl font-bold text-white mb-4">
+                  <i class="fas fa-mobile-alt text-cyan-400 mr-2"></i>
+                  Mobile App Management
+                </h3>
+                <p class="text-slate-400 text-sm mb-4">Monitor your Android and iOS apps</p>
+                
+                <!-- App Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <!-- Android -->
+                  <div class="bg-gradient-to-br from-green-900/30 to-slate-800/30 border border-green-700/50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <h4 class="text-white font-semibold flex items-center">
+                        <i class="fab fa-android text-green-400 mr-2 text-xl"></i>Android App
+                      </h4>
+                      <span id="android-status-badge" class="px-2 py-1 bg-slate-600 text-white text-xs rounded">—</span>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Version:</span>
+                        <span class="text-white font-medium" id="android-version">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Devices seen (7d / total):</span>
+                        <span class="text-green-400 font-medium" id="android-users">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">WebView JS errors (7d):</span>
+                        <span class="text-yellow-400 font-medium" id="android-crashes">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Store rating:</span>
+                        <span class="text-white font-medium" id="android-rating">Not tracked</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- iOS -->
+                  <div class="bg-gradient-to-br from-blue-900/30 to-slate-800/30 border border-blue-700/50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <h4 class="text-white font-semibold flex items-center">
+                        <i class="fab fa-apple text-blue-400 mr-2 text-xl"></i>iOS App
+                      </h4>
+                      <span id="ios-status-badge" class="px-2 py-1 bg-slate-600 text-white text-xs rounded">—</span>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Version:</span>
+                        <span class="text-white font-medium" id="ios-version">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Devices seen (7d / total):</span>
+                        <span class="text-blue-400 font-medium" id="ios-users">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">WebView JS errors (7d):</span>
+                        <span class="text-yellow-400 font-medium" id="ios-crashes">--</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Store rating:</span>
+                        <span class="text-white font-medium" id="ios-rating">Not tracked</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- App Version Management -->
+                <div class="bg-slate-800/50 border border-slate-700/50 rounded-lg p-4 mb-4">
+                  <h4 class="text-white font-semibold mb-3">App Version Management</h4>
+                  
+                  <!-- Version Distribution Stats -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-slate-900/50 border border-slate-700/50 rounded-lg p-3">
+                      <h5 class="text-white font-medium text-sm mb-2">Android Version Distribution</h5>
+                      <div id="android-version-distribution" class="text-xs text-slate-300 space-y-1">
+                        <div class="text-slate-500">Loading...</div>
+                      </div>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-700/50 rounded-lg p-3">
+                      <h5 class="text-white font-medium text-sm mb-2">iOS Version Distribution</h5>
+                      <div id="ios-version-distribution" class="text-xs text-slate-300 space-y-1">
+                        <div class="text-slate-500">Loading...</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Android Version Config -->
+                  <div class="bg-slate-900/50 border border-green-700/30 rounded-lg p-3 mb-3">
+                    <h5 class="text-white font-medium text-sm mb-2 flex items-center">
+                      <i class="fab fa-android text-green-400 mr-2"></i>Android Version Config
+                    </h5>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Latest Version Code</label>
+                        <input type="number" id="android-latest-version" class="modern-input w-full p-2 text-white text-sm" placeholder="205" />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Minimum Required</label>
+                        <input type="number" id="android-min-version" class="modern-input w-full p-2 text-white text-sm" placeholder="200" />
+                      </div>
+                      <div class="col-span-2">
+                        <label class="block text-xs text-slate-400 mb-1">Version Name (store marketing)</label>
+                        <input type="text" id="android-version-name" class="modern-input w-full p-2 text-white text-sm" placeholder="11.2.19" />
+                      </div>
+                    </div>
+                    <div class="mt-2">
+                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
+                      <textarea id="android-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Fixed app login&#10;• Updated race results"></textarea>
+                    </div>
+                  </div>
+                  
+                  <!-- iOS Version Config -->
+                  <div class="bg-slate-900/50 border border-blue-700/30 rounded-lg p-3 mb-3">
+                    <h5 class="text-white font-medium text-sm mb-2 flex items-center">
+                      <i class="fab fa-apple text-blue-400 mr-2"></i>iOS Version Config
+                    </h5>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Latest Version Code</label>
+                        <input type="number" id="ios-latest-version" class="modern-input w-full p-2 text-white text-sm" placeholder="205" />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-slate-400 mb-1">Minimum Required</label>
+                        <input type="number" id="ios-min-version" class="modern-input w-full p-2 text-white text-sm" placeholder="200" />
+                      </div>
+                      <div class="col-span-2">
+                        <label class="block text-xs text-slate-400 mb-1">Version Name (store marketing)</label>
+                        <input type="text" id="ios-version-name" class="modern-input w-full p-2 text-white text-sm" placeholder="11.2.19" />
+                      </div>
+                    </div>
+                    <div class="mt-2">
+                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
+                      <textarea id="ios-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Updated race results&#10;• Login fixes"></textarea>
+                    </div>
+                  </div>
+                  
+                  <div class="flex justify-end space-x-2">
+                    <button id="load-version-config-btn" class="modern-btn text-white px-3 py-2 rounded text-sm">
+                      <i class="fas fa-sync mr-2"></i>Load Current
+                    </button>
+                    <button id="save-version-config-btn" class="success-btn text-white px-3 py-2 rounded text-sm">
+                      <i class="fas fa-save mr-2"></i>Save Config
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Push Notifications -->
+                <div class="bg-slate-800/50 border border-slate-700/50 rounded-lg p-4 mb-4">
+                  <h4 class="text-white font-semibold mb-3">Send Push Notification</h4>
+                  <div class="space-y-3">
+                    <div>
+                      <label class="block text-sm text-slate-300 mb-1">Platform</label>
+                      <select id="push-platform" class="modern-input w-full p-2 text-white">
+                        <option value="both">Both (Android + iOS)</option>
+                        <option value="android">Android Only</option>
+                        <option value="ios">iOS Only</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm text-slate-300 mb-1">Title</label>
+                      <input type="text" id="push-title" class="modern-input w-full p-2 text-white" placeholder="Race Alert!" />
+                    </div>
+                    <div>
+                      <label class="block text-sm text-slate-300 mb-1">Message</label>
+                      <textarea id="push-message" rows="2" class="modern-input w-full p-2 text-white resize-none" placeholder="Next race starts in 1 hour!"></textarea>
+                    </div>
+                  </div>
+                  <div class="mt-4 flex justify-end">
+                    <button id="send-push-notification-btn" class="success-btn text-white px-4 py-2 rounded text-sm">
+                      <i class="fas fa-bell mr-2"></i>Send Notification
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-2">
+                  <button id="refresh-app-stats-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
+                    <i class="fas fa-sync mr-2"></i>Refresh Stats
+                  </button>
+                  <button id="view-crash-reports-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
+                    <i class="fas fa-bug mr-2"></i>View Crash Reports
+                  </button>
+                  <button id="app-analytics-btn" class="modern-btn text-white px-4 py-2 rounded text-sm">
+                    <i class="fas fa-chart-bar mr-2"></i>App Analytics
+                  </button>
+                </div>
+                <div id="app-operation-result" class="mt-3 text-sm text-slate-300"></div>
+              </div>
           </div>
 
           <!-- Releases -->
@@ -4873,8 +4884,8 @@
                   showDataQuality();
                 } else if (href === '#releases') {
                   showReleases();
-                } else if (href === '#settings') {
-                  showSettings();
+                } else if (href === '#app-versions' || href === '#settings') {
+                  showAppVersions();
                 } else {
                   console.log('[NAV] Showing overview...');
                   showOverview();
@@ -5012,21 +5023,14 @@
           }
         }
         
-        function showSettings() {
+        function showAppVersions() {
           hideAllSections();
-          let settingsSection = document.getElementById('settings-section');
-          if (!settingsSection) {
-            settingsSection = createSettingsSection();
+          const section = document.getElementById('app-versions-section');
+          if (section) {
+            section.classList.remove('hidden');
+            section.style.display = 'block';
           }
-          if (settingsSection) {
-            settingsSection.classList.remove('hidden');
-            settingsSection.style.display = 'block';
-          }
-          // Load settings data when opening
-          try { loadSiteSettings(); } catch(_) {}
-          try { loadVersionConfig(); } catch(_) {}
-          const versionCard = document.getElementById('android-update-message');
-          if (versionCard) versionCard.scrollIntoView({ block: 'center' });
+          try { loadVersionConfig(); } catch (_) {}
         }
         
         function showTrackGuides() {
@@ -5039,7 +5043,7 @@
           }
         }
         function hideAllSections() {
-          const sections = ['dashboard-content', 'gallery-approvals', 'settings-section', 'advanced-section', 'race-section', 'tracks-admin-section', 'logs-section', 'homepage-pulse-section', 'admin-pages', 'qna-section', 'videos-section', 'analytics-section', 'schedule-mgmt-section', 'health-section', 'fanwall-section', 'ops-inbox-section', 'raceday-section', 'audit-section', 'data-quality-section', 'releases-section'];
+          const sections = ['dashboard-content', 'gallery-approvals', 'settings-section', 'app-versions-section', 'advanced-section', 'race-section', 'tracks-admin-section', 'logs-section', 'homepage-pulse-section', 'admin-pages', 'qna-section', 'videos-section', 'analytics-section', 'schedule-mgmt-section', 'health-section', 'fanwall-section', 'ops-inbox-section', 'raceday-section', 'audit-section', 'data-quality-section', 'releases-section'];
           sections.forEach(id => {
             const section = document.getElementById(id);
             if (section) {
@@ -7624,8 +7628,9 @@
               case '#releases':
                 showReleases();
                 break;
+              case '#app-versions':
               case '#settings':
-                showSettings();
+                showAppVersions();
                 break;
               default:
                 console.log('🔗 [HASH] Unknown hash, showing overview...');
@@ -7661,7 +7666,7 @@
           window.showAudit = showAudit;
           window.showDataQuality = showDataQuality;
           window.showReleases = showReleases;
-          window.showSettings = showSettings;
+          window.showAppVersions = showAppVersions;
           window.showHomepagePulse = showHomepagePulse;
           window.hideAllSections = hideAllSections;
           window.handleHashChange = handleHashChange;
