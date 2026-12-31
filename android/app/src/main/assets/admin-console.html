@@ -2760,8 +2760,8 @@
                       </div>
                     </div>
                     <div class="mt-2">
-                      <label class="block text-xs text-slate-400 mb-1">Update Message (Optional)</label>
-                      <input type="text" id="android-update-message" class="modern-input w-full p-2 text-white text-sm" placeholder="New features and bug fixes!" />
+                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
+                      <textarea id="android-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Fixed app login&#10;• Updated race results"></textarea>
                     </div>
                   </div>
                   
@@ -2785,8 +2785,8 @@
                       </div>
                     </div>
                     <div class="mt-2">
-                      <label class="block text-xs text-slate-400 mb-1">Update Message (Optional)</label>
-                      <input type="text" id="ios-update-message" class="modern-input w-full p-2 text-white text-sm" placeholder="New features and bug fixes!" />
+                      <label class="block text-xs text-slate-400 mb-1">What's new (shown in the update alert)</label>
+                      <textarea id="ios-update-message" rows="5" class="modern-input w-full p-2 text-white text-sm" placeholder="What's new&#10;• Updated race results&#10;• Login fixes"></textarea>
                     </div>
                   </div>
                   
@@ -9958,7 +9958,7 @@
               update_message: androidMessage,
               updated_at: serverTimestamp(),
               updated_by: auth.currentUser?.uid || null
-            });
+            }, { merge: true });
             
             // Save iOS config
             await setDoc(doc(db, 'app_config', 'ios_version'), {
@@ -9968,7 +9968,7 @@
               update_message: iosMessage,
               updated_at: serverTimestamp(),
               updated_by: auth.currentUser?.uid || null
-            });
+            }, { merge: true });
             
             showToast('Version config saved successfully');
             document.getElementById('app-operation-result').innerHTML = 
