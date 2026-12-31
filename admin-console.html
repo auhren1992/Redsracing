@@ -1308,6 +1308,10 @@
                 <i class="fas fa-flag-checkered w-5 mr-3 text-yellow-400"></i>
                 <span>Race Results</span>
               </a>
+              <a href="#tracks" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
+                <i class="fas fa-map-marker-alt w-5 mr-3 text-cyan-400"></i>
+                <span>Track Guides</span>
+              </a>
               <a href="live-race-admin.html" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-white group">
                 <i class="fas fa-broadcast-tower w-5 mr-3 text-red-500 group-hover:animate-pulse"></i>
                 <span>Live Updates</span>
@@ -3207,6 +3211,8 @@
           <!-- Homepage Pulse (replaces Site Editor) -->
           <div id="homepage-pulse-section" class="space-y-6 hidden"></div>
 
+          <div id="tracks-admin-section" class="space-y-6 hidden"></div>
+
           <!-- Videos Section (Approvals + Size Settings) -->
           <div id="videos-section" class="space-y-6 hidden">
             <div class="admin-card rounded-xl p-6">
@@ -4827,6 +4833,8 @@
                 } else if (href === '#race') {
                   console.log('[NAV] Showing race...');
                   showRace();
+                } else if (href === '#tracks') {
+                  showTrackGuides();
                 } else if (href === '#media') {
                   console.log('[NAV] Showing media...');
                   showMedia();
@@ -4905,6 +4913,7 @@
             race.classList.remove('hidden');
             race.style.display = 'block';
             // Load race schedule from Firestore
+            if (window.RRRaceResultsAdmin) window.RRRaceResultsAdmin.reload();
             setTimeout(() => {
               try { loadRaceTable(); } catch(e) { console.error('Failed to load races:', e); }
             }, 100);
@@ -5011,8 +5020,17 @@
           try { loadSiteSettings(); } catch(_) {}
         }
         
+        function showTrackGuides() {
+          hideAllSections();
+          const sec = document.getElementById('tracks-admin-section');
+          if (sec) {
+            sec.classList.remove('hidden');
+            sec.style.display = 'block';
+            if (window.RRTrackGuidesAdmin) window.RRTrackGuidesAdmin.reload();
+          }
+        }
         function hideAllSections() {
-          const sections = ['dashboard-content', 'gallery-approvals', 'settings-section', 'advanced-section', 'race-section', 'logs-section', 'homepage-pulse-section', 'admin-pages', 'qna-section', 'videos-section', 'analytics-section', 'schedule-mgmt-section', 'health-section', 'fanwall-section', 'ops-inbox-section', 'raceday-section', 'audit-section', 'data-quality-section', 'releases-section'];
+          const sections = ['dashboard-content', 'gallery-approvals', 'settings-section', 'advanced-section', 'race-section', 'tracks-admin-section', 'logs-section', 'homepage-pulse-section', 'admin-pages', 'qna-section', 'videos-section', 'analytics-section', 'schedule-mgmt-section', 'health-section', 'fanwall-section', 'ops-inbox-section', 'raceday-section', 'audit-section', 'data-quality-section', 'releases-section'];
           sections.forEach(id => {
             const section = document.getElementById(id);
             if (section) {
@@ -7574,6 +7592,9 @@
               case '#schedule-mgmt':
                 console.log('🔗 [HASH] Showing schedule management...');
                 showScheduleMgmt();
+                break;
+              case '#tracks':
+                showTrackGuides();
                 break;
               case '#health':
                 console.log('🔗 [HASH] Showing site health...');
@@ -11778,7 +11799,9 @@
           'assets/js/admin-modules/bulk-photo-import.js',
           'assets/js/admin-modules/fan-passport.js',
           'assets/js/admin-modules/quick-composer.js',
-          'assets/js/admin-modules/driver-pages.js?v=20261207d'
+          'assets/js/admin-modules/driver-pages.js?v=20261207d',
+          'assets/js/admin-modules/race-results-admin.js?v=20261231b',
+          'assets/js/admin-modules/track-guides-admin.js?v=20261231b'
         ];
         window.RR.adminAuthReady.then(function () {
           function loadNext(i) {

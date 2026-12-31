@@ -157,11 +157,13 @@ export function normalizeResults(raw) {
     series: text(data.series),
     source: text(data.source),
     lastUpdated: text(data.lastUpdated),
+    pageTitle: text(data.pageTitle),
+    pageLede: text(data.pageLede),
     seasons,
   };
 }
 
-export async function loadResults(driver) {
+async function loadResultsFile(driver) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -174,6 +176,19 @@ export async function loadResults(driver) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+export function watchResults(driver, onData) {
+  return import('./live-content.js?v=20261231b').then(({ watchLiveDoc }) => watchLiveDoc('race_results_' + driver, (live) => {
+    if (live && Array.isArray(live.seasons) && live.seasons.length) onData(normalizeResults(live));
+  }));
+}
+
+export async function loadResults(driver) {
+  const { readLiveDoc } = await import('./live-content.js?v=20261231b');
+  const live = await readLiveDoc('race_results_' + driver);
+  if (live && Array.isArray(live.seasons) && live.seasons.length) return normalizeResults(live);
+  return loadResultsFile(driver);
 }
 
 export function sessionsOf(event, kind) {
