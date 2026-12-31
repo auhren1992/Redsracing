@@ -11,7 +11,7 @@ import {
   formatGap,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261231c';
+} from './race-results-data.js?v=20261231d';
 
 const DASH = '—';
 

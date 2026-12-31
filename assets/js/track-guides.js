@@ -6,9 +6,9 @@ import {
   formatTime,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261231c';
-import { readLiveDoc, watchLiveDoc } from './live-content.js?v=20261231c';
-import { watchResults } from './race-results-data.js?v=20261231c';
+} from './race-results-data.js?v=20261231d';
+import { readLiveDoc, watchLiveDoc } from './live-content.js?v=20261231d';
+import { watchResults } from './race-results-data.js?v=20261231d';
 
 const DASH = '—';
 const DRIVERS = [

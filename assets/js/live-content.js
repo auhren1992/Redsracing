@@ -53,7 +53,7 @@ export async function readLiveDoc(docId) {
     const body = await res.json();
     return decodeFields(body.fields || {});
   } catch (err) {
-    console.error('[live-content] could not read config/' + docId, err);
+    console.warn('[live-content] using file fallback for config/' + docId, err);
     return null;
   } finally {
     clearTimeout(timer);

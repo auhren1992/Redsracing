@@ -10,7 +10,7 @@
   const MAX_ERRORS_PER_SESSION = 50;
   const BATCH_SEND_DELAY = 2000;
   const DEBUG = false;
-  const TRACKER_VERSION = '2026092914';
+  const TRACKER_VERSION = '20261231d';
 
   const FIREBASE_CFG = {
     apiKey: 'AIzaSyARFiFCadGKFUc_s6x3qNX8F4jsVawkzVg',
@@ -401,6 +401,14 @@
     return (el && (el.currentSrc || el.src || el.href)) || '';
   }
 
+  function isBlankImageFailure(el, resUrl) {
+    if (!el || String(el.tagName || '').toUpperCase() !== 'IMG') return false;
+    const attr = el.getAttribute ? el.getAttribute('src') : null;
+    if (attr == null || String(attr).trim() === '') return true;
+    if (typeof location === 'undefined') return false;
+    return resUrl === location.href || resUrl === location.origin + location.pathname;
+  }
+
   function isAppResourceUrl(resUrl) {
     if (!resUrl) return true;
     if (typeof location !== 'undefined' && resUrl.indexOf(location.origin) === 0) return true;
@@ -417,6 +425,8 @@
     if (!isResourceLoadError(event)) return false;
     const resourceTarget = event.target;
     const resUrl = getResourceFailUrl(resourceTarget);
+    // An <img> with no src resolves to the current page and is not a missing asset.
+    if (isBlankImageFailure(resourceTarget, resUrl)) return true;
     // Ignore third-party CDN/font/ad hiccups — only app assets (or empty src) are actionable.
     if (!isAppResourceUrl(resUrl)) return true;
 
