@@ -64,7 +64,7 @@ if (protectedPaths.has(pageKey)) {
           const { getFirebaseDb } = await import("./firebase-core.js");
           const db = getFirebaseDb();
           const { doc, getDoc, setDoc } = await import(
-            "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js",
+            "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"
           );
           const profileRef = doc(db, "users", user.uid);
           const snap = await getDoc(profileRef);
