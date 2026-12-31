@@ -2059,11 +2059,11 @@
                     <h4 class="font-semibold text-white border-b border-slate-600 pb-2">Homepage Content</h4>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Hero Title</label>
-                      <input type="text" id="hero-title" value="Push The Limit" class="modern-input w-full p-3 text-white" />
+                      <input type="text" id="hero-title" class="modern-input w-full p-3 text-white" placeholder="Push The Limit" />
                     </div>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Hero Subtitle</label>
-                      <input type="text" id="hero-subtitle" value="THE OFFICIAL HUB OF JON AND JONNY KIRSCH RACING SAGA" class="modern-input w-full p-3 text-white" />
+                      <input type="text" id="hero-subtitle" class="modern-input w-full p-3 text-white" placeholder="THE OFFICIAL HUB OF JON AND JONNY KIRSCH RACING SAGA" />
                     </div>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Racing Season</label>
@@ -2076,15 +2076,15 @@
                     <h4 class="font-semibold text-white border-b border-slate-600 pb-2">Contact Information</h4>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Facebook URL</label>
-                      <input type="url" id="facebook-url" value="https://www.facebook.com/share/1F1RTxz9xa/" class="modern-input w-full p-3 text-white" />
+                      <input type="url" id="facebook-url" class="modern-input w-full p-3 text-white" placeholder="https://www.facebook.com/…" />
                     </div>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">TikTok Handle</label>
-                      <input type="text" id="tiktok-handle" value="@redsracing" class="modern-input w-full p-3 text-white" />
+                      <input type="text" id="tiktok-handle" class="modern-input w-full p-3 text-white" placeholder="@redsracing" />
                     </div>
                     <div>
                       <label class="block text-sm font-medium text-slate-300 mb-1">Copyright Year</label>
-                      <input type="number" id="copyright-year" value="2025" class="modern-input w-full p-3 text-white" />
+                      <input type="number" id="copyright-year" class="modern-input w-full p-3 text-white" placeholder="2026" />
                     </div>
                   </div>
                 </div>
@@ -5680,12 +5680,24 @@
             showToast('Video settings saved');
           } catch(e) { console.error('Save video settings failed', e); showToast('Failed to save settings', 'error'); }
         }
+        let siteSettingsReady = false;
+
+        function requireSiteSettingsReady() {
+          if (siteSettingsReady) return true;
+          showToast('Website settings are still loading', 'error');
+          return false;
+        }
+
         async function loadSiteSettings() {
+          siteSettingsReady = false;
           try {
             const { getFirestore, doc, getDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
             const db = getFirestore();
             const snap = await getDoc(doc(db, 'config', 'site'));
-            if (!snap.exists()) return;
+            if (!snap.exists()) {
+              siteSettingsReady = true;
+              return;
+            }
             const v = snap.data() || {};
             const fieldText = (value) => (value == null ? '' : String(value));
             const setField = (id, value) => {
@@ -5742,10 +5754,15 @@
                 setField('tiktok-handle', v.social.tiktok);
               }
             } catch (_) {}
-          } catch (e) { console.warn('Failed to load site settings', e); }
+            siteSettingsReady = true;
+          } catch (e) {
+            console.warn('Failed to load site settings', e);
+            showToast('Failed to load website settings', 'error');
+          }
         }
 
         async function saveRosterSettings() {
+          if (!requireSiteSettingsReady()) return;
           try {
             const { getFirestore, doc, setDoc, getDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
             const db = getFirestore();
@@ -5776,6 +5793,7 @@
         }
 
         async function saveHomepageStats() {
+          if (!requireSiteSettingsReady()) return;
           try {
             const { getFirestore, doc, setDoc, getDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
             const db = getFirestore();
@@ -5815,6 +5833,7 @@
         }
 
         async function saveContentSettings() {
+          if (!requireSiteSettingsReady()) return;
           try {
             const { getFirestore, doc, setDoc, getDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
             const db = getFirestore();

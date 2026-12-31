@@ -6,6 +6,9 @@
   'use strict';
 
   var SITE_URL = 'https://firestore.googleapis.com/v1/projects/redsracing-a7f8b/databases/(default)/documents/config/site';
+  var appliedCopyright = '';
+  var appliedSocial = null;
+  var socialWatching = false;
 
   function textOf(value) {
     if (value == null) return '';
@@ -55,6 +58,7 @@
 
   function applySocial(social) {
     var data = social || {};
+    appliedSocial = data;
     var facebook = textOf(data.facebook);
     var tiktok = tiktokUrl(data.tiktok);
     document.querySelectorAll('a[href*="facebook.com"]').forEach(function (link) {
@@ -63,15 +67,42 @@
     document.querySelectorAll('a[href*="tiktok.com"]').forEach(function (link) {
       if (tiktok) link.href = tiktok;
     });
+    watchSocial();
+  }
+
+  function watchSocial() {
+    if (socialWatching || !document.body || typeof MutationObserver !== 'function') return;
+    socialWatching = true;
+    var timer = 0;
+    var observer = new MutationObserver(function () {
+      if (!appliedSocial || timer) return;
+      timer = setTimeout(function () {
+        timer = 0;
+        applySocial(appliedSocial);
+      }, 50);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function paintCopyrightLeaf(el, year) {
+    if (!el || el.children.length) return;
+    var text = el.textContent || '';
+    if (!/(©|copyright)/i.test(text)) return;
+    var next = text.replace(/\b(?:19|20)\d{2}\b/, year);
+    if (next !== text) el.textContent = next;
   }
 
   function applyCopyright(year) {
     var next = textOf(year);
     if (!/^\d{4}$/.test(next)) return;
+    appliedCopyright = next;
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = next;
     document.querySelectorAll('[data-rr-copyright]').forEach(function (el) {
       el.textContent = next;
+    });
+    document.querySelectorAll('p, div, span, footer, small, li').forEach(function (el) {
+      paintCopyrightLeaf(el, next);
     });
   }
 
@@ -197,6 +228,11 @@
         console.warn('[site-settings] gallery stats unavailable', err);
       });
   };
+
+  window.addEventListener('load', function () {
+    if (appliedCopyright) applyCopyright(appliedCopyright);
+    if (appliedSocial) applySocial(appliedSocial);
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadSite);
