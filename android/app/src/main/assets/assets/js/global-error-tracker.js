@@ -7,10 +7,23 @@
   'use strict';
 
   const ERROR_TRACKING_ENABLED = true;
+  const OFFICIAL_HOSTS = {
+    'www.redsracing.org': true,
+    'redsracing.org': true,
+    'redsracing-a7f8b.web.app': true,
+    'redsracing-a7f8b.firebaseapp.com': true,
+    localhost: true,
+    '127.0.0.1': true
+  };
+
+  function isOfficialHost() {
+    if (typeof location === 'undefined') return true;
+    return OFFICIAL_HOSTS[location.hostname] === true;
+  }
   const MAX_ERRORS_PER_SESSION = 50;
   const BATCH_SEND_DELAY = 2000;
   const DEBUG = false;
-  const TRACKER_VERSION = '20261231d';
+  const TRACKER_VERSION = '20261231e';
 
   const FIREBASE_CFG = {
     apiKey: 'AIzaSyARFiFCadGKFUc_s6x3qNX8F4jsVawkzVg',
@@ -453,6 +466,7 @@
     'error',
     function (event) {
       if (!ERROR_TRACKING_ENABLED) return;
+      if (!isOfficialHost()) return;
       if (errorCount >= MAX_ERRORS_PER_SESSION) return;
 
       const isCorsStripped =
@@ -489,6 +503,7 @@
 
   window.addEventListener('unhandledrejection', function (event) {
     if (!ERROR_TRACKING_ENABLED) return;
+    if (!isOfficialHost()) return;
     if (errorCount >= MAX_ERRORS_PER_SESSION) return;
 
     errorCount++;
@@ -524,6 +539,7 @@
     originalConsoleError.apply(console, arguments);
 
     if (!ERROR_TRACKING_ENABLED) return;
+    if (!isOfficialHost()) return;
     if (errorCount >= MAX_ERRORS_PER_SESSION) return;
 
     // Prefer first Error argument for real stack/location
