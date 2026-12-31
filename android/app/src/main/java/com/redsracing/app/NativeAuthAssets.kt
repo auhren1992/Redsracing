@@ -32,8 +32,14 @@ object NativeAuthAssets {
         "/styles/input-fix.css",
         "/styles/modern-nav.css",
         "/styles/modern-effects.css",
+        "/styles/mobile-web.css",
+        "/styles/mobile-app.css",
+        "/styles/pro-chrome.css",
+        "/styles/pro-pages.css",
+        "/styles/pro-auth.css",
         "/assets/js/page-meta.js",
         "/assets/js/site-search.js",
+        "/assets/js/mobile-app-detector.js",
     )
 
     fun shouldServeFromBundle(host: String?, path: String?): Boolean {
