@@ -12,7 +12,7 @@
  */
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = "redsracing-v2-20261230a";
+const CACHE_VERSION = "redsracing-v2-20261231d";
 const STATIC_CACHE = CACHE_VERSION + "-static";
 const HTML_CACHE = CACHE_VERSION + "-html";
 
@@ -92,9 +92,14 @@ function shouldBypass(url) {
 }
 
 function isHTMLRequest(req) {
-  if (req.mode === "navigate") return true;
-  const accept = req.headers.get("accept") || "";
-  return accept.indexOf("text/html") !== -1;
+  // Only real page navigations may fall back to cached HTML.
+  // Script and style requests must never receive index.html.
+  return req.mode === "navigate" || req.destination === "document";
+}
+
+function isHtmlResponse(res) {
+  const type = (res && res.headers && res.headers.get("content-type")) || "";
+  return type.indexOf("text/html") !== -1;
 }
 
 self.addEventListener("fetch", (event) => {
@@ -158,16 +163,16 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       caches.match(req).then((hit) => {
-        if (hit) return hit;
+        if (hit && !isHtmlResponse(hit)) return hit;
         return fetch(req)
           .then((res) => {
-            if (res && res.status === 200) {
+            if (res && res.status === 200 && !isHtmlResponse(res)) {
               const copy = res.clone();
               caches.open(STATIC_CACHE).then((c) => c.put(req, copy));
             }
             return res;
           })
-          .catch(() => hit || Response.error());
+          .catch(() => (hit && !isHtmlResponse(hit) ? hit : Response.error()));
       }),
     );
   }

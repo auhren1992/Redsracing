@@ -25,7 +25,7 @@
         <div id="potw-suggestions" style="background:#0d1a35;border:1px solid rgba(251,191,36,.2);border-radius:6px;max-height:140px;overflow-y:auto;display:none;"></div>
         <input id="potw-image-id" type="hidden" />
         <div id="potw-preview" style="margin:.5rem 0;display:none;">
-          <img id="potw-preview-img" src="" style="max-width:100%;max-height:120px;border-radius:6px;border:1px solid rgba(251,191,36,.3);" />
+          <img id="potw-preview-img" alt="" style="max-width:100%;max-height:120px;border-radius:6px;border:1px solid rgba(251,191,36,.3);" />
         </div>
         <label style="display:block;font-size:.82rem;color:#cbd5e1;margin-bottom:.3rem;margin-top:.5rem;">Caption</label>
         <input id="potw-caption" type="text" placeholder="Pinned photo caption…"

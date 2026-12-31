@@ -1,0 +1,356 @@
+/* Track guides page. Matches the driver and results pages. */
+
+body.trk-body {
+  background: #070b14;
+  background-image: none;
+}
+
+#trk {
+  --bg: #070b14;
+  --panel: #0d1320;
+  --line: rgb(148 163 184 / 0.16);
+  --line-2: rgb(148 163 184 / 0.28);
+  --ink: #f4f7fb;
+  --body: #c3ccda;
+  --muted: #94a1b5;
+  --accent: #00c6ff;
+  --brand: #f7ff00;
+  --display: "Barlow Condensed", "Arial Narrow", "Inter", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+#trk *,
+#trk *::before,
+#trk *::after {
+  box-sizing: border-box;
+}
+
+#trk :where(h1, h2, h3, p, dl, dd, ul, li) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#trk :where(ul, li) {
+  list-style: none;
+}
+
+#trk :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+#trk .trk-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+#trk .trk-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#trk .trk-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentcolor;
+}
+
+#trk h1.trk-h1 {
+  margin: 0 !important;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(44px, 5vw, 64px) !important;
+  font-weight: 700;
+  line-height: 1 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: uppercase;
+}
+
+#trk .trk-lede {
+  margin-top: 12px;
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+#trk .trk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#trk .trk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#trk .trk-btn--primary {
+  background: var(--brand);
+  color: #070b14;
+}
+
+#trk .trk-btn--ghost {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+#trk .trk-pagehead {
+  padding: 36px 0 8px;
+  background: radial-gradient(800px 320px at 90% 0%, rgb(0 198 255 / 0.1), transparent 70%);
+}
+
+#trk .trk-page {
+  padding: 24px 0 80px;
+}
+
+#trk .trk-loading,
+#trk .trk-error,
+#trk .trk-empty,
+#trk .trk-muted {
+  color: var(--muted);
+}
+
+#trk .trk-error {
+  color: #fca5a5;
+}
+
+#trk .trk-jump {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+#trk .trk-jump a {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#trk .trk-list {
+  display: grid;
+  gap: 20px;
+}
+
+#trk .trk-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+#trk .trk-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 0;
+}
+
+#trk .trk-card h2 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+#trk .trk-count {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#trk .trk-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  padding: 20px 24px 24px;
+}
+
+#trk .trk-map iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+  border-radius: 12px;
+  background: #0a1220;
+}
+
+#trk .trk-map .trk-link,
+#trk .trk-driver .trk-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#trk .trk-tips {
+  margin-top: 16px;
+}
+
+#trk .trk-tips h3,
+#trk .trk-driver h3 {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#trk .trk-tips p {
+  margin-top: 6px;
+  color: var(--body);
+  font-size: 15px;
+}
+
+#trk .trk-perf {
+  display: grid;
+  gap: 16px;
+}
+
+#trk .trk-driver {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a1220;
+}
+
+#trk .trk-driver__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#trk .trk-driver .trk-link {
+  margin-top: 0;
+}
+
+#trk .trk-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#trk .trk-stat dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#trk .trk-stat dd {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#trk .trk-empty {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+#trk .trk-weekends {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+#trk .trk-weekends li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+#trk .trk-weekends a {
+  color: var(--ink);
+}
+
+#trk .trk-weekends__date,
+#trk .trk-weekends__pos {
+  color: var(--muted);
+}
+
+#trk .trk-weekends__pos {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+#trk .trk-foot {
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#trk .trk-foot a {
+  color: var(--body);
+}
+
+#trk .trk-foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+@media (width <= 860px) {
+  #trk .trk-wrap {
+    padding: 0 20px;
+  }
+
+  #trk .trk-card__body,
+  #trk .trk-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #trk .trk-card__body {
+    grid-template-columns: 1fr;
+  }
+
+  #trk .trk-weekends li {
+    grid-template-columns: 1fr auto;
+  }
+
+  #trk .trk-weekends__date {
+    grid-column: 1 / -1;
+  }
+}

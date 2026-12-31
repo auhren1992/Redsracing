@@ -27,7 +27,7 @@
         </div>
 
         <div id="fp-qr-wrap" style="display:none;text-align:center;margin-bottom:.75rem;">
-          <img id="fp-qr-img" src="" alt="QR Code" style="width:160px;height:160px;border-radius:8px;border:2px solid rgba(251,191,36,.3);" />
+          <img id="fp-qr-img" alt="QR Code" style="width:160px;height:160px;border-radius:8px;border:2px solid rgba(251,191,36,.3);" />
           <div style="font-size:.78rem;color:#64748b;margin-top:.3rem;">Fans scan to check in</div>
           <div id="fp-qr-url" style="font-size:.7rem;color:#475569;word-break:break-all;margin-top:.2rem;"></div>
         </div>
