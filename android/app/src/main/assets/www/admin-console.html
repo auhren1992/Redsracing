@@ -5836,8 +5836,12 @@
                 tiktok: (document.getElementById('tiktok-handle')?.value || '').trim() || null,
               }
             };
-            const existingPages = beforeSnap.exists() ? (beforeSnap.data()?.driverPages || {}) : {};
-            payload.driverPages = Object.assign({}, existingPages, { season: payload.content.season || '' });
+            const previousSeason = beforeSnap.exists() ? String(beforeSnap.data()?.content?.season || '') : '';
+            const nextSeason = payload.content.season || '';
+            if (nextSeason !== previousSeason) {
+              const existingPages = beforeSnap.exists() ? (beforeSnap.data()?.driverPages || {}) : {};
+              payload.driverPages = Object.assign({}, existingPages, { season: nextSeason });
+            }
             await setDoc(doc(db, 'config', 'site'), payload, { merge: true });
             writeConfigHistoryClient('config/site:content', beforeData, payload);
             writeAdminLogClient({ action: 'settings_saved', configPath: 'config/site:content' });
