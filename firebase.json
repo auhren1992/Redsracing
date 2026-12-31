@@ -364,11 +364,6 @@
         "type": 301
       },
       {
-        "source": "/driver.html",
-        "destination": "/jon.html",
-        "type": 301
-      },
-      {
         "source": "/driver-new.html",
         "destination": "/jon.html",
         "type": 301

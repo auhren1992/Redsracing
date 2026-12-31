@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jon Kirsch #8 — RedsRacing</title>
+    <link rel="canonical" href="https://www.redsracing.org/jon.html" />
+    <!-- Kept as a page so installed apps and the service worker can still open the old address. -->
+    <script>
+      (function () {
+        var hash = location.hash;
+        if (/^#race-results/.test(hash)) location.replace('/jon-results.html');
+        else location.replace('/jon.html' + location.search + (hash === '#gallery' ? '#jon-gallery' : hash));
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/jon.html" /></noscript>
+  </head>
+  <body style="background:#070b14;color:#f4f7fb;font-family:sans-serif;padding:24px">
+    <a href="/jon.html" style="color:#00c6ff">Continue to Jon Kirsch's page</a>
+  </body>
+</html>
