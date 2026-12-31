@@ -179,13 +179,13 @@ async function loadResultsFile(driver) {
 }
 
 export function watchResults(driver, onData) {
-  return import('./live-content.js?v=20261231b').then(({ watchLiveDoc }) => watchLiveDoc('race_results_' + driver, (live) => {
+  return import('./live-content.js?v=20261231c').then(({ watchLiveDoc }) => watchLiveDoc('race_results_' + driver, (live) => {
     if (live && Array.isArray(live.seasons) && live.seasons.length) onData(normalizeResults(live));
   }));
 }
 
 export async function loadResults(driver) {
-  const { readLiveDoc } = await import('./live-content.js?v=20261231b');
+  const { readLiveDoc } = await import('./live-content.js?v=20261231c');
   const live = await readLiveDoc('race_results_' + driver);
   if (live && Array.isArray(live.seasons) && live.seasons.length) return normalizeResults(live);
   return loadResultsFile(driver);

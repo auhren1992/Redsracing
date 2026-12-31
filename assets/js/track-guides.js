@@ -6,9 +6,9 @@ import {
   formatTime,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261231b';
-import { readLiveDoc, watchLiveDoc } from './live-content.js?v=20261231b';
-import { watchResults } from './race-results-data.js?v=20261231b';
+} from './race-results-data.js?v=20261231c';
+import { readLiveDoc, watchLiveDoc } from './live-content.js?v=20261231c';
+import { watchResults } from './race-results-data.js?v=20261231c';
 
 const DASH = '—';
 const DRIVERS = [
@@ -148,7 +148,11 @@ function trackCard(track, resultsByDriver) {
   const head = el('header', 'trk-card__head');
   const title = el('div');
   add(title, el('h2', null, track.name), el('p', 'trk-muted', [track.city, track.state].filter(Boolean).join(', ')));
-  const races = DRIVERS.reduce((sum, driver) => sum + featureEvents(eventsAt(resultsByDriver[driver.id], names)).length, 0);
+  const dates = new Set();
+  DRIVERS.forEach((driver) => {
+    featureEvents(eventsAt(resultsByDriver[driver.id], names)).forEach((event) => dates.add(event.date));
+  });
+  const races = dates.size;
   add(head, title, el('span', 'trk-count', races + (races === 1 ? ' recorded race' : ' recorded races')));
   const body = el('div', 'trk-card__body');
   const side = el('div', 'trk-card__side');
@@ -191,6 +195,7 @@ async function start() {
       if (target) target.scrollIntoView();
     };
     paint(guide.tracks, { jon, jonny }, guide.page);
+    root.removeAttribute('aria-busy');
     const refresh = async () => {
       const [nextGuide, nextJon, nextJonny] = await Promise.all([fetchTracks(), loadResults('jon'), loadResults('jonny')]);
       paint(nextGuide.tracks, { jon: nextJon, jonny: nextJonny }, nextGuide.page);
@@ -201,6 +206,7 @@ async function start() {
   } catch (err) {
     console.error('Track guides failed', err);
     showError(root, 'Track guides could not be loaded. Refresh the page and try again.');
+    root.removeAttribute('aria-busy');
   }
 }
 

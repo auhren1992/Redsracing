@@ -6,15 +6,22 @@
 
 const PROJECT = 'redsracing-a7f8b';
 const TIMEOUT_MS = 8000;
+const ALLOWED_DOCS = ['track_guides', 'race_results_jon', 'race_results_jonny'];
 
-function decodeValue(value) {
-  if (!value || typeof value !== 'object') return null;
+function decodeScalar(value) {
   if ('stringValue' in value) return value.stringValue;
   if ('integerValue' in value) return Number(value.integerValue);
   if ('doubleValue' in value) return Number(value.doubleValue);
   if ('booleanValue' in value) return Boolean(value.booleanValue);
-  if ('nullValue' in value) return null;
   if ('timestampValue' in value) return value.timestampValue;
+  if ('nullValue' in value) return null;
+  return undefined;
+}
+
+function decodeValue(value) {
+  if (!value || typeof value !== 'object') return null;
+  const scalar = decodeScalar(value);
+  if (scalar !== undefined || 'nullValue' in value) return scalar;
   if ('arrayValue' in value) return (value.arrayValue.values || []).map(decodeValue);
   if ('mapValue' in value) return decodeFields(value.mapValue.fields || {});
   return null;
@@ -28,11 +35,17 @@ function decodeFields(fields) {
   return out;
 }
 
+function liveUrl(docId) {
+  if (!ALLOWED_DOCS.includes(docId)) return '';
+  return 'https://firestore.googleapis.com/v1/projects/' + PROJECT
+    + '/databases/(default)/documents/config/' + docId;
+}
+
 export async function readLiveDoc(docId) {
+  const url = liveUrl(docId);
+  if (!url) return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  const url = 'https://firestore.googleapis.com/v1/projects/' + PROJECT
-    + '/databases/(default)/documents/config/' + encodeURIComponent(docId);
   try {
     const res = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
     if (res.status === 404) return null;

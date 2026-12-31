@@ -68,24 +68,31 @@
     if (el) el.value = value || '';
   }
 
+  function publishedTracks(snap) {
+    if (!snap.exists) return null;
+    const live = snap.data();
+    if (!live || !Array.isArray(live.tracks) || !live.tracks.length) return null;
+    return live;
+  }
+
+  async function fileTracks() {
+    const res = await fetch('data/tracks.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('Could not load the current track list');
+    return res.json();
+  }
+
+  function fillPage(live) {
+    setPage('tg-eyebrow', live && live.eyebrow ? live.eyebrow : 'Race night');
+    setPage('tg-title', live && live.title ? live.title : 'Track Guides');
+    setPage('tg-lede', live && live.lede ? live.lede : 'Maps, fan tips, and the finishes Jon and Jonny have recorded at each track.');
+  }
+
   async function load(mount) {
     const status = document.getElementById('tg-status');
     try {
-      const snap = await db().doc('config/track_guides').get();
-      const live = snap.exists ? snap.data() : null;
-      if (live && Array.isArray(live.tracks) && live.tracks.length) {
-        tracks = live.tracks;
-        setPage('tg-eyebrow', live.eyebrow);
-        setPage('tg-title', live.title);
-        setPage('tg-lede', live.lede);
-      } else {
-        const res = await fetch('data/tracks.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error('Could not load the current track list');
-        tracks = await res.json();
-        setPage('tg-eyebrow', 'Race night');
-        setPage('tg-title', 'Track Guides');
-        setPage('tg-lede', 'Maps, fan tips, and the finishes Jon and Jonny have recorded at each track.');
-      }
+      const live = publishedTracks(await db().doc('config/track_guides').get());
+      tracks = live ? live.tracks : await fileTracks();
+      fillPage(live);
       render(mount);
       if (status) status.textContent = live ? 'Showing the published track guides.' : 'Showing the current track guides. Save to publish edits.';
     } catch (err) {
