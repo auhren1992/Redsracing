@@ -92,6 +92,12 @@ async function main() {
     if (victoryCountEl) victoryCountEl.textContent = String(totalWins);
   } catch (_) {}
 
+  try {
+    if (window.RRSiteSettings && typeof window.RRSiteSettings.reloadGallery === "function") {
+      window.RRSiteSettings.reloadGallery();
+    }
+  } catch (_) {}
+
   // --- Auth State ---
   const uploadContainer = document.getElementById("upload-container");
   let isModerator = false; // team-member or admin

@@ -332,7 +332,7 @@
   }
 
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links {
-    display: none;
+    display: none !important;
     position: absolute;
     top: 100%;
     left: 0;
@@ -344,7 +344,7 @@
   }
 
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links.is-open {
-    display: flex;
+    display: flex !important;
   }
 
   html:not(.rr-native-app) body:not(.mobile-app) .home-mobile-bar .links a {

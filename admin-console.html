@@ -1965,6 +1965,7 @@
                   <i class="fas fa-chart-bar text-green-400 mr-2"></i>
                   Website Statistics
                 </h3>
+                <p class="text-slate-400 text-sm mb-4">Homepage numbers show on the homepage. Team roster numbers show on the team page. A gallery number above zero replaces the live gallery count.</p>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div class="space-y-4">
@@ -5037,6 +5038,12 @@
             section.style.display = 'block';
           }
           try { loadSiteSettings(); } catch (_) {}
+          try { loadCrewProfiles(); } catch (_) {}
+          try {
+            if (window.RRDriverPages && typeof window.RRDriverPages.reload === 'function') {
+              window.RRDriverPages.reload();
+            }
+          } catch (_) {}
         }
 
         function showAppVersions() {
@@ -5680,55 +5687,60 @@
             const snap = await getDoc(doc(db, 'config', 'site'));
             if (!snap.exists()) return;
             const v = snap.data() || {};
+            const fieldText = (value) => (value == null ? '' : String(value));
+            const setField = (id, value) => {
+              const el = document.getElementById(id);
+              if (el) el.value = fieldText(value);
+            };
             // Roster
             try {
               if (v.jon) {
-                if (document.getElementById('jon-number')) document.getElementById('jon-number').value = v.jon.number || '';
-                if (document.getElementById('jon-years')) document.getElementById('jon-years').value = v.jon.years || '';
-                if (document.getElementById('jon-wins')) document.getElementById('jon-wins').value = v.jon.wins || '';
-                if (document.getElementById('jon-podiums')) document.getElementById('jon-podiums').value = v.jon.podiums || '';
-                if (document.getElementById('jon-bio')) document.getElementById('jon-bio').value = v.jon.bio || '';
+                setField('jon-number', v.jon.number);
+                setField('jon-years', v.jon.years);
+                setField('jon-wins', v.jon.wins);
+                setField('jon-podiums', v.jon.podiums);
+                setField('jon-bio', v.jon.bio);
               }
               if (v.jonny) {
-                if (document.getElementById('jonny-number')) document.getElementById('jonny-number').value = v.jonny.number || '';
-                if (document.getElementById('jonny-years')) document.getElementById('jonny-years').value = v.jonny.years || '';
-                if (document.getElementById('jonny-wins')) document.getElementById('jonny-wins').value = v.jonny.wins || '';
-                if (document.getElementById('jonny-championships')) document.getElementById('jonny-championships').value = v.jonny.championships || '';
-                if (document.getElementById('jonny-bio')) document.getElementById('jonny-bio').value = v.jonny.bio || '';
+                setField('jonny-number', v.jonny.number);
+                setField('jonny-years', v.jonny.years);
+                setField('jonny-wins', v.jonny.wins);
+                setField('jonny-championships', v.jonny.championships);
+                setField('jonny-bio', v.jonny.bio);
               }
               // Homepage stats
               if (v.homepage) {
-                if (document.getElementById('homepage-years')) document.getElementById('homepage-years').value = v.homepage.years || '';
-                if (document.getElementById('homepage-wins')) document.getElementById('homepage-wins').value = v.homepage.wins || '';
-                if (document.getElementById('homepage-numbers')) document.getElementById('homepage-numbers').value = v.homepage.numbers || '';
-                if (document.getElementById('homepage-users')) document.getElementById('homepage-users').value = v.homepage.users || '';
+                setField('homepage-years', v.homepage.years);
+                setField('homepage-wins', v.homepage.wins);
+                setField('homepage-numbers', v.homepage.numbers);
+                setField('homepage-users', v.homepage.users);
               }
               // Gallery stats (new — was hardcoded in HTML before)
               if (v.gallery) {
-                if (document.getElementById('gallery-action')) document.getElementById('gallery-action').value = v.gallery.action || '';
-                if (document.getElementById('gallery-victory')) document.getElementById('gallery-victory').value = v.gallery.victory || '';
-                if (document.getElementById('gallery-pit')) document.getElementById('gallery-pit').value = v.gallery.pit || '';
-                if (document.getElementById('gallery-championships')) document.getElementById('gallery-championships').value = v.gallery.championships || '';
+                setField('gallery-action', v.gallery.action);
+                setField('gallery-victory', v.gallery.victory);
+                setField('gallery-pit', v.gallery.pit);
+                setField('gallery-championships', v.gallery.championships);
               }
               // Roster meta (new — was hardcoded in HTML before)
               if (v.rosterMeta) {
-                if (document.getElementById('roster-drivers')) document.getElementById('roster-drivers').value = v.rosterMeta.drivers || '';
-                if (document.getElementById('roster-experience')) document.getElementById('roster-experience').value = v.rosterMeta.experience || '';
-                if (document.getElementById('roster-legacy')) document.getElementById('roster-legacy').value = v.rosterMeta.legacy || '';
-                if (document.getElementById('roster-spirit')) document.getElementById('roster-spirit').value = v.rosterMeta.spirit || '';
+                setField('roster-drivers', v.rosterMeta.drivers);
+                setField('roster-experience', v.rosterMeta.experience);
+                setField('roster-legacy', v.rosterMeta.legacy);
+                setField('roster-spirit', v.rosterMeta.spirit);
               }
               // Content
               if (v.content) {
-                if (document.getElementById('hero-title')) document.getElementById('hero-title').value = v.content.heroTitle || '';
-                if (document.getElementById('hero-subtitle')) document.getElementById('hero-subtitle').value = v.content.heroSubtitle || '';
-                if (document.getElementById('racing-season')) document.getElementById('racing-season').value = v.content.season || '';
+                setField('hero-title', v.content.heroTitle);
+                setField('hero-subtitle', v.content.heroSubtitle);
+                setField('racing-season', v.content.season);
+                setField('copyright-year', v.content.copyright);
               }
               // Socials
               if (v.social) {
-                if (document.getElementById('facebook-url')) document.getElementById('facebook-url').value = v.social.facebook || '';
-                if (document.getElementById('tiktok-handle')) document.getElementById('tiktok-handle').value = v.social.tiktok || '';
+                setField('facebook-url', v.social.facebook);
+                setField('tiktok-handle', v.social.tiktok);
               }
-              if (v.content && document.getElementById('copyright-year')) document.getElementById('copyright-year').value = v.content.copyright || '';
             } catch (_) {}
           } catch (e) { console.warn('Failed to load site settings', e); }
         }
@@ -5824,6 +5836,8 @@
                 tiktok: (document.getElementById('tiktok-handle')?.value || '').trim() || null,
               }
             };
+            const existingPages = beforeSnap.exists() ? (beforeSnap.data()?.driverPages || {}) : {};
+            payload.driverPages = Object.assign({}, existingPages, { season: payload.content.season || '' });
             await setDoc(doc(db, 'config', 'site'), payload, { merge: true });
             writeConfigHistoryClient('config/site:content', beforeData, payload);
             writeAdminLogClient({ action: 'settings_saved', configPath: 'config/site:content' });
@@ -11836,7 +11850,7 @@
           'assets/js/admin-modules/bulk-photo-import.js',
           'assets/js/admin-modules/fan-passport.js',
           'assets/js/admin-modules/quick-composer.js',
-          'assets/js/admin-modules/driver-pages.js?v=20261207d',
+          'assets/js/admin-modules/driver-pages.js?v=20261231a',
           'assets/js/admin-modules/race-results-admin.js?v=20261231c',
           'assets/js/admin-modules/track-guides-admin.js?v=20261231c'
         ];

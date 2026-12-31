@@ -29,9 +29,9 @@
     <script src="assets/js/global-error-tracker.js?v=20261231e"></script>
     <script src="assets/js/mobile-app-detector.js"></script>
     <script src="assets/js/native-notifications.js?v=20260813n"></script>
-    <link rel="stylesheet" href="styles/mobile-web.css?v=2026080915" />
+    <link rel="stylesheet" href="styles/mobile-web.css?v=20261231a" />
     <link rel="stylesheet" href="styles/site-flash.css?v=2026120711" />
-    <link rel="stylesheet" href="styles/pro-chrome.css?v=20261208f" />
+    <link rel="stylesheet" href="styles/pro-chrome.css?v=20261231a" />
     <link rel="stylesheet" href="styles/pro-pages.css?v=20261208f" />
     
     <!-- Analytics Tracker -->
@@ -1088,6 +1088,25 @@
       <!-- Subtitle -->
       <p class="subtitle">NEW SEASON • NEW GOALS • NEW VICTORIES</p>
 
+      <div id="home-site-stats" hidden style="grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;max-width:36rem;margin:0 auto 1.25rem;">
+        <div style="background:rgba(0,0,0,.35);border:1px solid rgba(0,198,255,.25);border-radius:12px;padding:.7rem .8rem;">
+          <div id="home-stat-years" style="color:#00c6ff;font-weight:800;font-size:1.35rem;"> </div>
+          <div style="color:#94a3b8;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;">Years racing</div>
+        </div>
+        <div style="background:rgba(0,0,0,.35);border:1px solid rgba(247,255,0,.25);border-radius:12px;padding:.7rem .8rem;">
+          <div id="home-stat-wins" style="color:#f7ff00;font-weight:800;font-size:1.35rem;"> </div>
+          <div style="color:#94a3b8;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;">Races won</div>
+        </div>
+        <div style="background:rgba(0,0,0,.35);border:1px solid rgba(0,198,255,.25);border-radius:12px;padding:.7rem .8rem;">
+          <div id="home-stat-numbers" style="color:#00c6ff;font-weight:800;font-size:1.35rem;"> </div>
+          <div style="color:#94a3b8;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;">Racing numbers</div>
+        </div>
+        <div style="background:rgba(0,0,0,.35);border:1px solid rgba(247,255,0,.25);border-radius:12px;padding:.7rem .8rem;">
+          <div id="home-stat-users" style="color:#f7ff00;font-weight:800;font-size:1.35rem;"> </div>
+          <div style="color:#94a3b8;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;">Active users</div>
+        </div>
+      </div>
+
       <!-- Race Info -->
       <p class="race-info">
         <i class="fas fa-flag-checkered"></i> NEXT RACE: GRUNDY COUNTY SPEEDWAY
@@ -1225,10 +1244,10 @@
 
       <!-- Social Links -->
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1F1RTxz9xa/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" onclick="trackEvent('social_click', {platform: 'facebook', source: 'homepage'})">
+        <a id="home-facebook-link" href="https://www.facebook.com/share/1F1RTxz9xa/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" onclick="trackEvent('social_click', {platform: 'facebook', source: 'homepage'})">
           <i class="fab fa-facebook-f"></i>
         </a>
-        <a href="https://www.tiktok.com/@redsracing" target="_blank" rel="noopener" class="social-link" aria-label="TikTok" onclick="trackEvent('social_click', {platform: 'tiktok', source: 'homepage'})">
+        <a id="home-tiktok-link" href="https://www.tiktok.com/@redsracing" target="_blank" rel="noopener" class="social-link" aria-label="TikTok" onclick="trackEvent('social_click', {platform: 'tiktok', source: 'homepage'})">
           <i class="fab fa-tiktok"></i>
         </a>
         </div>
@@ -1619,9 +1638,16 @@
           return new Date().getFullYear();
         }
 
+        function savedSeasonYear() {
+          const saved = window.RRSiteSettings && window.RRSiteSettings.season;
+          return saved && /^\d{4}$/.test(String(saved)) ? String(saved) : '';
+        }
+
         function setSeasonBadge(text) {
           const el = document.getElementById('season-badge-label');
-          if (el) el.textContent = text;
+          if (!el) return;
+          const saved = window.RRSiteSettings && window.RRSiteSettings.seasonLabel;
+          el.textContent = saved || text;
         }
 
         function seedTicker() {
@@ -1708,9 +1734,15 @@
         async function markSeasonComplete() {
           seasonComplete = true;
           firstRaceDate = null;
-          const year = seasonYear();
-          raceInfo = year + ' SEASON COMPLETE — SEE YOU NEXT YEAR';
-          setSeasonBadge(year + ' SEASON COMPLETE');
+          const saved = savedSeasonYear();
+          const year = saved || String(seasonYear());
+          if (saved && Number(saved) > seasonYear()) {
+            raceInfo = saved + ' SEASON';
+            setSeasonBadge(saved + ' SEASON');
+          } else {
+            raceInfo = year + ' SEASON COMPLETE — SEE YOU NEXT YEAR';
+            setSeasonBadge(year + ' SEASON COMPLETE');
+          }
           const raceInfoEl = document.querySelector('.race-info');
           if (raceInfoEl) {
             raceInfoEl.innerHTML = `<i class="fas fa-flag-checkered"></i> ${raceInfo}`;
@@ -1975,6 +2007,7 @@
       
     </div>
       <script src="assets/js/homepage-pulse.js?v=20260810"></script>
+      <script src="assets/js/site-settings.js?v=20261231a"></script>
       <script src="assets/js/cookie-consent.js"></script>
       <script src="assets/js/user-settings.js" defer></script>
     <script type="module" src="navigation.js"></script>
