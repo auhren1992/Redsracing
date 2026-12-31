@@ -932,8 +932,9 @@
                   <i class="fas fa-chevron-right ml-2 text-xs"></i>
                 </button>
                 <div class="dropdown-menu-nested modern-dropdown hidden">
-                  <a href="driver.html" class="dropdown-item">👤 Profile</a>
+                  <a href="jon.html" class="dropdown-item">👤 Profile</a>
                   <a href="gallery.html" class="dropdown-item">📸 Gallery</a>
+                  <a href="jon-results.html" class="dropdown-item">📊 Race Results</a>
                   <a href="jons.html" class="dropdown-item">📊 K1 Karting Archive</a>
                 </div>
               </div>
@@ -997,8 +998,9 @@
                 <span>Jon Kirsch #8</span><i class="fas fa-chevron-down accordion-icon"></i>
               </button>
               <div class="mobile-accordion-content mobile-accordion-content-nested">
-                <a href="driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
+                <a href="jon.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>
                 <a href="gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>
+                <a href="jon-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 Race Results</a>
                 <a href="jons.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 K1 Karting Archive</a>
               </div>
               <button class="mobile-accordion mobile-accordion-nested">

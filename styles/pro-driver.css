@@ -239,7 +239,9 @@ body.drv-body {
   content: "";
   position: absolute;
   inset: auto 0 0;
+  width: auto;
   height: 3px;
+  transform: none;
   background: var(--brand);
 }
 

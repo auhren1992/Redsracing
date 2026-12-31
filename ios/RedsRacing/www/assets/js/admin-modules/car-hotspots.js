@@ -1,6 +1,6 @@
 /**
  * Admin Car Hotspots Panel — injects into #admin-extensions
- * Manages sponsor hotspot positions on driver.html / jonny.html car images.
+ * Manages sponsor hotspot positions on jon.html / jonny.html car images.
  * Positions stored in config/car_hotspots/{driver} as array of {x, y, sponsorSlug}.
  */
 (function () {
@@ -21,7 +21,7 @@
         <label style="font-size:.82rem;color:#cbd5e1;display:block;margin-bottom:.3rem;">Driver page</label>
         <div style="display:flex;gap:.5rem;margin-bottom:.75rem;">
           <select id="hs-driver" style="flex:1;background:#0d1a35;border:1px solid rgba(251,191,36,.3);color:#fff;padding:.4rem .7rem;border-radius:6px;font-size:.85rem;">
-            <option value="jon">Jon (#8) — driver.html</option>
+            <option value="jon">Jon (#8) — jon.html</option>
             <option value="jonny">Jonny (#88) — jonny.html</option>
           </select>
           <button id="hs-load-btn" class="btn btn-sm btn-secondary">Load</button>
