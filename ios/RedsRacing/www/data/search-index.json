@@ -28,11 +28,18 @@
     "body": "Loading Dashboard... Determining your access level... Access Denied Unable to determine your dashboard access. Sign In Go Home"
   },
   {
-    "slug": "driver",
-    "url": "/driver.html",
-    "title": "Jon Kirsch - RedsRacing #8",
-    "description": "Jon Kirsch (#8) driver profile for RedsRacing \u2014 bio, season highlights, car specs, photos, and the latest racing updates and stats.",
-    "body": "Reds Racing \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2139\ufe0f About Us \ud83d\udce7 Contact \ud83d\udcd6 Racing Guide \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsorship Login Driver Team Member Online Dashboard My Profile Sign Out 12:00 PM \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65"
+    "slug": "jon",
+    "url": "/jon.html",
+    "title": "Jon Kirsch #8 \u2014 RedsRacing Driver Profile",
+    "description": "Jon Kirsch (#8) driver profile for RedsRacing \u2014 bio, career highlights, car specs, and photos.",
+    "body": "Reds Racing \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsorship Sign in Driver Team Member Online Dashboard Settings My Profile Sign Out \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Comm"
+  },
+  {
+    "slug": "jon-results",
+    "url": "/jon-results.html",
+    "title": "Jon #8 \u2014 Race Results",
+    "description": "Jon Kirsch (#8) race results \u2014 finishes, lap times, and season performance for RedsRacing.",
+    "body": "Reds Racing \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsorship Sign in Driver Team Member Online Dashboard Settings My Profile Sign Out \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Comm"
   },
   {
     "slug": "fan-wall",
@@ -73,8 +80,8 @@
     "slug": "jonny-results",
     "url": "/jonny-results.html",
     "title": "Jonny #88 \u2014 Race Results",
-    "description": "Jonny Kirsch (#88) race results \u2014 track-by-track finishes and season performance for RedsRacing. Follow Jonny\u2019s progress through the season.",
-    "body": "Reds Racing \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsorship Login Driver Team Member Online Dashboard My Profile Sign Out 12:00 PM \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsor"
+    "description": "Jonny Kirsch (#88) race results \u2014 finishes, lap times, and season performance for RedsRacing.",
+    "body": "Reds Racing \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Community \u2753 Q&A \ud83d\udcac Feedback \ud83d\udcb0 Sponsorship Sign in Driver Team Member Online Dashboard Settings My Profile Sign Out \ud83c\udfe0 Home \ud83c\udfce\ufe0f Drivers Jon Kirsch #8 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Jonny Kirsch #88 \ud83d\udc64 Profile \ud83d\udcf8 Gallery \ud83d\udcca Race Results Team Legends \ud83c\udfc1 Racing Schedule Leaderboard \ud83c\udfa5 Videos \ud83d\udc65 Comm"
   },
   {
     "slug": "jonny",

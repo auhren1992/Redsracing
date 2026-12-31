@@ -12,7 +12,7 @@
  */
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = "redsracing-v2-2026051203";
+const CACHE_VERSION = "redsracing-v2-20261230a";
 const STATIC_CACHE = CACHE_VERSION + "-static";
 const HTML_CACHE = CACHE_VERSION + "-html";
 
@@ -20,7 +20,8 @@ const PRECACHE_URLS = [
   "/index.html",
   "/team.html",
   "/schedule.html",
-  "/driver.html",
+  "/jon.html",
+  "/jon-results.html",
   "/jonny.html",
   "/gallery.html",
   "/manifest.json",
@@ -120,10 +121,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML
+  // Fresh HTML. A normal fetch() would reuse the browser cache for an hour.
   if (isHTMLRequest(req)) {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: "reload", credentials: "same-origin" })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
@@ -137,6 +138,14 @@ self.addEventListener("fetch", (event) => {
             .then((hit) => hit || caches.match("/index.html") || Response.error()),
         ),
     );
+    return;
+  }
+
+  if (
+    url.pathname.indexOf("/styles/pro-") === 0 ||
+    url.pathname === "/navigation.js"
+  ) {
+    event.respondWith(fetch(req.url, { cache: "reload", credentials: "same-origin" }));
     return;
   }
 

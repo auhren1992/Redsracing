@@ -478,9 +478,10 @@ struct ContentView: View {
     private func showDriversMenu() {
         overlayTitle = "Drivers"
         overlayItems = [
-            .init(icon: "🏎️", title: "Jon Kirsch #8 - Profile", url: "https://www.redsracing.org/driver.html"),
+            .init(icon: "🏎️", title: "Jon Kirsch #8 - Profile", url: "https://www.redsracing.org/jon.html"),
             .init(icon: "📸", title: "Jon Kirsch #8 - Gallery", url: "https://www.redsracing.org/gallery.html"),
-            .init(icon: "📊", title: "Jon Kirsch #8 - K1 Karting Archive", url: "https://www.redsracing.org/jons.html"),
+            .init(icon: "📊", title: "Jon Kirsch #8 - Results", url: "https://www.redsracing.org/jon-results.html"),
+            .init(icon: "🗂️", title: "Jon Kirsch #8 - K1 Karting Archive", url: "https://www.redsracing.org/jons.html"),
             .init(icon: "🏎️", title: "Jonny Kirsch #88 - Profile", url: "https://www.redsracing.org/jonny.html"),
             .init(icon: "📸", title: "Jonny Kirsch #88 - Gallery", url: "https://www.redsracing.org/jonny-gallery.html"),
             .init(icon: "📊", title: "Jonny Kirsch #88 - Results", url: "https://www.redsracing.org/jonny-results.html"),

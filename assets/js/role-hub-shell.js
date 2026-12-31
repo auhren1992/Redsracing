@@ -65,8 +65,9 @@
     '          <div class="relative dropdown-nested">' +
     '            <button type="button" class="dropdown-item dropdown-nested-toggle flex items-center justify-between w-full"><span>Jon Kirsch #8</span><i class="fas fa-chevron-right ml-2 text-xs"></i></button>' +
     '            <div class="dropdown-menu-nested modern-dropdown">' +
-    '              <a href="' + h(R) + '/driver.html" class="dropdown-item">👤 Profile</a>' +
+    '              <a href="' + h(R) + '/jon.html" class="dropdown-item">👤 Profile</a>' +
     '              <a href="' + h(R) + '/gallery.html" class="dropdown-item">📸 Gallery</a>' +
+    '              <a href="' + h(R) + '/jon-results.html" class="dropdown-item">📊 Race Results</a>' +
     '            </div>' +
     '          </div>' +
     '          <div class="relative dropdown-nested">' +
@@ -139,8 +140,9 @@
     '    <div class="mobile-accordion-content">' +
     '      <button type="button" class="mobile-accordion mobile-accordion-nested"><span>Jon Kirsch #8</span><i class="fas fa-chevron-down accordion-icon"></i></button>' +
     '      <div class="mobile-accordion-content mobile-accordion-content-nested">' +
-    '        <a href="' + h(R) + '/driver.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>' +
+    '        <a href="' + h(R) + '/jon.html" class="mobile-nav-subitem mobile-nav-subitem-nested">👤 Profile</a>' +
     '        <a href="' + h(R) + '/gallery.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📸 Gallery</a>' +
+    '        <a href="' + h(R) + '/jon-results.html" class="mobile-nav-subitem mobile-nav-subitem-nested">📊 Race Results</a>' +
     '      </div>' +
     '      <button type="button" class="mobile-accordion mobile-accordion-nested"><span>Jonny Kirsch #88</span><i class="fas fa-chevron-down accordion-icon"></i></button>' +
     '      <div class="mobile-accordion-content mobile-accordion-content-nested">' +

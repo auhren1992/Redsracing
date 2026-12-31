@@ -12,7 +12,7 @@
     { label: 'Leaderboard', value: '/leaderboard.html' },
     { label: 'Predictions', value: '/predictions.html' },
     { label: 'Recaps',      value: '/recaps.html' },
-    { label: 'Gallery',     value: '/driver.html#gallery' },
+    { label: 'Gallery',     value: '/jon.html#gallery' },
     { label: 'Fan Wall',    value: '/fan-wall.html' }
   ];
 

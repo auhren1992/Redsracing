@@ -1,0 +1,83 @@
+{
+  "driver": "Jonny Kirsch",
+  "carNumber": "#88",
+  "series": "American Super Cup Series",
+  "source": "MYLAPS Speedhive",
+  "lastUpdated": "2026-12-30",
+  "seasons": [
+    {
+      "year": 2026,
+      "events": [
+        {
+          "id": "labor-day-of-doom-2026-09-06",
+          "date": "2026-09-06",
+          "name": "Labor Day of Doom",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#88K",
+          "sessions": [
+            {"type": "Practice 1", "position": 13, "field": 14, "bestLap": 19.745, "bestLapNumber": 16, "laps": 17, "gap": 2.64},
+            {"type": "Qualifying", "position": 14, "field": 14, "bestLap": 19.707, "bestLapNumber": 3, "laps": 3, "gap": 2.477},
+            {"type": "Heat 2", "position": 7, "field": 7, "bestLap": 19.215, "bestLapNumber": 4, "totalTime": "2:40.873", "laps": 8, "gap": 12.167},
+            {"type": "Feature", "position": 12, "field": 14, "bestLap": 18.915, "bestLapNumber": 7, "totalTime": "4:41.856", "laps": 14, "gap": "1 lap"}
+          ]
+        },
+        {
+          "id": "ron-meister-memorial-2026-08-15",
+          "date": "2026-08-15",
+          "name": "Ron Meister Memorial",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#88K",
+          "sessions": [
+            {"type": "Practice 1", "position": 11, "field": 12, "bestLap": 19.999, "bestLapNumber": 6, "laps": 8, "gap": 2.913},
+            {"type": "Practice 2", "position": 12, "field": 13, "bestLap": 19.378, "bestLapNumber": 3, "laps": 7, "gap": 2.293},
+            {"type": "Heat 2", "position": 7, "field": 7, "bestLap": 19.314, "bestLapNumber": 7, "totalTime": "2:45.416", "laps": 8, "gap": 15.971},
+            {"type": "Feature", "position": 13, "field": 13, "bestLap": 19.253, "bestLapNumber": 5, "totalTime": "9:23.541", "laps": 15, "gap": 15.919}
+          ]
+        },
+        {
+          "id": "carl-wegner-memorial-2026-08-02",
+          "date": "2026-08-02",
+          "name": "Carl Wegner Memorial",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#88K",
+          "sessions": [
+            {"type": "Practice", "position": 15, "field": 15, "bestLap": 19.58, "bestLapNumber": 18, "laps": 18, "gap": 4.713},
+            {"type": "Qualifying", "position": 13, "field": 15, "bestLap": 17.516, "bestLapNumber": 3, "laps": 3, "gap": 2.522},
+            {"type": "Heat 2", "position": 6, "field": 7, "bestLap": 16.457, "bestLapNumber": 5, "totalTime": "2:17.374", "laps": 8, "gap": 13.04},
+            {"type": "Feature", "position": 13, "field": 15, "bestLap": 16.186, "bestLapNumber": 24, "totalTime": "23:17.549", "laps": 24, "gap": "1 lap"}
+          ]
+        },
+        {
+          "id": "kwik-trip-racing-2026-07-04",
+          "date": "2026-07-04",
+          "name": "Kwik Trip Racing",
+          "track": "LaCrosse Speedway",
+          "location": "West Salem, WI",
+          "car": "#88",
+          "sessions": [
+            {"type": "Practice 2", "position": 13, "field": 13, "bestLap": 19.682, "bestLapNumber": 7, "laps": 15, "gap": 3.597},
+            {"type": "Qualifying", "position": 14, "field": 14, "bestLap": 20.806, "bestLapNumber": 1, "laps": 1, "gap": 4.143},
+            {"type": "Heat 2", "position": 6, "field": 7, "bestLap": 17.979, "bestLapNumber": 7, "totalTime": "2:44.873", "laps": 8, "gap": 18.844},
+            {"type": "Feature", "position": 11, "field": 15, "bestLap": 18.043, "bestLapNumber": 5, "totalTime": "15:34.832", "laps": 15, "gap": 13.962}
+          ]
+        },
+        {
+          "id": "st-vincent-de-paul-graduation-night-2026-06-07",
+          "date": "2026-06-07",
+          "name": "St Vincent de Paul Graduation Night",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#88K",
+          "sessions": [
+            {"type": "Practice", "position": 17, "field": 17, "bestLap": 18.025, "bestLapNumber": 5, "laps": 10, "gap": 3.107},
+            {"type": "Heat 2", "position": 8, "field": 8, "bestLap": 18.191, "bestLapNumber": 7, "totalTime": "2:20.970", "laps": 7, "gap": "1 lap"},
+            {"type": "Feature", "position": 17, "field": 17, "bestLap": 17.614, "bestLapNumber": 3, "totalTime": "6:34.294", "laps": 21, "gap": "4 laps"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  * Sponsor Hotspots — overlays clickable dots on the car image.
  * Reads config/car_hotspots (top-level doc) and sponsors/{slug}.
  * Behind enable_sponsor_hotspots flag.
- * Usage: include on driver.html and jonny.html, call:
+ * Usage: include on jon.html and jonny.html, call:
  *   window.RR.hotspots.init('jon', '#the-car img')
  *   window.RR.hotspots.init('jonny', '#the-car img')
  */

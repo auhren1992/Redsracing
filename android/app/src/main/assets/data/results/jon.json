@@ -1,0 +1,305 @@
+{
+  "driver": "Jon Kirsch",
+  "carNumber": "#8",
+  "series": "American Super Cup Series",
+  "source": "MYLAPS Speedhive",
+  "lastUpdated": "2026-12-30",
+  "seasons": [
+    {
+      "year": 2026,
+      "events": [
+        {
+          "id": "labor-day-of-doom-2026-09-06",
+          "date": "2026-09-06",
+          "name": "Labor Day of Doom",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice 1", "position": 9, "field": 14, "bestLap": 17.758, "bestLapNumber": 2, "laps": 9, "gap": 0.653},
+            {"type": "Qualifying", "position": 8, "field": 14, "bestLap": 17.81, "bestLapNumber": 3, "laps": 3, "gap": 0.58},
+            {"type": "Heat 2", "position": 3, "field": 7, "bestLap": 18.059, "bestLapNumber": 3, "totalTime": "2:29.832", "laps": 8, "gap": 1.126},
+            {"type": "Feature", "position": 9, "field": 14, "bestLap": 17.92, "bestLapNumber": 2, "totalTime": "4:37.441", "laps": 15, "gap": 10.726}
+          ]
+        },
+        {
+          "id": "ron-meister-memorial-2026-08-15",
+          "date": "2026-08-15",
+          "name": "Ron Meister Memorial",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice 1", "position": 4, "field": 12, "bestLap": 17.553, "bestLapNumber": 6, "laps": 8, "gap": 0.467},
+            {"type": "Practice 2", "position": 5, "field": 13, "bestLap": 17.635, "bestLapNumber": 4, "laps": 7, "gap": 0.55},
+            {"type": "Qualifying", "position": 5, "field": 12, "bestLap": 17.611, "bestLapNumber": 2, "laps": 3, "gap": 0.406},
+            {"type": "Heat 1", "position": 5, "field": 6, "bestLap": 17.957, "bestLapNumber": 5, "totalTime": "2:17.433", "laps": 7, "gap": "1 lap"},
+            {"type": "Feature", "position": 10, "field": 13, "bestLap": 17.479, "bestLapNumber": 7, "totalTime": "9:12.429", "laps": 15, "gap": 4.807}
+          ]
+        },
+        {
+          "id": "carl-wegner-memorial-2026-08-02",
+          "date": "2026-08-02",
+          "name": "Carl Wegner Memorial",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 7, "field": 15, "bestLap": 15.161, "bestLapNumber": 4, "laps": 23, "gap": 0.294},
+            {"type": "Qualifying", "position": 5, "field": 15, "bestLap": 15.309, "bestLapNumber": 3, "laps": 4, "gap": 0.315},
+            {"type": "Heat 1", "position": 4, "field": 8, "bestLap": 15.226, "bestLapNumber": 7, "totalTime": "2:07.004", "laps": 8, "gap": 0.69},
+            {"type": "Feature", "position": 6, "field": 15, "bestLap": 15.265, "bestLapNumber": 8, "totalTime": "23:07.682", "laps": 25, "gap": 3.875}
+          ]
+        },
+        {
+          "id": "small-car-nationals-2026-07-19",
+          "date": "2026-07-19",
+          "name": "Small Car Nationals",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 8, "field": 19, "bestLap": 15.218, "bestLapNumber": 12, "laps": 17, "gap": 0.209},
+            {"type": "Qualifying", "position": 3, "field": 19, "bestLap": 15.265, "bestLapNumber": 2, "laps": 2, "gap": 0.131},
+            {"type": "Heat 1", "position": 8, "field": 10, "bestLap": 15.135, "bestLapNumber": 5, "totalTime": "2:08.997", "laps": 8, "gap": 2.747},
+            {"type": "Feature", "position": 4, "field": 19, "bestLap": 15.316, "bestLapNumber": 10, "totalTime": "12:10.691", "laps": 20, "gap": 6.383}
+          ]
+        },
+        {
+          "id": "kwik-trip-racing-2026-07-04",
+          "date": "2026-07-04",
+          "name": "Kwik Trip Racing",
+          "track": "LaCrosse Speedway",
+          "location": "West Salem, WI",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 2", "position": 3, "field": 13, "bestLap": 16.293, "bestLapNumber": 20, "laps": 20, "gap": 0.208},
+            {"type": "Qualifying", "position": 1, "field": 14, "bestLap": 16.663, "bestLapNumber": 1, "laps": 1},
+            {"type": "Heat 1", "position": 1, "field": 8, "bestLap": 16.068, "bestLapNumber": 8, "totalTime": "2:18.753", "laps": 8},
+            {"type": "Feature", "position": 14, "field": 15, "bestLap": 16.694, "bestLapNumber": 2, "totalTime": "5:13.852", "laps": 7, "gap": "8 laps"}
+          ]
+        },
+        {
+          "id": "st-vincent-de-paul-graduation-night-2026-06-07",
+          "date": "2026-06-07",
+          "name": "St Vincent de Paul Graduation Night",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 5, "field": 17, "bestLap": 15.059, "bestLapNumber": 11, "laps": 17, "gap": 0.141},
+            {"type": "Qualifying", "position": 12, "field": 16, "bestLap": 15.529, "bestLapNumber": 2, "laps": 4, "gap": 0.584},
+            {"type": "Heat 2", "position": 1, "field": 8, "bestLap": 15.09, "bestLapNumber": 7, "totalTime": "2:05.775", "laps": 8},
+            {"type": "Feature", "position": 8, "field": 17, "bestLap": 14.986, "bestLapNumber": 17, "totalTime": "6:31.086", "laps": 25, "gap": 4.807}
+          ]
+        },
+        {
+          "id": "49th-annual-spring-classic-2026-04-18",
+          "date": "2026-04-18",
+          "name": "49th Annual Spring Classic",
+          "track": "Grundy County Speedway",
+          "location": "Morris, IL",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 2", "position": 6, "field": 13, "bestLap": 19.315, "bestLapNumber": 11, "laps": 12, "gap": 0.412},
+            {"type": "Heat 1", "position": 4, "field": 7, "bestLap": 19.302, "bestLapNumber": 5, "totalTime": "2:41.209", "laps": 8, "gap": 2.28},
+            {"type": "Feature", "position": 4, "field": 14, "bestLap": 19.201, "bestLapNumber": 14, "totalTime": "9:51.510", "laps": 16, "gap": 6.48}
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "events": [
+        {
+          "id": "labor-day-of-doom-2025-08-31",
+          "date": "2025-08-31",
+          "name": "Labor Day of Doom",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice 1", "position": 8, "field": 13, "bestLap": 17.722, "bestLapNumber": 8, "laps": 9, "gap": 0.46},
+            {"type": "Practice 2", "position": 7, "field": 12, "bestLap": 17.716, "bestLapNumber": 5, "laps": 6, "gap": 0.489},
+            {"type": "Qualifying", "position": 8, "field": 13, "bestLap": 17.565, "bestLapNumber": 4, "laps": 5, "gap": 0.328},
+            {"type": "Heat 2", "position": 1, "field": 6, "bestLap": 17.619, "bestLapNumber": 7, "totalTime": "2:25.948", "laps": 8},
+            {"type": "Feature", "position": 3, "field": 10, "bestLap": 17.475, "bestLapNumber": 9, "totalTime": "4:31.305", "laps": 15, "gap": 3.028}
+          ]
+        },
+        {
+          "id": "on-track-autograph-night-2025-08-08",
+          "date": "2025-08-08",
+          "name": "On Track Autograph Night",
+          "track": "Grundy County Speedway",
+          "location": "Morris, IL",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 1", "position": 8, "field": 12, "bestLap": 19.405, "bestLapNumber": 9, "laps": 14, "gap": 0.496},
+            {"type": "Practice 2", "position": 8, "field": 13, "bestLap": 19.45, "bestLapNumber": 12, "laps": 14, "gap": 0.434},
+            {"type": "Heat 1", "position": 3, "field": 7, "bestLap": 19.361, "bestLapNumber": 4, "totalTime": "7:32.092", "laps": 8, "gap": 0.466},
+            {"type": "Feature", "position": 7, "field": 13, "bestLap": 19.221, "bestLapNumber": 17, "totalTime": "6:33.620", "laps": 20, "gap": 8.315}
+          ]
+        },
+        {
+          "id": "rake-motorsports-night-2025-07-26",
+          "date": "2025-07-26",
+          "name": "Rake Motorsports Night",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice 1", "position": 2, "field": 15, "bestLap": 17.255, "bestLapNumber": 9, "laps": 11, "gap": 0.127},
+            {"type": "Practice 2", "position": 10, "field": 16, "bestLap": 17.972, "bestLapNumber": 3, "laps": 9, "gap": 0.854},
+            {"type": "Qualifying", "position": 8, "field": 16, "bestLap": 17.645, "bestLapNumber": 4, "laps": 6, "gap": 0.647},
+            {"type": "Heat 1", "position": 3, "field": 8, "bestLap": 17.637, "bestLapNumber": 5, "totalTime": "6:18.840", "laps": 8, "gap": 1.789},
+            {"type": "Feature", "position": 4, "field": 17, "bestLap": 17.525, "bestLapNumber": 13, "totalTime": "6:28.569", "laps": 15, "gap": 5.029}
+          ]
+        },
+        {
+          "id": "small-car-nationals-2025-07-13",
+          "date": "2025-07-13",
+          "name": "Small Car Nationals",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 9, "field": 17, "bestLap": 15.503, "bestLapNumber": 6, "laps": 7, "gap": 0.705},
+            {"type": "Qualifying", "position": 7, "field": 17, "bestLap": 15.33, "bestLapNumber": 3, "laps": 3, "gap": 0.284},
+            {"type": "Heat 1", "position": 4, "field": 9, "bestLap": 15.198, "bestLapNumber": 5, "totalTime": "2:05.636", "laps": 8, "gap": 1.701},
+            {"type": "Feature", "position": 3, "field": 16, "bestLap": 15.126, "bestLapNumber": 13, "totalTime": "6:24.857", "laps": 25, "gap": 1.244}
+          ]
+        },
+        {
+          "id": "pepsi-double-late-model-feature-2025-06-28",
+          "date": "2025-06-28",
+          "name": "Pepsi Double Late Model Feature",
+          "track": "LaCrosse Speedway",
+          "location": "West Salem, WI",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 1", "position": 5, "field": 12, "bestLap": 15.901, "bestLapNumber": 5, "laps": 6, "gap": 0.279},
+            {"type": "Practice 2", "position": 2, "field": 10, "bestLap": 15.532, "bestLapNumber": 6, "laps": 7, "gap": 0.295},
+            {"type": "Qualifying", "position": 1, "field": 13, "bestLap": 15.552, "bestLapNumber": 2, "laps": 2},
+            {"type": "Heat 1", "position": 5, "field": 7, "bestLap": 15.456, "bestLapNumber": 4, "totalTime": "2:09.513", "laps": 8, "gap": 2.247},
+            {"type": "Feature", "position": 3, "field": 13, "bestLap": 15.432, "bestLapNumber": 10, "totalTime": "4:02.193", "laps": 15, "gap": 0.37}
+          ]
+        },
+        {
+          "id": "graduation-celebration-2025-06-08",
+          "date": "2025-06-08",
+          "name": "Graduation Celebration",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 5, "field": 13, "bestLap": 15.183, "bestLapNumber": 10, "laps": 23, "gap": 0.381},
+            {"type": "Qualifying", "position": 3, "field": 13, "bestLap": 15.16, "bestLapNumber": 3, "laps": 4, "gap": 0.288},
+            {"type": "Heat 1", "position": 7, "field": 7, "bestLap": 15.198, "bestLapNumber": 4, "totalTime": "2:08.578", "laps": 8, "gap": 2.683},
+            {"type": "Feature", "position": 7, "field": 12, "bestLap": 15.14, "bestLapNumber": 12, "totalTime": "6:31.257", "laps": 25, "gap": 3.304}
+          ]
+        },
+        {
+          "id": "48th-annual-spring-classic-2025-04-26",
+          "date": "2025-04-26",
+          "name": "48th Annual Spring Classic",
+          "track": "Grundy County Speedway",
+          "location": "Morris, IL",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 1", "position": 7, "field": 17, "bestLap": 19.603, "bestLapNumber": 9, "laps": 10, "gap": 0.714},
+            {"type": "Practice 2", "position": 12, "field": 20, "bestLap": 19.24, "bestLapNumber": 12, "laps": 15, "gap": 0.441},
+            {"type": "Heat 1", "position": 3, "field": 10, "bestLap": 19.168, "bestLapNumber": 8, "totalTime": "2:38.777", "laps": 8, "gap": 0.764},
+            {"type": "Feature", "position": 5, "field": 21, "bestLap": 19.375, "bestLapNumber": 14, "totalTime": "28:55.630", "laps": 20, "gap": 2.561}
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "events": [
+        {
+          "id": "63rd-annual-bettenhausen-100-memorial-2024-09-21",
+          "date": "2024-09-21",
+          "name": "63rd Annual Bettenhausen 100 Memorial",
+          "track": "Grundy County Speedway",
+          "location": "Morris, IL",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 1", "position": 11, "field": 18, "bestLap": 19.352, "bestLapNumber": 13, "laps": 14, "gap": 0.768},
+            {"type": "Practice 2", "position": 9, "field": 17, "bestLap": 19.274, "bestLapNumber": 7, "laps": 12, "gap": 0.734},
+            {"type": "Feature", "position": 6, "field": 19, "bestLap": 18.962, "bestLapNumber": 10, "totalTime": "13:47.233", "laps": 25, "gap": 3.453}
+          ]
+        },
+        {
+          "id": "season-championship-2024-09-08",
+          "date": "2024-09-08",
+          "name": "Season Championship",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 7, "field": 15, "bestLap": 15.282, "bestLapNumber": 12, "laps": 23, "gap": 0.613},
+            {"type": "Qualifying", "position": 6, "field": 15, "bestLap": 15.32, "bestLapNumber": 3, "laps": 4, "gap": 0.504},
+            {"type": "Heat 1", "position": 5, "field": 8, "bestLap": 15.197, "bestLapNumber": 4, "totalTime": "6:32.147", "laps": 8, "gap": 3.026},
+            {"type": "Feature", "position": 4, "field": 15, "bestLap": 15.118, "bestLapNumber": 19, "totalTime": "6:35.208", "laps": 25, "gap": 5.295}
+          ]
+        },
+        {
+          "id": "tundra-2-2024-09-02",
+          "date": "2024-09-02",
+          "name": "TUNDRA #2",
+          "track": "Golden Sands Speedway",
+          "location": "Wisconsin Rapids, WI",
+          "car": "#8",
+          "sessions": [
+            {"type": "Practice 1", "position": 4, "field": 10, "bestLap": 15.234, "bestLapNumber": 4, "laps": 19, "gap": 0.227},
+            {"type": "Practice 2", "position": 2, "field": 7, "bestLap": 15.247, "bestLapNumber": 9, "laps": 14, "gap": 0.005},
+            {"type": "Practice 3", "position": 2, "field": 7, "bestLap": 15.225, "bestLapNumber": 2, "laps": 7, "gap": 0.02},
+            {"type": "Qualifying", "position": 4, "field": 11, "bestLap": 15.321, "bestLapNumber": 4, "laps": 5, "gap": 0.258},
+            {"type": "Heat 1", "position": 2, "field": 6, "bestLap": 15.334, "bestLapNumber": 6, "totalTime": "2:08.821", "laps": 8, "gap": 0.559},
+            {"type": "Feature", "position": 2, "field": 11, "bestLap": 15.33, "bestLapNumber": 17, "totalTime": "5:14.133", "laps": 20, "gap": 0.866}
+          ]
+        },
+        {
+          "id": "super-cup-nitro-tour-2024-07-20",
+          "date": "2024-07-20",
+          "name": "Super Cup Nitro Tour",
+          "track": "Dells Raceway Park",
+          "location": "Wisconsin Dells, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Heat 2", "position": 6, "field": 7, "bestLap": 17.758, "bestLapNumber": 8, "totalTime": "2:29.929", "laps": 8, "gap": 3.5},
+            {"type": "Feature 1", "position": 12, "field": 12, "bestLap": 17.836, "bestLapNumber": 8, "totalTime": "5:40.310", "laps": 15, "gap": "3 laps"},
+            {"type": "Feature 2", "position": 4, "field": 12, "bestLap": 17.525, "bestLapNumber": 17, "totalTime": "5:33.459", "laps": 18, "gap": 11.536}
+          ]
+        },
+        {
+          "id": "small-car-nationals-2024-07-14",
+          "date": "2024-07-14",
+          "name": "Small Car Nationals",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 4, "field": 8, "bestLap": 15.562, "bestLapNumber": 6, "laps": 15, "gap": 0.591},
+            {"type": "Qualifying", "position": 5, "field": 8, "bestLap": 15.947, "bestLapNumber": 3, "laps": 4, "gap": 0.805},
+            {"type": "Heat 1", "position": 6, "field": 8, "bestLap": 15.444, "bestLapNumber": 8, "totalTime": "2:13.283", "laps": 8, "gap": 1.662}
+          ]
+        },
+        {
+          "id": "pmf-landscape-supply-scout-night-2024-06-16",
+          "date": "2024-06-16",
+          "name": "PMF Landscape Supply Scout Night",
+          "track": "Slinger Super Speedway",
+          "location": "Slinger, WI",
+          "car": "#8K",
+          "sessions": [
+            {"type": "Practice", "position": 8, "field": 15, "bestLap": 15.869, "bestLapNumber": 17, "laps": 19, "gap": 0.854},
+            {"type": "Heat 2", "position": 1, "field": 6, "bestLap": 15.842, "bestLapNumber": 6, "totalTime": "2:34.559", "laps": 8},
+            {"type": "Feature", "position": 5, "field": 12, "bestLap": 15.449, "bestLapNumber": 16, "totalTime": "10:25.997", "laps": 25, "gap": 8.177}
+          ]
+        }
+      ]
+    }
+  ]
+}
