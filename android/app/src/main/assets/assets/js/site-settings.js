@@ -12,14 +12,18 @@
     return String(value).trim();
   }
 
-  function fieldValue(field) {
-    if (!field || typeof field !== 'object') return '';
+  function scalarValue(field) {
     if (typeof field.stringValue === 'string') return field.stringValue;
     if (field.integerValue != null) return String(field.integerValue);
     if (typeof field.doubleValue === 'number') return String(field.doubleValue);
     if (typeof field.booleanValue === 'boolean') return field.booleanValue;
-    if (field.mapValue && field.mapValue.fields) return flattenMap(field.mapValue.fields);
     return '';
+  }
+
+  function fieldValue(field) {
+    if (!field || typeof field !== 'object') return '';
+    if (field.mapValue && field.mapValue.fields) return flattenMap(field.mapValue.fields);
+    return scalarValue(field);
   }
 
   function flattenMap(fields) {
@@ -80,12 +84,38 @@
     return true;
   }
 
+  function showStrip(strip, ids, values) {
+    if (!strip) return;
+    var shown = false;
+    ids.forEach(function (id, index) {
+      shown = showStat(id, values[index]) || shown;
+    });
+    strip.hidden = !shown;
+    strip.style.display = shown ? 'grid' : 'none';
+  }
+
+  function setRaceSeason(race, saved) {
+    var icon = document.createElement('i');
+    icon.className = 'fas fa-flag-checkered';
+    race.replaceChildren(icon, document.createTextNode(' ' + saved + ' SEASON'));
+  }
+
   function applyUpcomingSeason(season) {
     var saved = textOf(season);
     if (!/^\d{4}$/.test(saved) || Number(saved) <= new Date().getFullYear()) return;
     var race = document.querySelector('.race-info');
     if (!race || !/SEASON COMPLETE/i.test(race.textContent || '')) return;
-    race.innerHTML = '<i class="fas fa-flag-checkered"></i> ' + saved + ' SEASON';
+    setRaceSeason(race, saved);
+  }
+
+  function applyHomepageSeason(season) {
+    var badge = seasonBadge(season);
+    if (!badge) return;
+    window.RRSiteSettings = window.RRSiteSettings || {};
+    window.RRSiteSettings.seasonLabel = badge;
+    window.RRSiteSettings.season = textOf(season);
+    setText(document.getElementById('season-badge-label'), badge);
+    applyUpcomingSeason(season);
   }
 
   function applyHomepage(data) {
@@ -93,40 +123,28 @@
     var homepage = data.homepage || {};
     setText(document.querySelector('.main-title'), content.heroTitle);
     setText(document.querySelector('.subtitle'), content.heroSubtitle);
-    var badge = seasonBadge(content.season);
-    if (badge) {
-      window.RRSiteSettings = window.RRSiteSettings || {};
-      window.RRSiteSettings.seasonLabel = badge;
-      window.RRSiteSettings.season = textOf(content.season);
-      setText(document.getElementById('season-badge-label'), badge);
-      applyUpcomingSeason(content.season);
-    }
-    var strip = document.getElementById('home-site-stats');
-    if (!strip) return;
-    var shown = false;
-    shown = showStat('home-stat-years', homepage.years) || shown;
-    shown = showStat('home-stat-wins', homepage.wins) || shown;
-    shown = showStat('home-stat-numbers', homepage.numbers) || shown;
-    shown = showStat('home-stat-users', homepage.users) || shown;
-    strip.hidden = !shown;
-    strip.style.display = shown ? 'grid' : 'none';
+    applyHomepageSeason(content.season);
+    showStrip(
+      document.getElementById('home-site-stats'),
+      ['home-stat-years', 'home-stat-wins', 'home-stat-numbers', 'home-stat-users'],
+      [homepage.years, homepage.wins, homepage.numbers, homepage.users]
+    );
+  }
+
+  function applyTeamSeason(season) {
+    var label = document.getElementById('team-season-label');
+    if (label && season) label.textContent = 'American Super Cup • ' + season;
   }
 
   function applyTeam(data) {
     var content = data.content || {};
     var meta = data.rosterMeta || {};
-    var season = textOf(content.season);
-    var label = document.getElementById('team-season-label');
-    if (label && season) label.textContent = 'American Super Cup • ' + season;
-    var strip = document.getElementById('team-roster-stats');
-    if (!strip) return;
-    var shown = false;
-    shown = showStat('team-stat-drivers', meta.drivers) || shown;
-    shown = showStat('team-stat-experience', meta.experience) || shown;
-    shown = showStat('team-stat-legacy', meta.legacy) || shown;
-    shown = showStat('team-stat-spirit', meta.spirit) || shown;
-    strip.hidden = !shown;
-    strip.style.display = shown ? 'grid' : 'none';
+    applyTeamSeason(textOf(content.season));
+    showStrip(
+      document.getElementById('team-roster-stats'),
+      ['team-stat-drivers', 'team-stat-experience', 'team-stat-legacy', 'team-stat-spirit'],
+      [meta.drivers, meta.experience, meta.legacy, meta.spirit]
+    );
   }
 
   function applyGallery(data) {
