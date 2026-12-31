@@ -6,7 +6,9 @@ import {
   formatTime,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261231a';
+} from './race-results-data.js?v=20261231b';
+import { readLiveDoc, watchLiveDoc } from './live-content.js?v=20261231b';
+import { watchResults } from './race-results-data.js?v=20261231b';
 
 const DASH = '—';
 const DRIVERS = [
@@ -59,12 +61,28 @@ function summarize(events) {
   };
 }
 
+function cleanTracks(data) {
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.tracks) ? data.tracks : null);
+  if (!list) throw new Error('Track list is not an array');
+  return list.filter((track) => track && track.id && track.name);
+}
+
 async function fetchTracks() {
+  const live = await readLiveDoc('track_guides');
+  if (live && Array.isArray(live.tracks) && live.tracks.length) return { page: live, tracks: cleanTracks(live) };
   const res = await fetch('data/tracks.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('Track list request failed with status ' + res.status);
-  const data = await res.json();
-  if (!Array.isArray(data)) throw new Error('Track list is not an array');
-  return data.filter((track) => track && track.id && track.name);
+  return { page: null, tracks: cleanTracks(await res.json()) };
+}
+
+function applyPageCopy(page) {
+  if (!page) return;
+  const eyebrow = document.querySelector('#trk .trk-eyebrow');
+  const title = document.querySelector('#trk h1');
+  const lede = document.querySelector('#trk .trk-lede');
+  if (page.eyebrow && eyebrow) eyebrow.textContent = page.eyebrow;
+  if (page.title && title) title.textContent = page.title;
+  if (page.lede && lede) lede.textContent = page.lede;
 }
 
 function stat(label, value) {
@@ -163,13 +181,23 @@ async function start() {
   const root = document.getElementById('track-guides');
   if (!root) return;
   try {
-    const [tracks, jon, jonny] = await Promise.all([fetchTracks(), loadResults('jon'), loadResults('jonny')]);
-    const resultsByDriver = { jon, jonny };
-    const list = el('div', 'trk-list');
-    tracks.forEach((track) => list.appendChild(trackCard(track, resultsByDriver)));
-    root.replaceChildren(jumpList(tracks), list);
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
+    const [guide, jon, jonny] = await Promise.all([fetchTracks(), loadResults('jon'), loadResults('jonny')]);
+    const paint = (tracks, resultsByDriver, page) => {
+      applyPageCopy(page);
+      const list = el('div', 'trk-list');
+      tracks.forEach((track) => list.appendChild(trackCard(track, resultsByDriver)));
+      root.replaceChildren(jumpList(tracks), list);
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    };
+    paint(guide.tracks, { jon, jonny }, guide.page);
+    const refresh = async () => {
+      const [nextGuide, nextJon, nextJonny] = await Promise.all([fetchTracks(), loadResults('jon'), loadResults('jonny')]);
+      paint(nextGuide.tracks, { jon: nextJon, jonny: nextJonny }, nextGuide.page);
+    };
+    watchLiveDoc('track_guides', () => { refresh().catch((err) => console.error('Track guides refresh failed', err)); });
+    watchResults('jon', () => { refresh().catch((err) => console.error('Track guides refresh failed', err)); });
+    watchResults('jonny', () => { refresh().catch((err) => console.error('Track guides refresh failed', err)); });
   } catch (err) {
     console.error('Track guides failed', err);
     showError(root, 'Track guides could not be loaded. Refresh the page and try again.');

@@ -1,6 +1,7 @@
 /** Shared race results view for jon-results.html and jonny-results.html. */
 import {
   loadResults,
+  watchResults,
   summarizeSeason,
   headlineSession,
   sessionsOf,
@@ -10,7 +11,7 @@ import {
   formatGap,
   formatDate,
   ordinal,
-} from './race-results-data.js?v=20261230b';
+} from './race-results-data.js?v=20261231b';
 
 const DASH = '—';
 
@@ -341,11 +342,24 @@ function renderPage(root, data) {
   root.replaceChildren(bar, slot);
 }
 
+function applyPageCopy(data) {
+  const title = document.querySelector('#drv h1');
+  const lede = document.querySelector('#drv .drv-pagehead .drv-muted');
+  if (data.pageTitle && title) title.textContent = data.pageTitle;
+  if (data.pageLede && lede) lede.textContent = data.pageLede;
+}
+
 async function startPage(root) {
   root.setAttribute('aria-busy', 'true');
   root.replaceChildren(el('p', 'res-loading', 'Loading race results…'));
   try {
-    renderPage(root, await loadResults(root.dataset.driver));
+    const data = await loadResults(root.dataset.driver);
+    applyPageCopy(data);
+    renderPage(root, data);
+    watchResults(root.dataset.driver, (live) => {
+      applyPageCopy(live);
+      renderPage(root, live);
+    });
   } catch (err) {
     console.error('[race-results] could not load results for ' + root.dataset.driver, err);
     const retry = button('drv-btn drv-btn--ghost', 'Try again');
