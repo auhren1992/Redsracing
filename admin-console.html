@@ -172,7 +172,7 @@
           '#data-quality': 'data-quality-section',
           '#releases': 'releases-section',
           '#app-versions': 'app-versions-section',
-          '#settings': 'app-versions-section'
+          '#settings': 'settings-section'
         };
         function showBanner(msg) {
           try {
@@ -1377,6 +1377,10 @@
               <a href="#app-versions" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
                 <i class="fas fa-mobile-alt w-5 mr-3 text-cyan-400"></i>
                 <span>App versions</span>
+              </a>
+              <a href="#settings" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
+                <i class="fas fa-cogs w-5 mr-3 text-yellow-400"></i>
+                <span>Website settings</span>
               </a>
             </div>
 
@@ -4884,8 +4888,10 @@
                   showDataQuality();
                 } else if (href === '#releases') {
                   showReleases();
-                } else if (href === '#app-versions' || href === '#settings') {
+                } else if (href === '#app-versions') {
                   showAppVersions();
+                } else if (href === '#settings') {
+                  showSettings();
                 } else {
                   console.log('[NAV] Showing overview...');
                   showOverview();
@@ -5023,6 +5029,16 @@
           }
         }
         
+        function showSettings() {
+          hideAllSections();
+          const section = document.getElementById('settings-section');
+          if (section) {
+            section.classList.remove('hidden');
+            section.style.display = 'block';
+          }
+          try { loadSiteSettings(); } catch (_) {}
+        }
+
         function showAppVersions() {
           hideAllSections();
           const section = document.getElementById('app-versions-section');
@@ -7629,8 +7645,10 @@
                 showReleases();
                 break;
               case '#app-versions':
-              case '#settings':
                 showAppVersions();
+                break;
+              case '#settings':
+                showSettings();
                 break;
               default:
                 console.log('🔗 [HASH] Unknown hash, showing overview...');
@@ -7667,6 +7685,7 @@
           window.showDataQuality = showDataQuality;
           window.showReleases = showReleases;
           window.showAppVersions = showAppVersions;
+          window.showSettings = showSettings;
           window.showHomepagePulse = showHomepagePulse;
           window.hideAllSections = hideAllSections;
           window.handleHashChange = handleHashChange;
