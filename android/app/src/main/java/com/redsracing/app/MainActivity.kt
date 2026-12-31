@@ -536,9 +536,10 @@ class MainActivity : AppCompatActivity() {
     private fun showDriversMenu() {
         val items = listOf(
             MenuItem("", "Jon Kirsch #8", "", isHeader = true),
-            MenuItem("👤", "Profile", "driver.html"),
+            MenuItem("👤", "Profile", "jon.html"),
             MenuItem("📸", "Gallery", "gallery.html"),
-            MenuItem("📊", "Race Results", "jons.html"),
+            MenuItem("📊", "Race Results", "jon-results.html"),
+            MenuItem("🗂️", "K1 Karting Archive", "jons.html"),
             MenuItem("", "Jonny Kirsch #88", "", isHeader = true),
             MenuItem("👤", "Profile", "jonny.html"),
             MenuItem("📸", "Gallery", "jonny-gallery.html"),
