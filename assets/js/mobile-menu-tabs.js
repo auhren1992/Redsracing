@@ -153,7 +153,7 @@
               </div>
             </div>
             <div class="driver-links">
-              <a href="driver.html" class="driver-link">
+              <a href="jon.html" class="driver-link">
                 <span class="driver-link-icon">👤</span>
                 <span class="driver-link-text">Profile</span>
               </a>
@@ -161,8 +161,12 @@
                 <span class="driver-link-icon">📸</span>
                 <span class="driver-link-text">Gallery</span>
               </a>
-              <a href="jons.html" class="driver-link">
+              <a href="jon-results.html" class="driver-link">
                 <span class="driver-link-icon">📊</span>
+                <span class="driver-link-text">Race Results</span>
+              </a>
+              <a href="jons.html" class="driver-link">
+                <span class="driver-link-icon">🗂️</span>
                 <span class="driver-link-text">K1 Archive</span>
               </a>
             </div>

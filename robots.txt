@@ -3,7 +3,8 @@ User-agent: *
 # Allow main content pages
 Allow: /
 Allow: /index.html
-Allow: /driver.html
+Allow: /jon.html
+Allow: /jon-results.html
 Allow: /jonny.html
 Allow: /legends.html
 Allow: /gallery.html

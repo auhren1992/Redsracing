@@ -365,7 +365,7 @@
       },
       {
         "source": "/driver-new.html",
-        "destination": "/driver.html",
+        "destination": "/jon.html",
         "type": 301
       },
       {
