@@ -1,0 +1,4 @@
+{
+  "android": "What's new\n• App login works again. A script error was stopping sign-in.\n• The login screen loads its styles inside the app.\n• Admins can update track guides and race results live.\n\nThis build is on Closed testing. Tap Update to open the testing page.",
+  "ios": "What's new\n• Admins can update track guides and race results live.\n• Login and site pages use the latest fixes."
+}

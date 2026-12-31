@@ -46,6 +46,20 @@ function readNativeVersions() {
   };
 }
 
+function readUpdateNotes() {
+  const notesPath = resolve(ROOT, 'config/app-update-notes.json');
+  try {
+    const parsed = JSON.parse(readFileSync(notesPath, 'utf8'));
+    return {
+      android: typeof parsed.android === 'string' ? parsed.android.trim() : '',
+      ios: typeof parsed.ios === 'string' ? parsed.ios.trim() : ''
+    };
+  } catch (err) {
+    console.warn('[sync-app-version-config] could not read config/app-update-notes.json', err && err.message ? err.message : err);
+    return { android: '', ios: '' };
+  }
+}
+
 function initAdmin() {
   const keyPath = process.env.GOOGLE_APPLICATION_CREDENTIALS
     || resolve(ROOT, 'functions/serviceAccountKey.json');
@@ -71,6 +85,7 @@ async function run() {
     version_name,
     latest_version_name: version_name
   };
+  const notes = readUpdateNotes();
 
   console.log(`[sync-app-version-config] target build ${latest_version} (${version_name})`);
   if (dryRun) {
@@ -84,10 +99,11 @@ async function run() {
     const ref = db.doc(`app_config/${id}`);
     const snap = await ref.get();
     const prev = snap.exists ? snap.data() : {};
+    const platformNotes = id === 'ios_version' ? notes.ios : notes.android;
     const next = {
       ...payloadBase,
       minimum_version: Number(prev.minimum_version || 0) || 0,
-      update_message: typeof prev.update_message === 'string' ? prev.update_message : '',
+      update_message: platformNotes || (typeof prev.update_message === 'string' ? prev.update_message : ''),
       updated_at: FieldValue.serverTimestamp(),
       updated_by: 'sync-app-version-config.mjs'
     };
