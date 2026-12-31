@@ -1372,6 +1372,10 @@
                 <i class="fas fa-rocket w-5 mr-3 text-indigo-400"></i>
                 <span>Releases</span>
               </a>
+              <a href="#settings" class="nav-item flex items-center px-3 py-2 text-sm font-medium text-slate-300">
+                <i class="fas fa-mobile-alt w-5 mr-3 text-cyan-400"></i>
+                <span>App versions</span>
+              </a>
             </div>
 
             <!-- Admin -->
@@ -4869,6 +4873,8 @@
                   showDataQuality();
                 } else if (href === '#releases') {
                   showReleases();
+                } else if (href === '#settings') {
+                  showSettings();
                 } else {
                   console.log('[NAV] Showing overview...');
                   showOverview();
@@ -5018,6 +5024,9 @@
           }
           // Load settings data when opening
           try { loadSiteSettings(); } catch(_) {}
+          try { loadVersionConfig(); } catch(_) {}
+          const versionCard = document.getElementById('android-update-message');
+          if (versionCard) versionCard.scrollIntoView({ block: 'center' });
         }
         
         function showTrackGuides() {
@@ -7615,6 +7624,9 @@
               case '#releases':
                 showReleases();
                 break;
+              case '#settings':
+                showSettings();
+                break;
               default:
                 console.log('🔗 [HASH] Unknown hash, showing overview...');
                 showOverview();
@@ -7649,6 +7661,7 @@
           window.showAudit = showAudit;
           window.showDataQuality = showDataQuality;
           window.showReleases = showReleases;
+          window.showSettings = showSettings;
           window.showHomepagePulse = showHomepagePulse;
           window.hideAllSections = hideAllSections;
           window.handleHashChange = handleHashChange;
